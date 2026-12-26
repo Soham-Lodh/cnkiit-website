@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
 import { Brand } from "../chapter/Brand";
-import { navigation } from "../data/chapter";
+import { navigation } from "@/content/site";
 
 export default function Navbar() {
   const path = usePathname();

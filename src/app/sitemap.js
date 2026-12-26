@@ -1,12 +1,13 @@
-import { events } from "@/components/data/eventsData";
+import { brand, events } from "@/content/site";
+import { eventSlug } from "@/lib/chapter";
 
 export default function sitemap() {
-  const baseUrl = "https://www.cnkiit.in";
+  const baseUrl = brand.url;
 
   return [
     { url: `${baseUrl}/join`, changeFrequency: "monthly", priority: 0.8 },
-    ...events.map(({ slug }) => ({
-      url: `${baseUrl}/events/${slug}`,
+    ...events.map(({ title }) => ({
+      url: `${baseUrl}/events/${eventSlug(title)}`,
       changeFrequency: "monthly",
       priority: 0.7,
     })),

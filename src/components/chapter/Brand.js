@@ -1,3 +1,4 @@
+import { brand } from "@/content/site";
 import Link from "next/link";
 
 export function Mark() {
@@ -14,7 +15,7 @@ export function Brand() {
     <Link className="brand" href="/">
       <Mark />
       <span>
-        Coding Ninjas <small>KIIT Chapter</small>
+        {brand.name} <small>{brand.chapter}</small>
       </span>
     </Link>
   );
@@ -31,9 +32,9 @@ export function Label({ children }) {
 
 export function LoadingMark() {
   return (
-    <div className="loadingMark" role="status" aria-label="Loading Coding Ninjas">
+    <div className="loadingMark" role="status" aria-label={"Loading " + brand.name}>
       <Mark />
-      <span>KIIT Chapter</span>
+      <span>{brand.chapter}</span>
       <i />
     </div>
   );

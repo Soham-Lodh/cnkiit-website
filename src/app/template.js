@@ -9,7 +9,13 @@ export default function Template({ children }) {
       (entries) => {
         entries.forEach(({ target, isIntersecting }) => {
           if (!isIntersecting) return;
-          target.classList.add("revealed");
+          target.animate?.(
+            [
+              { opacity: 0, transform: "translateY(26px)" },
+              { opacity: 1, transform: "none" },
+            ],
+            { duration: 700, easing: "cubic-bezier(.2,.78,.22,1)" },
+          );
           observer.unobserve(target);
         });
       },

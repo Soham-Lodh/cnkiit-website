@@ -1,10 +1,11 @@
+import { brand } from "@/content/site";
 export default function robots() {
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: '/private/',
+      userAgent: "*",
+      allow: "/",
+      disallow: "/private/",
     },
-    sitemap: 'https://www.cnkiit.in/sitemap.xml',
-  }
+    sitemap: brand.url + "/sitemap.xml",
+  };
 }

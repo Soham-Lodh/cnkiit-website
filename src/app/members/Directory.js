@@ -1,134 +1,112 @@
 "use client";
-import Image from "next/image";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Github, Instagram, Linkedin, Search } from "lucide-react";
-import memberDataByYear, { currentYear } from "@/components/data/memberDataCombined";
-
-const networks = { instagram: Instagram, linkedin: Linkedin, github: Github };
-
-function Profile({ person, role }) {
-  const links = person.social || person.socials || {};
-  return (
-    <article className="profile">
-      <div className="portrait">
-        {person.image === "/demo.png" ? (
-          <span aria-hidden="true">{person.name[0]}</span>
-        ) : (
-          <Image
-            src={person.image}
-            alt=""
-            fill
-            sizes="(max-width: 600px) 44vw, (max-width: 950px) 29vw, 18vw"
-          />
-        )}
-      </div>
-      <h3>{person.name}</h3>
-      <p>{role}</p>
-      <div className="networks">
-        {Object.entries(networks).map(([network, Icon]) => {
-          const link = links[network]
-            ?.trim()
-            .replace(/^(http:\/\/)?(www\.)/, "https://www.")
-            .replace(/^http:/, "https:");
-          if (!link?.startsWith("https://")) return null;
-          return (
-            <a key={network} href={link} aria-label={person.name + " on " + network}>
-              <Icon size={18} />
-            </a>
-          );
-        })}
-      </div>
-    </article>
-  );
-}
+import { ArrowUpRight, BookOpen, Search } from "lucide-react";
+import { rosters, currentYear } from "@/content/site";
+import DomainIcon from "@/components/chapter/DomainIcon";
+import Reader from "./Reader";
+import { Jacket, volume, binding } from "./Jacket";
 
 export default function Directory() {
   const params = useSearchParams();
-  const [year, setYear] = useState(currentYear);
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState(params.get("domain") || "");
-  const { leadership, heads, domains } = memberDataByYear[year];
-  const groups = [
-    ["Leadership", [...leadership, ...heads].map((person) => [person, person.position])],
-    ...Object.entries(domains).map(([domain, team]) => [
-      domain,
-      [
-        [team.lead, "Lead"],
-        [team.coLead, "Co-lead"],
-        ...team.members.map((person) => [person, "Member"]),
-      ].filter(([person]) => person),
-    ]),
-  ];
-  const active = groups.some(([name]) => name === filter) ? filter : "";
-  const results = groups
-    .filter(([name]) => !active || name === active)
-    .map(([name, team]) => [
-      name,
-      team.filter(([person]) => person.name.toLowerCase().includes(query.trim().toLowerCase())),
-    ])
-    .filter(([, team]) => team.length);
-
+  const [year, setYear] = useState(currentYear),
+    [query, setQuery] = useState(""),
+    [active, setActive] = useState(1);
+  const shelf = rosters[year];
+  const [reading, setReading] = useState(() => {
+    const book = shelf.findIndex((team) => team.title === params.get("domain"));
+    return book < 0 ? null : { book, member: 0 };
+  });
+  const term = query.trim().toLowerCase();
+  const matches = term
+    ? shelf.flatMap((team, book) =>
+        team.members.flatMap((person, member) =>
+          person.name.toLowerCase().includes(term) ? [{ person, member, book }] : [],
+        ),
+      )
+    : [];
+  function open(target, book, member = 0) {
+    const r = target.getBoundingClientRect();
+    setReading({ book, member, origin: { x: r.x + r.width / 2, y: r.y + r.height / 2 } });
+  }
+  function close() {
+    setReading(null);
+    if (params.has("domain")) window.history.replaceState(null, "", "/members");
+  }
   return (
     <>
-      <div className="filters">
+      <div className="shelfTools">
+        <p>
+          <BookOpen size={18} />
+          Open a book to meet the team.
+        </p>
         <label>
-          <Search size={18} />
+          <Search size={17} />
           <input
             type="search"
-            value={query}
             aria-label="Search by name"
             placeholder="Search by name"
+            value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
-        <select aria-label="Filter by domain" value={active} onChange={(e) => setFilter(e.target.value)}>
-          <option value="">All domains</option>
-          {groups.map(([name]) => (
-            <option key={name}>{name}</option>
-          ))}
-        </select>
         <select
           aria-label="Year"
           value={year}
           onChange={(e) => {
             setYear(Number(e.target.value));
-            setFilter("");
+            setActive(1);
           }}
         >
-          {Object.keys(memberDataByYear)
+          {Object.keys(rosters)
             .reverse()
             .map((y) => (
               <option key={y}>{y}</option>
             ))}
         </select>
       </div>
-      <div role="status" className="results">
-        {results.length
-          ? results.reduce((n, [, team]) => n + team.length, 0) + " profiles"
-          : "No matching profiles"}
-        {(query || active) && (
-          <button
-            className="textLink"
-            onClick={() => {
-              setQuery("");
-              setFilter("");
-            }}
-          >
-            Clear filters
+      {term ? (
+        <div className="matches">
+          <p role="status">
+            {matches.length ? matches.length + " matching profiles" : "No matching profiles"}
+          </p>
+          {matches.map(({ person, book, member }) => (
+            <button key={book + "-" + member} onClick={(e) => open(e.currentTarget, book, member)}>
+              <span>{person.name}</span>
+              <small>{shelf[book].title}</small>
+              <ArrowUpRight size={18} />
+            </button>
+          ))}
+          <button className="textLink" onClick={() => setQuery("")}>
+            Clear search
           </button>
-        )}
-      </div>
-      {results.map(([name, people]) => (
-        <section key={year + name} className="team">
-          <h2>{name}</h2>
-          <div className="profiles">
-            {people.map(([person, role]) => (
-              <Profile key={person.image + person.name} person={person} role={role} />
-            ))}
-          </div>
-        </section>
-      ))}
+        </div>
+      ) : (
+        <div className="shelf" aria-label={"Domain books for " + year} role="group">
+          {shelf.map((team, i) => (
+            <button
+              type="button"
+              key={year + team.title}
+              className={"volume" + (i === active ? " featured" : "")}
+              style={binding(i)}
+              aria-haspopup="dialog"
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setActive(i);
+              }}
+              onFocus={() => setActive(i)}
+              onClick={(e) => open(e.currentTarget, i)}
+            >
+              <span className="spine">
+                <small>{volume(i)}</small>
+                <span>{team.title}</span>
+                <DomainIcon name={team.icon} />
+              </span>
+              <Jacket team={team} book={i} year={year} />
+            </button>
+          ))}
+        </div>
+      )}
+      {reading && <Reader {...reading} team={shelf[reading.book]} year={year} onClose={close} />}
     </>
   );
 }

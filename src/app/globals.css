@@ -1,4 +1,5 @@
 @import "./chapter.css";
+@import "./reveal.css";
 
 :root {
   color-scheme: dark;
@@ -112,7 +113,6 @@ img {
 .actions,
 .controls,
 .bar,
-.heroBase,
 .footLine,
 .footLinks {
   display: flex;
@@ -287,154 +287,12 @@ img {
   display: none;
 }
 
-.hero {
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-  background: #101010;
-}
-.heroInner {
-  min-height: max(690px, 100svh);
-  position: relative;
-  display: grid;
-  align-items: center;
-  padding-block: calc(var(--nav) + 42px) 118px;
-}
-.stage,
-.art,
-.art:after,
-.embers,
-.curtain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.stage {
-  z-index: -1;
-}
-.art {
-  top: calc(var(--nav) + 1.4svh);
-  animation: frameIn 0.85s var(--ease);
-  mask-image: linear-gradient(transparent, #000 7%);
-}
-.art img {
-  object-position: 59% top;
-}
-.art:after {
-  content: "";
-  background:
-    linear-gradient(0deg, #090909 0%, transparent 22%),
-    linear-gradient(90deg, #0c0c0d88, transparent 57%);
-}
-.art.photo img {
-  object-position: 65% 36%;
-  filter: saturate(0.8);
-}
-.art.photo:after {
-  background:
-    linear-gradient(0deg, #090909, transparent 34%),
-    linear-gradient(90deg, #090909 0%, #090909e0 27%, #09090955 68%, #09090933);
-}
-.heroCopy {
-  width: fit-content;
-}
-.heroCopy .label {
-  color: var(--ink);
-  font:
-    750 14px/1.45 "Manrope Variable",
-    sans-serif;
-  letter-spacing: 0.24em;
-}
-.hero h1 {
-  font-size: clamp(92px, min(11.95vw, 17svh), 206px);
-  line-height: 0.99;
-  margin: 0 0 24px -0.018em;
-  width: fit-content;
-}
-.hero h1 span {
-  display: block;
-  overflow: hidden;
-  padding: 0.05em 0.1em;
-  margin: -0.05em -0.1em;
-}
-.hero h1 b {
-  display: block;
-  font-weight: 400;
-  animation: rise 0.8s var(--ease) both;
-}
-.hero h1 span + span b {
-  color: var(--orange);
-  animation-delay: 0.09s;
-}
 .intro {
   font-size: clamp(16px, 1.31vw, 21px);
   line-height: 1.6;
   color: #d0cfd0;
   max-width: 44ch;
   text-wrap: pretty;
-}
-.heroCopy .intro {
-  max-width: min(38vw, 44ch);
-}
-.heroCopy .actions {
-  margin-top: clamp(24px, 4svh, 44px);
-}
-.heroCopy .actions,
-.heroCopy .intro {
-  animation: fadeUp 0.72s 0.18s var(--ease) both;
-}
-.heroBase {
-  position: absolute;
-  inset: auto 0 clamp(26px, 4.6svh, 54px);
-  justify-content: space-between;
-}
-.scrollLink {
-  gap: 0.57em;
-  min-height: 44px;
-  font-size: 11px;
-  color: #cbcaca;
-}
-.scrollLink svg {
-  margin-right: 6px;
-  color: var(--orange);
-  animation: nudge 1.8s ease-in-out 2;
-}
-.controls {
-  gap: 10px;
-}
-.position {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font: 13px var(--mono);
-  color: #aaa;
-  margin-right: 16px;
-}
-.position strong {
-  color: white;
-  font-weight: 500;
-}
-.position span {
-  width: clamp(60px, 7vw, 125px);
-  height: 2px;
-  background: #fff3;
-}
-.position i {
-  display: block;
-  width: calc(100% / 3);
-  height: 100%;
-  background: var(--orange);
-  transition: transform 0.5s var(--ease);
-}
-.embers i {
-  position: absolute;
-  width: 3px;
-  height: 2px;
-  opacity: 0;
-  border-radius: 100%;
-  background: #ffab56;
-  box-shadow: 0 0 6px 1px #ff5000;
-  animation: drift linear 2;
 }
 .loadingScreen,
 .curtain {
@@ -533,58 +391,10 @@ footer a:hover {
     visibility: hidden;
   }
 }
-@keyframes frameIn {
-  from {
-    transform: scale(1.045);
-    opacity: 0.25;
-  }
-}
-@keyframes rise {
-  from {
-    transform: translateY(108%);
-  }
-}
 @keyframes fadeUp {
   from {
     opacity: 0;
     transform: translateY(26px);
-  }
-}
-@keyframes nudge {
-  50% {
-    transform: translateY(5px);
-  }
-}
-@keyframes drift {
-  0% {
-    opacity: 0;
-  }
-  23%,
-  65% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(90px, -110px) rotate(-35deg) scaleX(2.3);
-  }
-}
-.revealed {
-  animation: fadeUp 0.75s var(--ease) both;
-}
-@supports (animation-timeline: view()) {
-  @keyframes parallax {
-    to {
-      transform: translateY(16%);
-      opacity: 0.38;
-    }
-  }
-  .hero {
-    view-timeline: --hero;
-  }
-  .stage {
-    animation: parallax linear both;
-    animation-timeline: --hero;
-    animation-range: exit 0% exit 100%;
   }
 }
 @media (max-width: 1000px) {
@@ -593,9 +403,6 @@ footer a:hover {
   }
   .bar nav {
     gap: 21px;
-  }
-  .heroCopy .intro {
-    max-width: 41vw;
   }
   .btn {
     padding-inline: 19px;
@@ -662,68 +469,6 @@ footer a:hover {
     padding-inline: 16px;
     gap: 10px;
   }
-  .heroCopy .actions {
-    gap: 10px;
-  }
-  .heroCopy .btn {
-    font-size: 14px;
-    gap: 10px;
-    padding-inline: 16px;
-    min-height: 50px;
-  }
-}
-@media (max-width: 700px), (max-aspect-ratio: 9/10) {
-  .heroInner {
-    align-items: end;
-    padding-block: max(265px, 38svh) 105px;
-    min-height: 100svh;
-  }
-  .art {
-    top: var(--nav);
-    bottom: auto;
-    height: max(315px, 56svh);
-    mask-image: linear-gradient(transparent, #000 8%, #000 64%, transparent);
-  }
-  .art img {
-    object-position: 77% top;
-  }
-  .art:after,
-  .art.photo:after {
-    background:
-      linear-gradient(0deg, #101010, transparent 55%), linear-gradient(45deg, #101010cc, transparent 50%);
-  }
-  .hero h1 {
-    font-size: clamp(72px, min(23vw, 11.3svh), 128px);
-    margin-bottom: 14px;
-  }
-  .heroCopy .label {
-    font-size: 12px;
-    margin-bottom: 14px;
-    text-shadow: 0 1px 5px #000;
-  }
-  .heroCopy .intro {
-    font-size: 16px;
-    max-width: 42ch;
-  }
-  .heroCopy .actions {
-    margin-top: 24px;
-  }
-  .heroBase {
-    bottom: 24px;
-  }
-  .scrollLink span {
-    display: none;
-  }
-  .position {
-    gap: 9px;
-    margin-right: 4px;
-  }
-  .position span {
-    width: 48px;
-  }
-  .embers {
-    bottom: 45%;
-  }
 }
 @media (max-width: 600px) {
   .footLinks {
@@ -743,9 +488,6 @@ footer a:hover {
     max-width: 100%;
     width: 100%;
   }
-  .heroCopy .intro {
-    font-size: 15px;
-  }
 }
 @media (max-width: 360px) {
   .bar {
@@ -760,17 +502,6 @@ footer a:hover {
   .joinBtn svg {
     display: none;
   }
-  .heroCopy .btn {
-    padding-inline: 11px;
-    font-size: 13px;
-    gap: 6px;
-  }
-  .heroCopy .actions {
-    gap: 7px;
-  }
-  .position span {
-    width: 28px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -780,7 +511,6 @@ footer a:hover {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .embers,
   .curtain {
     display: none;
   }

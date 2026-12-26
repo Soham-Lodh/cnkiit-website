@@ -1,14 +1,12 @@
 # Coding Ninjas KIIT Chapter
 
-Next.js App Router site for the KIIT student chapter. Run `npm ci` and `npm run dev` for local development. Fonts and chapter artwork are served locally.
+Run `npm ci` and `npm run dev` locally. Run `npm run lint` and `npm run build` before release. Install Chromium once with `npx playwright install chromium` and run `npm test`. The tests start the production build on port 3100. Set `CHROMIUM_PATH` to use an installed browser.
 
-## Before a release
+## Updating the chapter
 
-Run `npm run lint`, then `npm run build`. Install the test browser once with `npx playwright install chromium` and run `npm test`. The tests start the production build on port 3100. Set `CHROMIUM_PATH` to use a local Chromium executable.
+Edit [src/content/site.js](src/content/site.js). Add image files under `public/` and reference them with a leading slash. Redeploy after an edit.
 
-## Maintaining chapter content
-
-- Update `src/components/data/eventsData.js` for the home cards, event list, individual pages, and sitemap. Keep slugs stable for old links. Set `registerLink` to the live registration URL while an event is open. Set it to `null` to archive the event and remove the registration button.
-- Rosters live in `src/components/data/memberData2025.js` and `memberData2026.js`. Register new years in `memberDataCombined.js` and update `currentYear`. Add descriptions for new domains on the About page. Store photos under `public`.
-- Update recruitment status and the application destination in `src/app/join/page.js`. Both old recruitment URLs redirect here.
-- The contact page opens a mail draft or copies it locally. It does not transmit or store messages. Keep the recipient address and social links in `src/components/data/chapter.js`.
+- **Events** have only a unique title and an ordered array of image paths. Put new albums first. The first image is the cover. The first three events appear on the homepage. The event URL and sitemap entry come from the title, so changing a title changes the link. The initial galleries use the existing landscape and portrait event artwork.
+- **Brand and chapter content** includes the paired hero artwork, social links, email, recruitment, copy, photo gallery and FAQs. Use matching crops for the two hero layers.
+- **Rosters** are grouped by year and book. Put leadership first and each domain after it. Each book contains members in reading order. Use a member’s own text in their `bio` field. Leave it empty until provided. A missing photo uses the member’s initial. Update `currentYear` to change the default shelf.
+- The contact and bio links use the visitor’s email app. Review introductions before adding them to the content file. No personal draft is saved automatically.

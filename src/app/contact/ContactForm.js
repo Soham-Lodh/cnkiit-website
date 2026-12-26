@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { ArrowUpRight, Copy } from "lucide-react";
-import { email } from "@/components/data/chapter";
+import { email } from "@/content/site";
 
 export default function ContactForm() {
   const [status, setStatus] = useState("");
