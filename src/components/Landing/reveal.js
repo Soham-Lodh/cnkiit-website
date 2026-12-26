@@ -97,6 +97,8 @@ export function mountReveal(track, onOpen) {
     frame = 0;
     clearTimeout(timer);
     if (!visible || !dest || !ctx) return;
+    // A frame can run after the preference changes but before the change event.
+    if (reduced.matches) stamps = [];
     const wander = coarse && !reduced.matches && progress === 0 && !last;
     const idle = now - lastMove - 2500;
     if (wander && idle >= 0) autoWander(now);

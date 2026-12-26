@@ -111,3 +111,27 @@ test("narrow screens have no horizontal overflow", async ({ page }) => {
     );
   }
 });
+
+test.describe("touch motion preferences", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test("switching to reduced motion stops the idle brush and keeps tap reveal", async ({ page }) => {
+    await page.goto("/");
+    const painted = () =>
+      page.locator(".hero canvas").evaluate((canvas) => {
+        const { width, height } = canvas;
+        const pixels = canvas.getContext("2d").getImageData(0, 0, width, height).data;
+        for (let i = 3; i < pixels.length; i += 4) {
+          if (pixels[i] > 100) return true;
+        }
+        return false;
+      });
+    await expect.poll(painted, { timeout: 8000 }).toBe(true);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(painted, { timeout: 750 }).toBe(false);
+    await page.getByRole("button", { name: "Reveal ninja" }).tap();
+    await expect.poll(painted).toBe(true);
+    await page.getByRole("button", { name: "Show title" }).tap();
+    await expect.poll(painted).toBe(false);
+  });
+});
