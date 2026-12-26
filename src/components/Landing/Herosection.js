@@ -1,18 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ChapterLink";
 import { ArrowDown, ArrowUpRight, Scan, Globe2 } from "lucide-react";
-import { brand } from "@/content/site";
-import { LoadingMark } from "../chapter/Brand";
+import { brand, copy, pages } from "@/content/site";
+import { useCycle } from "../useCycle";
 import Wordmark from "../chapter/Wordmark";
 import { mountReveal } from "./reveal";
 
-function CampusTime() {
+function CampusTime({ visible }) {
   const time = useRef(null);
   useEffect(() => {
+    if (!visible) return;
     const clock = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Kolkata",
+      timeZone: brand.timeZone,
       timeStyle: "medium",
     });
     const tick = () => {
@@ -21,11 +22,11 @@ function CampusTime() {
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [visible]);
   return (
     <span className="campus">
       <Globe2 size={16} />
-      {brand.location.split(",")[0]} <time ref={time} /> IST
+      {brand.location.split(",")[0]} <time ref={time} /> {brand.timeLabel}
     </span>
   );
 }
@@ -34,6 +35,9 @@ export default function HeroSection() {
   const track = useRef(null);
   const [ready, setReady] = useState(false),
     [open, setOpen] = useState(false);
+  const [idle, setIdle] = useState(false);
+  const stage = useRef(null);
+  const cycle = useCycle(stage, () => setIdle((prev) => !open && !prev), ready);
   useEffect(() => mountReveal(track.current, setOpen), []);
   function toggle() {
     const el = track.current;
@@ -44,7 +48,15 @@ export default function HeroSection() {
   }
   return (
     <section className="revealTrack" ref={track} aria-labelledby="site-title">
-      <div className="hero">
+      <div
+        ref={stage}
+        className={
+          "hero" +
+          (idle && cycle.visible && !cycle.reduced ? " idleScene" : "") +
+          (ready ? "" : " waitingHero")
+        }
+        data-active={cycle.visible}
+      >
         <h1 id="site-title">
           <span className="sr">{brand.name} </span>
           <small>{brand.chapter}</small>
@@ -61,6 +73,7 @@ export default function HeroSection() {
             onError={() => setReady(true)}
           />
           <Image className="hiddenNinja" src={brand.ninja} alt="" priority unoptimized fill />
+          <Image className="hoverScene" src={brand.hover} alt="" priority unoptimized fill />
           <canvas aria-hidden="true" />
         </div>
         <div className="embers" aria-hidden="true">
@@ -79,7 +92,7 @@ export default function HeroSection() {
         <i className="brushCursor" aria-hidden="true" />
         <div className="heroTools wrap">
           <div className="readout">
-            <CampusTime />
+            <CampusTime visible={cycle.visible} />
             <button type="button" onClick={toggle} className="brushHint">
               <Scan size={18} />
               {open ? (
@@ -96,12 +109,9 @@ export default function HeroSection() {
           <a href="#chapter" aria-label="Scroll to chapter" className="scrollLink">
             <ArrowDown size={20} />
           </a>
-          <Link className="btn" href="/events">
-            Explore events <ArrowUpRight />
+          <Link className="btn" href={pages.events.path}>
+            {copy.explore} <ArrowUpRight />
           </Link>
-        </div>
-        <div aria-hidden="true" className={"curtain" + (ready ? " ready" : "")}>
-          <LoadingMark />
         </div>
       </div>
     </section>

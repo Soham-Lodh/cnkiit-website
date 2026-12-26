@@ -1,59 +1,39 @@
-// Each domain is a parametric surface sampled on the same grid. Keeping the
-// indices stable lets a new selection pick up in the middle of a transition.
-const { sin, cos, PI } = Math;
-const tau = PI * 2;
-
-function point(icon, u, v, row) {
-  const a = u * tau,
-    b = v * tau;
-  const orbit = (r, z, angle = a) => [r * cos(angle), r * sin(angle), z];
-  switch (icon) {
-    case "FaCode": {
-      // trefoil
-      const r = 0.59 + 0.25 * cos(3 * a) + 0.145 * cos(b);
-      return orbit(r, 0.32 * sin(3 * a) + 0.145 * sin(b), 2 * a);
-    }
-    case "FaRobot": {
-      // corrugated sphere
-      const r = 0.74 + 0.105 * sin(8 * a + 3 * b) * sin(b / 2);
-      return orbit(r * sin(b / 2), r * cos(b / 2));
-    }
-    case "FaMobileScreen": {
-      // nested superellipses
-      const r = 0.64 / Math.pow(cos(a) ** 8 + sin(a) ** 8, 1 / 8);
-      return orbit(r * (0.96 + 0.04 * sin(b * 4)), v - 0.5, a + 0.45 * v);
-    }
-    case "FaShieldHalved": {
-      // double pyramid
-      const z = v * 2 - 1;
-      return orbit(((1 - Math.abs(z)) * 0.94) / (Math.abs(cos(a)) + Math.abs(sin(a))), z);
-    }
-    case "FaPaintbrush": // twisted ribbon
-      return orbit(0.69 + 0.28 * cos(2.5 * a) * sin(b), 0.31 * sin(2.5 * a) * sin(b));
-    case "FaTerminal": // braided helix
-      return [
-        0.46 * cos(2 * a + b * 0.35 + (row % 2) * PI),
-        u * 1.72 - 0.86,
-        0.46 * sin(2 * a + b * 0.35 + (row % 2) * PI),
-      ];
-    case "FaHandshake":
-      return orbit(0.68 + 0.18 * cos(2 * b), 0.35 * sin(3 * a) + 0.13 * sin(b), a + 0.3 * sin(b));
-    case "FaBullhorn": {
-      // three intersecting orbits
-      const p = orbit(0.82 + 0.09 * cos(b), 0.09 * sin(b));
-      const i = row % 3;
-      return [p[i], p[(i + 1) % 3], p[(i + 2) % 3]];
-    }
-    case "FaUserShield":
-    case "FaCloud":
-      return orbit(0.7 + 0.16 * cos(b), 0.2 * sin(b) + 0.31 * sin(4 * a));
-    case "FaHashtag":
-      return orbit(0.54 + 0.29 * cos(5 * a + 2 * b), 0.42 * sin(b));
-    default:
-      return orbit(
-        (0.7 + 0.21 * cos(6 * a)) * (0.86 + 0.14 * cos(b)),
-        0.3 * sin(b) + 0.14 * cos(3 * a),
-      );
+// Draw each crest once at selection time. Sample the lit area into a shallow
+// 3D mask so the particles can move between emblems without loading textures.
+const { sin, cos } = Math;
+const crests = {
+  FaCode:
+    "M89 42 55 66 89 86 89 73 75 65 89 55Z M111 42 145 66 111 86 111 73 125 65 111 55Z M100 42 109 42 99 86 90 86Z",
+  FaRobot: "M100 28 111 52 133 60 111 69 100 90 89 69 67 60 89 52Z M100 50 91 60 100 70 109 60Z",
+  FaMobileScreen: "M100 26 132 57 100 88 68 57Z M100 42 84 57 100 72 116 57Z",
+  FaShieldHalved: "M100 29 133 43Q133 70 100 89Q67 70 67 43Z M100 42 80 50 100 76Z",
+  FaPaintbrush:
+    "M100 85 Q42 77 60 44 Q95 46 100 85 M100 85 Q158 77 140 44 Q105 46 100 85 M100 70 Q72 48 100 25 Q128 48 100 70",
+  FaTerminal: "M67 35 103 63 67 87V73L85 63 67 50Z M102 75H139V85H102Z",
+  FaHandshake: "M100 85 65 55 65 38 100 66 135 38 135 55Z M100 58 79 38 100 27 121 38Z",
+  FaBullhorn: "M52 43 100 60 148 43 131 63 100 70 69 63Z M72 69 100 77 128 69 100 91Z",
+  FaUserShield: "M64 49 84 60 100 28 116 60 136 49 123 80 77 80Z",
+  FaHashtag: "M72 35Q130 67 121 83L91 79Z M132 33 114 69 101 52Z M59 59 96 72 85 86Z",
+};
+const hood =
+  "M100 10Q52 11 29 63L16 104 40 151 62 166 29 103Q53 38 100 19Q147 38 171 103L138 166 160 151 184 104 171 63Q148 11 100 10 M36 96Q49 68 63 64L55 79 92 96 39 106Z M164 96Q151 68 137 64L145 79 108 96 161 106Z M45 113 94 127 74 127 56 121 85 147 48 131Z M155 113 106 127 126 127 144 121 115 147 152 131Z M100 119 146 139 130 166 100 192 70 166 54 139Z M100 130 69 143 94 177Z M106 137 128 147 107 174Z";
+function sampleMask(icon, target) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 240;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(1.2, 1.2);
+  ctx.fill(new Path2D(hood), "evenodd");
+  ctx.fill(new Path2D(crests[icon] || crests.FaRobot), "evenodd");
+  const data = ctx.getImageData(0, 0, 240, 240).data;
+  const lit = [];
+  for (let i = 3; i < data.length; i += 4) if (data[i] > 115) lit.push((i - 3) / 4);
+  for (let i = 0; i < target.length; i += 3) {
+    const pixel = lit[Math.floor((((i / 3) * 0.61803398875) % 1) * lit.length)];
+    const x = ((pixel % 240) - 120) / 112,
+      y = (Math.floor(pixel / 240) - 120) / 112;
+    target[i] = x;
+    target[i + 1] = y;
+    target[i + 2] = 0.37 - 0.65 * x * x - 0.38 * y * y + sin(i * 17) * 0.05;
   }
 }
 
@@ -64,25 +44,22 @@ export function sculpture(canvas) {
     columns = 164;
   const points = new Float32Array(rows * columns * 3);
   const target = new Float32Array(points.length);
-  let active = false,
+  let allowed = true,
+    active = false,
     initialized = false,
     frame = 0,
     last = 0,
-    spin = 0.24,
-    tilt = -0.37;
+    spin = 0,
+    tilt = 0;
   let drag = null,
     width = 0,
     twist = 0,
     sizeFactor = 1;
   function request() {
-    if (active && !document.hidden && !frame) frame = requestAnimationFrame(paint);
+    if (active && allowed && !document.hidden && !frame) frame = requestAnimationFrame(paint);
   }
   function set(icon) {
-    for (let i = 0; i < rows; i++) {
-      for (let j = 0; j < columns; j++) {
-        target.set(point(icon, j / columns, i / rows, i), (i * columns + j) * 3);
-      }
-    }
+    sampleMask(icon, target);
     if (!initialized || motion.matches) points.set(target);
     initialized = true;
     request();
@@ -99,10 +76,13 @@ export function sculpture(canvas) {
   ];
   function paint(now) {
     frame = 0;
-    if (!active || !width) return;
+    if (!active || !allowed || document.hidden || !width) return;
     const dt = Math.min(50, now - last);
     last = now;
-    if (!motion.matches && !drag) spin += dt * 0.00028;
+    if (!motion.matches && !drag) {
+      spin += (sin(now * 0.0007) * 0.26 - spin) * Math.min(1, dt * 0.004);
+      tilt += (sin(now * 0.001) * 0.08 - tilt) * Math.min(1, dt * 0.004);
+    }
     const ease = motion.matches ? 1 : 1 - Math.exp(-dt * 0.006);
     const ca = cos(spin),
       sa = sin(spin),
@@ -121,7 +101,7 @@ export function sculpture(canvas) {
       const y = cb * points[k + 1] - sb * depth,
         z = sb * points[k + 1] + cb * depth;
       const focal = 1 / (1 - z * 0.21);
-      const size = sizeFactor * width * (k % 69 === 0 ? 0.0048 : 0.0027) * focal;
+      const size = sizeFactor * width * (k % 69 === 0 ? 0.005 : 0.00325) * focal;
       const light = Math.max(0, Math.min(7, Math.floor(3.5 + z * 4.2 + (k % 33 === 0 ? 1 : 0))));
       context.fillStyle = shades[light];
       context.fillRect(
@@ -177,6 +157,14 @@ export function sculpture(canvas) {
   motion.addEventListener("change", request, options);
   return {
     set,
+    enable(value) {
+      allowed = value;
+      if (value) request();
+      else {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    },
     adjust(turns, scale) {
       twist = turns;
       sizeFactor = scale;

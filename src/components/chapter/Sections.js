@@ -1,32 +1,21 @@
-import Signal from "./Signal";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/ChapterLink";
+import Media from "@/components/chapter/Media";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { Label } from "./Brand";
-import { brand, questions } from "@/content/site";
+import { Label, Heading } from "./Heading";
+import { pages, brand, questions, copy } from "@/content/site";
 
-export function PageHeading({ label, children, description }) {
-  return (
-    <div className="pageHeading">
-      <Signal />
-      <Label>{label}</Label>
-      <h1>{children}</h1>
-      {description && <p className="intro">{description}</p>}
-    </div>
-  );
-}
-
+export { Heading, PageHeading } from "./Heading";
 export function JoinBanner() {
   return (
     <section className="banner" data-reveal>
-      <Image fill src={brand.banner} alt="" sizes="100vw" />
+      <Media fill src={brand.banner} alt="" sizes="100vw" />
       <div className="wrap">
-        <Label>Join the chapter</Label>
+        <Label>{copy.recruitmentLabel}</Label>
         <h2>
-          Find your <em>team.</em>
+          <Heading text={copy.recruitmentHeading} />
         </h2>
-        <Link className="btn primary" href="/join">
-          How to join <ArrowUpRight />
+        <Link className="btn primary" href={pages.join.path}>
+          {copy.joinLink} <ArrowUpRight />
         </Link>
       </div>
     </section>
@@ -37,9 +26,10 @@ export function FAQ() {
   return (
     <section className="split block rules" data-reveal>
       <div>
-        <Label>FAQ</Label>
+        <Label>{copy.faqLabel}</Label>
         <h2>
-          Questions<em>?</em>
+          {copy.faqHeading[0]}
+          <em>{copy.faqHeading[1]}</em>
         </h2>
       </div>
       <div>

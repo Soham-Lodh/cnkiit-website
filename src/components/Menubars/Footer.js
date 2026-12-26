@@ -1,8 +1,8 @@
 import Wordmark from "../chapter/Wordmark";
-import Link from "next/link";
+import Link from "@/components/ChapterLink";
 import { ArrowUp, Instagram, Linkedin } from "lucide-react";
 import { Brand } from "../chapter/Brand";
-import { brand, copy, email, instagram, linkedin, navigation } from "@/content/site";
+import { brand, pages, email, instagram, linkedin, navigation } from "@/content/site";
 
 export default function Footer() {
   return (
@@ -23,7 +23,7 @@ export default function Footer() {
                 {title}
               </Link>
             ))}
-            <Link href="/join">Join us</Link>
+            <Link href={pages.join.path}>{pages.join.title}</Link>
           </nav>
           <div>
             <a href={"mailto:" + email}>{email}</a>
@@ -42,10 +42,6 @@ export default function Footer() {
           <span>
             © {new Date().getFullYear()} {brand.name} {brand.chapter}
           </span>
-          <details>
-            <summary>Site credits</summary>
-            <p>{copy.credits}</p>
-          </details>
           <a className="circle" aria-label="Back to top" href="#top">
             <ArrowUp />
           </a>

@@ -1,43 +1,36 @@
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ChapterLink";
 import { Label } from "@/components/chapter/Brand";
-import { FAQ, JoinBanner, PageHeading } from "@/components/chapter/Sections";
+import { FAQ, JoinBanner, PageHeading, Heading } from "@/components/chapter/Sections";
 import Gallery from "@/components/chapter/Gallery";
-import { pageMeta } from "@/lib/chapter";
-import { rosters, copy, currentYear } from "@/content/site";
+import { routeMeta } from "@/lib/chapter";
+import { pages, domains, copy, currentYear } from "@/content/site";
 import DomainIcon from "@/components/chapter/DomainIcon";
 
-export const metadata = pageMeta(
-  "About",
-  "/about",
-  "How Coding Ninjas at KIIT learns together, builds projects, and runs student events.",
-);
+export const metadata = routeMeta(pages.about);
 
 export default function About() {
-  const domains = rosters[currentYear].slice(1);
   return (
     <>
       <div className="wrap page compact">
         <div className="split">
-          <PageHeading label="About the chapter" description={copy.about}>
-            Learn by <em>doing.</em>
-          </PageHeading>
+          <PageHeading page={pages.about} description={copy.about} />
           <Gallery />
         </div>
         <section id="domains" className="block split rules divided">
           <div className="pinned">
             <Label>{currentYear} teams</Label>
             <h2>
-              Our <em>domains.</em>
+              <Heading text={copy.domainHeading} />
             </h2>
-            <p className="intro">Pick a team to meet its leads and members.</p>
+            <p className="intro">{copy.pickTeam}</p>
           </div>
           <div>
             {domains.map(({ title: name, icon, description }) => (
               <Link
                 key={name}
                 className="domain"
-                href={"/members?domain=" + encodeURIComponent(name)}
+                href={pages.members.path + "?domain=" + encodeURIComponent(name)}
                 data-reveal
               >
                 <DomainIcon name={icon} />

@@ -1,3 +1,4 @@
+import "./members/books.css";
 import "@fontsource/anton/latin.css";
 import "@fontsource-variable/manrope";
 import "./globals.css";

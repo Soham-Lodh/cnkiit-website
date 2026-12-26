@@ -1,23 +1,24 @@
-import "./books.css";
-import { Suspense } from "react";
-import { pageMeta } from "@/lib/chapter";
-import { PageHeading, JoinBanner } from "@/components/chapter/Sections";
-import { LoadingMark } from "@/components/chapter/Brand";
-import Directory from "./Directory";
+import { pages } from "@/content/site";
 
-export const metadata = pageMeta(
-  "Members",
-  "/members",
-  "Find Coding Ninjas KIIT members by name, domain, and year.",
-);
+import { Suspense } from "react";
+import { routeMeta } from "@/lib/chapter";
+import { PageHeading, JoinBanner } from "@/components/chapter/Sections";
+
+import Directory, { PeopleDirectory } from "./Directory";
+
+export const metadata = routeMeta(pages.members);
 export default function Members() {
   return (
     <>
       <div className="wrap page">
-        <PageHeading label="Member directory">
-          Our <em>domains.</em>
-        </PageHeading>
-        <Suspense fallback={<LoadingMark />}>
+        <PageHeading page={pages.members} />
+        <Suspense
+          fallback={
+            <div className="skeleton" inert aria-hidden="true">
+              <PeopleDirectory pending />
+            </div>
+          }
+        >
           <Directory />
         </Suspense>
       </div>

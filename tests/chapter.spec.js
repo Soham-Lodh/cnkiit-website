@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 
 test("brush paints a fading trail and scroll fully reveals the ninja", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".curtain")).toBeHidden();
+  await expect(page.locator(".waitingHero")).toBeHidden();
   await expect(page.locator("h1")).toHaveText(/coding ninjas\s*kiit chapter/i);
   await expect(page.locator(".hero canvas")).toHaveCount(1);
   const sample = () =>
@@ -16,6 +16,8 @@ test("brush paints a fading trail and scroll fully reveals the ninja", async ({ 
   await page.mouse.move(box.x + box.width / 2, y, { steps: 5 });
   await expect.poll(sample).toBe(255);
   await expect.poll(sample).toBe(0);
+  await expect(page.locator(".hoverScene")).toHaveAttribute("src", "/vermilion.webp");
+  await expect(page.locator(".hoverScene")).toHaveCSS("opacity", "1");
   await page.mouse.wheel(0, 500);
   await expect(page.getByRole("button", { name: "Show title" })).toBeVisible();
   await expect.poll(sample).toBe(255);
@@ -60,8 +62,8 @@ test("domain links open two-page profiles, with direct search and archived books
   await expect(reader).toBeHidden();
   await page.getByLabel("Year", { exact: true }).selectOption("2025");
   await page.getByRole("searchbox").fill("ayush srivastava");
-  await page.getByRole("button", { name: /Ayush Srivastava/ }).click();
-  await expect(reader.getByRole("heading", { name: "Ayush Srivastava" })).toBeVisible();
+  await expect(page.locator(".leaders h3")).toHaveText("Ayush Srivastava");
+  await expect(reader).toBeHidden();
 });
 
 test("a phone shows the portrait and introduction on separate pages", async ({ page }) => {
@@ -133,8 +135,9 @@ test.describe("touch motion preferences", () => {
         }
         return false;
       });
-    await expect.poll(painted, { timeout: 8000 }).toBe(true);
+    await expect(page.locator(".hoverScene")).toHaveCSS("opacity", "1", { timeout: 7800 });
     await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".hoverScene")).toHaveCSS("opacity", "0");
     await expect.poll(painted, { timeout: 750 }).toBe(false);
     await page.getByRole("button", { name: "Reveal ninja" }).tap();
     await expect.poll(painted).toBe(true);
@@ -176,11 +179,69 @@ test("the domain explorer rotates on drag and opens the selected team's book", a
   await expect(area.getByRole("heading")).toHaveText("Web Development");
   await area.getByRole("button", { name: "Reset particles" }).click();
   await expect(twist).toHaveValue("0");
-  await area.getByRole("button", { name: "Next domain" }).click();
+  await area.getByRole("button", { name: "AI / Machine Learning" }).click();
   await expect(area.getByRole("heading")).toHaveText("AI / Machine Learning");
   await page.keyboard.press("ArrowLeft");
   await expect(area.getByRole("heading")).toHaveText("Web Development");
   await area.getByRole("button", { name: "App Development" }).click();
   await area.getByRole("link", { name: /Meet the team/ }).click();
   await expect(page.getByRole("dialog", { name: "App Development member book" })).toBeVisible();
+});
+
+test("only a visible gallery advances and manual input restarts the five seconds", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/");
+  const gallery = page.locator(".gallery");
+  const position = gallery.locator(".micro");
+  await expect(position).toHaveText("01 / 04");
+  await expect(gallery).not.toBeInViewport();
+  await page.clock.fastForward(6000);
+  await expect(position).toHaveText("01 / 04");
+  await gallery.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(gallery).toBeInViewport();
+  await page.waitForTimeout(250);
+  await page.clock.fastForward(5100);
+  await expect(position).toHaveText("02 / 04");
+  await page.waitForTimeout(500);
+  await page.clock.fastForward(2000);
+  await gallery.getByRole("button", { name: "Next photo" }).click();
+  await page.clock.fastForward(3500);
+  await expect(position).toHaveText("03 / 04");
+  await gallery.getByRole("button", { name: "Pause chapter photos" }).click();
+  await page.clock.fastForward(6000);
+  await expect(position).toHaveText("03 / 04");
+  await gallery.getByRole("button", { name: "Resume chapter photos" }).click();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(gallery).not.toBeInViewport();
+  await page.waitForTimeout(200);
+  await page.clock.fastForward(6000);
+  await expect(position).toHaveText("03 / 04");
+});
+test("mentor and leadership have separate profiles before the domain books", async ({ page }) => {
+  await page.goto("/members");
+  await expect(page.locator(".mentor h3")).toHaveText(/Chittaranjan Pradhan/);
+  await expect(page.locator(".mentor + .leaders .leaderGrid article")).toHaveCount(5);
+  await expect(page.locator(".leaders + .domainShelf .volume")).toHaveCount(10);
+  await expect(page.locator(".domainShelf")).not.toContainText("Leadership");
+  await expect(page.locator("footer")).not.toContainText(/Site credits|certified/i);
+  await page.getByLabel("Year", { exact: true }).selectOption("2025");
+  await expect(page.locator(".leaderGrid article")).toHaveCount(2);
+});
+test("album frames shimmer until their own images load, without resizing", async ({ page }) => {
+  let resume;
+  const gate = new Promise((resolve) => (resume = resolve));
+  await page.route("**/_next/image**", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto("/events/metron", { waitUntil: "domcontentloaded" });
+  const first = page.locator(".photos button").first();
+  await expect(first.locator(".shimmer")).toHaveCSS("animation-name", "shimmer");
+  const before = await first.boundingBox();
+  resume();
+  await expect(first.locator(".loadedImage")).toBeVisible();
+  await expect(first.locator(".shimmer")).toHaveCount(0);
+  expect(await first.boundingBox()).toEqual(before);
 });

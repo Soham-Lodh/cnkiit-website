@@ -1,5 +1,5 @@
-import { brand } from "@/content/site";
-import Link from "next/link";
+import { brand, pages } from "@/content/site";
+import Link from "@/components/ChapterLink";
 
 export function Mark() {
   return (
@@ -12,7 +12,7 @@ export function Mark() {
 
 export function Brand() {
   return (
-    <Link className="brand" href="/">
+    <Link className="brand" href={pages.home.path}>
       <Mark />
       <span>
         {brand.name} <small>{brand.chapter}</small>
@@ -21,21 +21,4 @@ export function Brand() {
   );
 }
 
-export function Label({ children }) {
-  return (
-    <p className="label">
-      <span aria-hidden="true" />
-      {children}
-    </p>
-  );
-}
-
-export function LoadingMark() {
-  return (
-    <div className="loadingMark" role="status" aria-label={"Loading " + brand.name}>
-      <Mark />
-      <span>{brand.chapter}</span>
-      <i />
-    </div>
-  );
-}
+export { Label } from "./Heading";

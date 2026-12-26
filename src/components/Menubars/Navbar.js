@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ChapterLink";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
 import { Brand } from "../chapter/Brand";
-import { navigation } from "@/content/site";
+import { navigation, pages } from "@/content/site";
 
 export default function Navbar() {
   const path = usePathname();
@@ -63,8 +63,8 @@ export default function Navbar() {
             })}
           </nav>
         </MotionConfig>
-        <Link href="/join" className="joinBtn btn">
-          Join us <ArrowUpRight />
+        <Link href={pages.join.path} className="joinBtn btn">
+          {pages.join.title} <ArrowUpRight />
         </Link>
       </div>
     </header>

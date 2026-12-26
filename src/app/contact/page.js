@@ -1,22 +1,16 @@
 import { Instagram, Linkedin, Mail } from "lucide-react";
 import { PageHeading } from "@/components/chapter/Sections";
 import ContactForm from "./ContactForm";
-import { email, instagram, linkedin, instagramHandle, brand, copy } from "@/content/site";
-import { pageMeta } from "@/lib/chapter";
+import { pages, email, instagram, linkedin, instagramHandle, brand, copy } from "@/content/site";
+import { routeMeta } from "@/lib/chapter";
 
-export const metadata = pageMeta(
-  "Contact",
-  "/contact",
-  "Contact Coding Ninjas KIIT for event questions, collaborations, and membership.",
-);
+export const metadata = routeMeta(pages.contact);
 
 export default function Contact() {
   return (
     <div className="wrap page split contactPage">
       <div>
-        <PageHeading label="Contact us" description={copy.contact}>
-          Get in <em>touch.</em>
-        </PageHeading>
+        <PageHeading page={pages.contact} description={copy.contact} />
         <div className="contactLinks">
           <a className="textLink" href={"mailto:" + email}>
             <Mail /> {email}
