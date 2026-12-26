@@ -1,13 +1,14 @@
 @import "./chapter.css";
 @import "./reveal.css";
+@import "./explorer.css";
 
 :root {
   color-scheme: dark;
-  --bg: #0c0c0d;
+  --bg: #080808;
   --surface: #151516;
   --ink: #f8f7f4;
   --dim: #b7b7b9;
-  --orange: #ff6026;
+  --orange: #ff6128;
   --line: #ffffff26;
   --display: "Anton", Impact, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -45,9 +46,11 @@ h3 {
 }
 h1,
 h2 {
-  font: 400 clamp(52px, 6.4vw, 108px)/1.05 var(--display);
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
+  font:
+    740 clamp(48px, 6.4vw, 108px)/1.01 "Manrope Variable",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.075em;
 }
 h3 {
   font-size: clamp(18px, 1.6vw, 24px);
@@ -107,7 +110,7 @@ img {
   top: 15px;
 }
 .wrap {
-  width: min(87%, 1500px);
+  width: min(88%, 1500px);
   margin-inline: auto;
 }
 .actions,
@@ -130,7 +133,7 @@ img {
   gap: 22px;
   border: 1px solid #ffffff4a;
   background: #ffffff05;
-  border-radius: 999px;
+  border-radius: 4px;
   min-height: 54px;
   padding: 0 26px;
   font-size: 15px;
@@ -150,10 +153,17 @@ img {
   transition: transform 0.32s var(--ease);
 }
 .circle {
+  border-radius: 50%;
   padding: 0;
   width: 46px;
   min-height: 46px;
   flex-shrink: 0;
+}
+.btn:not(.circle) {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+.btn:focus-visible {
+  box-shadow: inset 0 0 0 3px currentColor;
 }
 .btn.primary {
   background: var(--orange);
@@ -192,8 +202,8 @@ img {
   color: var(--orange);
 }
 .label span {
-  width: 5px;
-  height: 1.1em;
+  width: 3px;
+  height: 1em;
   margin: 0 16px 0 3px;
   transform: skew(-24deg);
   background: var(--orange);
@@ -211,11 +221,12 @@ img {
     border-color 0.32s;
 }
 .mast.solid {
-  background: #0d0d0ee8;
+  background: #050505de;
   backdrop-filter: blur(20px);
   border-color: var(--line);
 }
 .bar {
+  width: min(92%, 1900px);
   height: var(--nav);
   justify-content: space-between;
   position: relative;
@@ -244,7 +255,7 @@ img {
 }
 .bar nav {
   display: flex;
-  gap: clamp(24px, 3vw, 55px);
+  gap: clamp(24px, 3.1vw, 55px);
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -266,14 +277,14 @@ img {
 .bar nav i {
   position: absolute;
   background: var(--orange);
-  height: 2px;
-  left: 0;
-  right: 0;
-  bottom: 2px;
+  width: 6px;
+  height: 6px;
+  left: -13px;
+  top: calc(50% - 3px);
 }
 .joinBtn {
-  background: var(--ink);
-  color: #121212;
+  background: var(--orange);
+  color: #090909;
   border: none;
   gap: 16px;
   min-height: 45px;
@@ -281,7 +292,7 @@ img {
   font-size: 14px;
 }
 .joinBtn:hover {
-  background: var(--orange);
+  background: var(--ink);
 }
 .menu {
   display: none;
@@ -332,6 +343,14 @@ img {
   height: 2px;
   background: var(--orange);
   animation: sweep 0.85s ease-in-out infinite;
+}
+footer .lettering {
+  color: #373737;
+  margin-bottom: 3vw;
+  transition: color 0.6s;
+}
+footer .lettering:hover {
+  color: var(--orange);
 }
 footer {
   border-top: 1px solid var(--line);
@@ -457,6 +476,7 @@ footer a:hover {
     border-top: 1px solid var(--line);
   }
   .bar nav i {
+    top: auto;
     width: 8px;
     height: 8px;
     border-radius: 50%;

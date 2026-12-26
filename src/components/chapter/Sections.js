@@ -1,3 +1,4 @@
+import Signal from "./Signal";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Plus } from "lucide-react";
@@ -7,6 +8,7 @@ import { brand, questions } from "@/content/site";
 export function PageHeading({ label, children, description }) {
   return (
     <div className="pageHeading">
+      <Signal />
       <Label>{label}</Label>
       <h1>{children}</h1>
       {description && <p className="intro">{description}</p>}

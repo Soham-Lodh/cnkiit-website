@@ -10,8 +10,10 @@ test("brush paints a fading trail and scroll fully reveals the ninja", async ({ 
       .locator(".hero canvas")
       .evaluate((c) => c.getContext("2d").getImageData(c.width / 2, c.height / 2, 1, 1).data[3]);
   expect(await sample()).toBe(0);
-  await page.mouse.move(390, 360);
-  await page.mouse.move(640, 360, { steps: 5 });
+  const box = await page.locator(".hero canvas").boundingBox();
+  const y = box.y + box.height / 2;
+  await page.mouse.move(390, y);
+  await page.mouse.move(box.x + box.width / 2, y, { steps: 5 });
   await expect.poll(sample).toBe(255);
   await expect.poll(sample).toBe(0);
   await page.mouse.wheel(0, 500);
@@ -43,7 +45,9 @@ test("mobile event album navigates images without registration", async ({ page }
   await expect(page.locator("dialog")).toBeHidden();
 });
 
-test("domain links open two-page profiles, with direct search and archived books", async ({ page }) => {
+test("domain links open two-page profiles, with direct search and archived books", async ({
+  page,
+}) => {
   await page.goto("/about");
   await page.getByRole("link", { name: /Web Development/i }).click();
   const reader = page.getByRole("dialog");
@@ -106,16 +110,19 @@ test("narrow screens have no horizontal overflow", async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator("h1")).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(
-      320,
-    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      path,
+    ).toBeLessThanOrEqual(320);
   }
 });
 
 test.describe("touch motion preferences", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
-  test("switching to reduced motion stops the idle brush and keeps tap reveal", async ({ page }) => {
+  test("switching to reduced motion stops the idle brush and keeps tap reveal", async ({
+    page,
+  }) => {
     await page.goto("/");
     const painted = () =>
       page.locator(".hero canvas").evaluate((canvas) => {
@@ -134,4 +141,46 @@ test.describe("touch motion preferences", () => {
     await page.getByRole("button", { name: "Show title" }).tap();
     await expect.poll(painted).toBe(false);
   });
+});
+
+test("the domain explorer rotates on drag and opens the selected team's book", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const area = page.getByRole("region", { name: "Explore domains" });
+  const canvas = area.locator("canvas");
+  await canvas.scrollIntoViewIfNeeded();
+  const sample = () =>
+    canvas.evaluate((c) => {
+      const data = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+      let score = 0;
+      for (let i = 0; i < data.length; i += 16) score += data[i];
+      return score;
+    });
+  const painted = () =>
+    canvas.evaluate((c) => {
+      const data = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+      return data.some((v) => v !== 0);
+    });
+  await expect.poll(painted).toBe(true);
+  const before = await sample();
+  const box = await canvas.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.4, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(sample).not.toEqual(before);
+  await area.getByText("Tune particles").click();
+  const twist = area.getByRole("slider", { name: "Twist" });
+  await twist.press("ArrowRight");
+  await expect(twist).toHaveValue("0.1");
+  await expect(area.getByRole("heading")).toHaveText("Web Development");
+  await area.getByRole("button", { name: "Reset particles" }).click();
+  await expect(twist).toHaveValue("0");
+  await area.getByRole("button", { name: "Next domain" }).click();
+  await expect(area.getByRole("heading")).toHaveText("AI / Machine Learning");
+  await page.keyboard.press("ArrowLeft");
+  await expect(area.getByRole("heading")).toHaveText("Web Development");
+  await area.getByRole("button", { name: "App Development" }).click();
+  await area.getByRole("link", { name: /Meet the team/ }).click();
+  await expect(page.getByRole("dialog", { name: "App Development member book" })).toBeVisible();
 });

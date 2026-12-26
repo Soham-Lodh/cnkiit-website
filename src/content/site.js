@@ -12,10 +12,10 @@ export const brand = {
   location: "Bhubaneswar, Odisha, India",
   url: "https://www.cnkiit.in",
   logo: "/logoLight.png",
-  backdrop: "/eclipse.webp",
-  ninja: "/shinobi.webp",
+  backdrop: "/carbon.webp",
+  ninja: "/signal.webp",
   teamPhoto: "/memberHero.jpg",
-  banner: "/Hero.png",
+  banner: "/shinobi.webp",
   description:
     "Meet the students behind Coding Ninjas at KIIT, Bhubaneswar. Explore events, project teams and recruitment.",
 };
@@ -40,7 +40,7 @@ export const recruitment = {
   photo: "/event1.jpg",
 };
 export const copy = {
-  home: "Bring a half-built app, a tricky algorithm, or your first design. At KIIT, we learn by working through problems together in workshops, coding contests, and student projects.",
+  home: "At KIIT, we build apps, train models and race the clock in coding contests. Bring a bug you’re stuck on or a prototype you want to try. Find someone to build it with.",
   about:
     "Coding Ninjas is a student-run tech community at KIIT University in Bhubaneswar. We bring students from different disciplines together to build software and learn from each other.",
   contact:

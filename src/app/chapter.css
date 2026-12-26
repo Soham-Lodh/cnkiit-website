@@ -1,4 +1,18 @@
 /* Shared editorial layout */
+.page:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(92svh, 900px);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 84% 28%, #fc550c16, transparent 51%),
+    repeating-linear-gradient(90deg, transparent 0 calc(8vw - 1px), #fff1 8vw);
+  mask-image: linear-gradient(black, transparent);
+}
 .page {
   padding-block: calc(var(--nav) + clamp(48px, 6vw, 112px)) clamp(72px, 9vw, 160px);
 }
@@ -9,10 +23,10 @@
   animation: fadeUp 0.6s var(--ease);
 }
 .pageHeading h1 {
-  font-size: clamp(60px, 8.5vw, 150px);
+  font-size: clamp(46px, 7.6vw, 146px);
 }
 .split .pageHeading h1 {
-  font-size: clamp(56px, 7vw, 110px);
+  font-size: clamp(48px, 6.4vw, 112px);
 }
 .block {
   padding-block: clamp(75px, 9vw, 160px);
@@ -84,7 +98,7 @@
   display: block;
   overflow: hidden;
   position: relative;
-  border-radius: 20px;
+  border-radius: 3px;
   background: var(--surface);
 }
 .strip {
@@ -108,7 +122,7 @@
   padding: 52px 24px 22px;
   background: linear-gradient(transparent, #000b);
   pointer-events: none;
-  border-radius: 0 0 20px 20px;
+  border-radius: 0 0 3px 3px;
 }
 .gallery .controls button {
   pointer-events: auto;
@@ -137,8 +151,7 @@
 }
 .banner img {
   z-index: -2;
-  object-position: center 52%;
-  filter: saturate(0.75);
+  object-position: center 40%;
 }
 .banner:after {
   content: "";
@@ -154,10 +167,10 @@
 @supports (animation-timeline: view()) {
   @keyframes widen {
     from {
-      clip-path: inset(6% 12% round 24px);
+      clip-path: inset(6% 12% round 3px);
     }
     to {
-      clip-path: inset(0 round 20px);
+      clip-path: inset(0 round 3px);
     }
   }
   @keyframes approach {
@@ -168,7 +181,8 @@
       transform: scale(1);
     }
   }
-  .panorama,
+  .gallery .viewport,
+  .joinPhoto,
   .banner img {
     animation: widen linear both;
     animation-timeline: view();
@@ -194,7 +208,7 @@
   width: 100%;
   position: relative;
   isolation: isolate;
-  border-radius: 18px;
+  border-radius: 3px;
   overflow: hidden;
   background: var(--surface);
   padding: clamp(18px, 2vw, 32px);
@@ -211,8 +225,38 @@
   background: linear-gradient(#0008, transparent 35%, #06060611 48%, #050505f7 100%);
 }
 .poster h3 {
-  font: 400 clamp(38px, 4.15vw, 78px)/1.15 var(--display);
-  text-transform: uppercase;
+  font:
+    730 clamp(28px, 3.4vw, 72px)/1.12 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.065em;
+}
+.posterTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.posterTop .micro {
+  text-shadow: 0 1px 5px #000;
+}
+.poster:is(:hover, :focus-visible) .circle {
+  background: var(--orange);
+  color: black;
+}
+@media (min-width: 961px) {
+  .posters:has(> :nth-child(3):last-child) {
+    display: flex;
+    gap: 0.75vw;
+    min-height: clamp(420px, 39vw, 675px);
+  }
+  .posters:has(> :nth-child(3):last-child) .poster {
+    aspect-ratio: auto;
+    flex: 1;
+    min-width: 0;
+    transition: flex 0.75s var(--ease);
+  }
+  .posters:has(> :nth-child(3):last-child) .poster:is(:hover, :focus-visible) {
+    flex: 1.65;
+  }
 }
 .poster svg {
   margin-left: auto;
@@ -295,7 +339,7 @@ textarea,
 select {
   background: #1b1b1d;
   border: 1px solid #ffffff40;
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 14px 16px;
   width: 100%;
   min-width: 0;
@@ -331,7 +375,8 @@ select {
 .compose {
   padding: clamp(22px, 3.5vw, 56px);
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 3px;
+  border-top: 2px solid var(--orange);
   background: var(--surface);
   display: grid;
   gap: 22px;
@@ -362,7 +407,7 @@ select {
     gap: 4vw;
   }
   .poster h3 {
-    font-size: 4vw;
+    font-size: 3vw;
   }
 }
 @media (max-width: 760px) {
@@ -380,13 +425,13 @@ select {
     min-height: 305px;
   }
   .poster h3 {
-    font-size: clamp(39px, 10vw, 68px);
+    font-size: clamp(36px, 10vw, 68px);
   }
   .posters {
     gap: 20px;
   }
   .panorama {
-    border-radius: 12px;
+    border-radius: 4px;
   }
   .domain {
     gap: 14px;
@@ -433,7 +478,7 @@ select {
   align-items: start;
 }
 .photos button {
-  border-radius: 16px;
+  border-radius: 3px;
   overflow: hidden;
   cursor: zoom-in;
 }
@@ -500,4 +545,57 @@ dialog::backdrop {
     max-height: 64svh;
     object-fit: contain;
   }
+}
+
+.pageHeading {
+  position: relative;
+  isolation: isolate;
+}
+.pageHeading .signal {
+  position: absolute;
+  z-index: -1;
+  right: -6.8%;
+  top: 50%;
+  width: min(64vw, 1030px);
+  transform: translateY(-50%);
+  color: #ff5922;
+  opacity: 0.86;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 18%, black 100%);
+}
+.split .pageHeading .signal {
+  display: none;
+}
+.signal path {
+  stroke-dasharray: 1;
+  animation: trace 1.4s var(--ease) backwards;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: -1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (max-width: 760px) {
+  .pageHeading .signal {
+    right: -5.4%;
+    top: -20%;
+    width: 85vw;
+    opacity: 0.5;
+  }
+}
+.viewport:after,
+.joinPhoto:after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  background:
+    linear-gradient(white, white) 0 0/17px 1px,
+    linear-gradient(white, white) 0 0/1px 17px,
+    linear-gradient(white, white) 100% 0/17px 1px,
+    linear-gradient(white, white) 100% 0/1px 17px;
+  background-repeat: no-repeat;
 }

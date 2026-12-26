@@ -1,3 +1,4 @@
+import Wordmark from "../chapter/Wordmark";
 import Link from "next/link";
 import { ArrowUp, Instagram, Linkedin } from "lucide-react";
 import { Brand } from "../chapter/Brand";
@@ -36,6 +37,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
+        <Wordmark />
         <div className="footLine">
           <span>
             © {new Date().getFullYear()} {brand.name} {brand.chapter}

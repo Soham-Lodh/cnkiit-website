@@ -1,4 +1,4 @@
-import Image from "next/image";
+import DomainExplorer from "@/components/Landing/DomainExplorer";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import HeroSection from "@/components/Landing/Herosection";
@@ -6,10 +6,9 @@ import { Label } from "@/components/chapter/Brand";
 import EventCards from "@/components/chapter/Events";
 import Gallery from "@/components/chapter/Gallery";
 import { JoinBanner } from "@/components/chapter/Sections";
-import { brand, copy, rosters, currentYear, events } from "@/content/site";
+import { copy, events } from "@/content/site";
 
 export default function Home() {
-  const domains = rosters[currentYear].slice(1);
   return (
     <>
       <HeroSection />
@@ -18,9 +17,7 @@ export default function Home() {
           <div className="story">
             <Label>Inside the chapter</Label>
             <h2>
-              Beyond the
-              <br />
-              <em>classroom.</em>
+              Code with <em>people.</em>
             </h2>
             <p className="intro">{copy.home}</p>
             <Link className="textLink" href="/about">
@@ -29,6 +26,9 @@ export default function Home() {
           </div>
           <Gallery />
         </section>
+      </div>
+      <DomainExplorer />
+      <div className="wrap">
         <section className="block divided">
           <div className="sectionHead" data-reveal>
             <div>
@@ -42,24 +42,6 @@ export default function Home() {
             </Link>
           </div>
           <EventCards items={events.slice(0, 3)} />
-        </section>
-        <section className="block divided">
-          <div className="sectionHead" data-reveal>
-            <div>
-              <Label>
-                {domains.length} domains • {currentYear}
-              </Label>
-              <h2>
-                Meet the <em>ninjas.</em>
-              </h2>
-            </div>
-            <Link href="/members" className="textLink">
-              Member directory <ArrowRight />
-            </Link>
-          </div>
-          <Link className="panorama" href="/members" aria-label="Meet the chapter members">
-            <Image src={brand.teamPhoto} alt={brand.name + " team"} fill sizes="90vw" />
-          </Link>
         </section>
       </div>
       <JoinBanner />

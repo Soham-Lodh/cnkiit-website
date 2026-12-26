@@ -2,7 +2,7 @@
 // inside the union of the temporary brush and the expanding scroll aperture.
 export function mountReveal(track, onOpen) {
   const hero = track.firstElementChild,
-    figure = hero;
+    figure = hero.querySelector(".landscape");
   const art = hero.querySelector(".hiddenNinja"),
     canvas = hero.querySelector("canvas"),
     ctx = canvas.getContext("2d");
@@ -25,25 +25,35 @@ export function mountReveal(track, onOpen) {
     previousAuto = null,
     lastMove = performance.now();
   function addStamp(x, y, now) {
-    const base = Math.min(180, Math.max(W, 260) * (coarse ? 0.15 : 0.12)),
+    const base = Math.min(
+        180,
+        Math.max(Math.min(W, hero.clientWidth), 260) * (coarse ? 0.15 : 0.12),
+      ),
       lobes = [];
     const n = 3 + Math.floor(Math.random() * 3);
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2,
         d = Math.random() * base * 0.45;
-      lobes.push({ dx: Math.cos(a) * d, dy: Math.sin(a) * d, r: base * (0.45 + Math.random() * 0.55) });
+      lobes.push({
+        dx: Math.cos(a) * d,
+        dy: Math.sin(a) * d,
+        r: base * (0.45 + Math.random() * 0.55),
+      });
     }
     stamps.push({ x, y, now, lobes });
     if (stamps.length > 120) stamps.shift();
   }
   function pointerTo(clientX, clientY, now) {
     const bounds = figure.getBoundingClientRect(),
-      x = clientX - bounds.left,
-      y = clientY - bounds.top;
+      x = ((clientX - bounds.left) * W) / bounds.width,
+      y = ((clientY - bounds.top) * H) / bounds.height;
     if (last) {
       const steps = Math.min(
         40,
-        Math.ceil(Math.hypot(x - last.x, y - last.y) / (Math.max(W, 260) * 0.04)),
+        Math.ceil(
+          Math.hypot(x - last.x, y - last.y) /
+            (Math.max(Math.min(W, hero.clientWidth), 260) * 0.04),
+        ),
       );
       for (let i = 1; i < steps; i++)
         addStamp(last.x + ((x - last.x) * i) / steps, last.y + ((y - last.y) * i) / steps, now);
@@ -56,7 +66,7 @@ export function mountReveal(track, onOpen) {
   function autoWander(now) {
     if (now - lastMove < 2500) return;
     autoT += 0.016;
-    const x = W * (0.5 + Math.sin(autoT * 1.3) * 0.28),
+    const x = W * (0.5 + Math.sin(autoT * 1.3) * 0.17),
       y = H * (0.44 + Math.sin(autoT * 0.9 + 1) * 0.17);
     if (!previousAuto || Math.hypot(x - previousAuto.x, y - previousAuto.y) > W * 0.02) {
       addStamp(x, y, now);
@@ -88,7 +98,8 @@ export function mountReveal(track, onOpen) {
       return leave();
     pointerTo(e.clientX, e.clientY, performance.now());
     if (e.pointerType === "mouse") {
-      dot.style.transform = "translate(" + last.x + "px," + last.y + "px)";
+      const bounds = hero.getBoundingClientRect();
+      dot.style.transform = `translate(${e.clientX - bounds.left}px,${e.clientY - bounds.top}px)`;
       hero.classList.add("painting");
     }
     schedule();
@@ -97,6 +108,10 @@ export function mountReveal(track, onOpen) {
     frame = 0;
     clearTimeout(timer);
     if (!visible || !dest || !ctx) return;
+    hero.style.setProperty("--progress", progress);
+    figure.style.transform = reduced.matches
+      ? "translateX(-50%)"
+      : `translate(-50%,${-16 * progress}%) scale(${1 + 0.28 * progress})`;
     // A frame can run after the preference changes but before the change event.
     if (reduced.matches) stamps = [];
     const wander = coarse && !reduced.matches && progress === 0 && !last;
@@ -129,7 +144,7 @@ export function mountReveal(track, onOpen) {
       clearTimeout(timer);
       return;
     }
-    const fraction = Math.max(0, -bounds.top / Math.max(1, bounds.height - H));
+    const fraction = Math.max(0, -bounds.top / Math.max(1, bounds.height - hero.clientHeight));
     progress = reduced.matches ? Number(fraction >= 0.45) : Math.min(1, fraction / 0.85);
     if (progress === 1) {
       stamps = [];
@@ -140,19 +155,12 @@ export function mountReveal(track, onOpen) {
   }
   function resize() {
     coarse = touch.matches;
-    W = hero.clientWidth;
-    H = hero.clientHeight;
+    W = figure.clientWidth;
+    H = figure.clientHeight;
     ratio = Math.min(devicePixelRatio, 2, Math.sqrt(4000000 / (W * H)));
     canvas.width = Math.round(W * ratio);
     canvas.height = Math.round(H * ratio);
-    const r = art.getBoundingClientRect(),
-      box = hero.getBoundingClientRect();
-    if (art.naturalWidth) {
-      const scale = Math.max(r.width / art.naturalWidth, r.height / art.naturalHeight);
-      const w = art.naturalWidth * scale,
-        h = art.naturalHeight * scale;
-      dest = [r.left - box.left + (r.width - w) / 2, r.top - box.top + (r.height - h) / 2, w, h];
-    }
+    if (art.naturalWidth) dest = [0, 0, W, H];
     leave();
     stamps = [];
     previousAuto = null;
@@ -175,6 +183,7 @@ export function mountReveal(track, onOpen) {
   listen(touch, "change", resize);
   const observer = new ResizeObserver(resize);
   observer.observe(hero);
+  observer.observe(figure);
   resize();
   return () => {
     controller.abort();
