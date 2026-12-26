@@ -1,12 +1,14 @@
 "use client";
-import Image from "next/image";
+import Media from "@/components/chapter/Media";
+import { Playback, useCycle } from "@/components/useCycle";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
-export default function Album({ title, images }) {
+export default function Album({ name, images }) {
   const dialog = useRef(null),
     touch = useRef(null);
   const [current, setCurrent] = useState(null);
   const step = (delta) => setCurrent((i) => (i + delta + images.length) % images.length);
+  const cycle = useCycle(dialog, () => step(1), current !== null && images.length > 1);
   return (
     <>
       <div className="photos">
@@ -19,11 +21,10 @@ export default function Album({ title, images }) {
             }}
             aria-label={"Open image " + (i + 1)}
           >
-            <Image
+            <Media
               src={src}
-              alt={title + " — " + (i + 1)}
-              width={1200}
-              height={800}
+              alt={name + " — " + (i + 1)}
+              fill
               sizes="(max-width:760px) 90vw,60vw"
               priority={i === 0}
             />
@@ -33,7 +34,7 @@ export default function Album({ title, images }) {
       <dialog
         ref={dialog}
         className="viewer"
-        aria-label={title}
+        aria-label={name}
         onClose={() => setCurrent(null)}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") step(1);
@@ -51,14 +52,21 @@ export default function Album({ title, images }) {
           <X />
         </button>
         {current !== null && (
-          <Image src={images[current]} alt={title + " — " + (current + 1)} fill sizes="100vw" />
+          <Media
+            key={current}
+            src={images[current]}
+            alt={name + " — " + (current + 1)}
+            fill
+            sizes="100vw"
+          />
         )}
         {images.length > 1 && (
           <div className="controls">
             <button className="circle" aria-label="Previous image" onClick={() => step(-1)}>
               <ArrowLeft />
             </button>
-            <span aria-live="polite">
+            <Playback cycle={cycle} label="album" />
+            <span aria-live={cycle.paused ? "polite" : "off"}>
               {current + 1} / {images.length}
             </span>
             <button className="circle" aria-label="Next image" onClick={() => step(1)}>

@@ -14,3 +14,7 @@ export function pageMeta(title, path, description, image = brand.ninja) {
     openGraph: { title: title + " | " + fullName, description, url: path, images: [image] },
   };
 }
+
+export function routeMeta({ title, path, description }) {
+  return pageMeta(title, path, description);
+}

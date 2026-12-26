@@ -1,19 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Rotate3D,
-  SlidersHorizontal,
-  RotateCcw,
-} from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight, Rotate3D, SlidersHorizontal, RotateCcw } from "lucide-react";
+import Link from "@/components/ChapterLink";
 import { Label } from "../chapter/Brand";
 import { sculpture } from "./sculpture";
-import { currentYear, rosters } from "@/content/site";
+import { pages, copy, domains as teams } from "@/content/site";
+import { useCycle, Playback } from "../useCycle";
 
-const teams = rosters[currentYear].slice(1);
 const numeral = (n) => String(n).padStart(2, "0");
 
 export default function DomainExplorer() {
@@ -21,6 +14,9 @@ export default function DomainExplorer() {
   const screen = useRef(null),
     scene = useRef(null);
   const team = teams[index];
+  const root = useRef(null),
+    start = useRef(null);
+  const cycle = useCycle(root, () => change(1), teams.length > 1);
   const [twist, setTwist] = useState(0),
     [size, setSize] = useState(1);
   useEffect(() => {
@@ -32,6 +28,7 @@ export default function DomainExplorer() {
   useEffect(() => {
     if (team) scene.current.set(team.icon);
   }, [team]);
+  useEffect(() => scene.current?.enable(cycle.visible || teams.length === 1), [cycle.visible]);
   useEffect(() => scene.current?.adjust(twist, size), [twist, size]);
   if (!team) return null;
   function change(step) {
@@ -40,6 +37,7 @@ export default function DomainExplorer() {
   return (
     <section
       className="explorer"
+      ref={root}
       aria-label="Explore domains"
       onKeyDown={(e) => {
         if (e.target.tagName === "INPUT") return;
@@ -100,26 +98,36 @@ export default function DomainExplorer() {
             </details>
           </div>
         </div>
-        <div className="selection">
+        <div
+          className="selection"
+          onTouchStart={(e) => {
+            start.current = e.touches[0];
+          }}
+          onTouchEnd={(e) => {
+            if (!start.current) return;
+            const dx = start.current.clientX - e.changedTouches[0].clientX,
+              dy = start.current.clientY - e.changedTouches[0].clientY;
+            if (Math.abs(dx) > Math.max(45, 1.5 * Math.abs(dy))) change(Math.sign(dx));
+            start.current = null;
+          }}
+        >
           <Label>
-            Domains &nbsp; {numeral(index + 1)} / {numeral(teams.length)}
+            {copy.domainLabel} &nbsp; {numeral(index + 1)} / {numeral(teams.length)}
           </Label>
-          <div aria-live="polite" aria-atomic="true">
+          <div aria-live={cycle.paused || cycle.reduced ? "polite" : "off"} aria-atomic="true">
             <div className="selectedTeam" key={team.title}>
               <h2>{team.title}</h2>
               <p className="intro">{team.description}</p>
-              <Link className="textLink" href={"/members?domain=" + encodeURIComponent(team.title)}>
-                Meet the team ({team.members.length}) <ArrowUpRight />
+              <Link
+                className="textLink"
+                href={pages.members.path + "?domain=" + encodeURIComponent(team.title)}
+              >
+                {copy.meetTeam} ({team.members.length}) <ArrowUpRight />
               </Link>
             </div>
           </div>
           <div className="controls">
-            <button className="circle" aria-label="Previous domain" onClick={() => change(-1)}>
-              <ArrowLeft />
-            </button>
-            <button className="circle" aria-label="Next domain" onClick={() => change(1)}>
-              <ArrowRight />
-            </button>
+            <Playback cycle={cycle} label="domain rotation" />
             <div className="indexes">
               {teams.map(({ title }, i) => (
                 <button

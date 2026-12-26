@@ -14,7 +14,7 @@ const covers = [
 ];
 export const volume = (i) => String(i + 1).padStart(2, "0");
 export function binding(i) {
-  const [color, ink] = covers[i % covers.length];
+  const [color, ink] = covers[(i + 1) % covers.length];
   return { "--binding": color, "--foil": ink, "--lean": i * 19 - 11 + "deg" };
 }
 export function Jacket({ team, book, year }) {

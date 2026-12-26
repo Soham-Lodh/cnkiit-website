@@ -1,0 +1,162 @@
+.playback {
+  display: inline-grid;
+  place-items: center;
+  min-width: 42px;
+  min-height: 42px;
+  border-radius: 50%;
+  background: #080808ab;
+  color: #fff;
+  border: 1px solid #ffffff55;
+}
+.playback:hover {
+  background: var(--orange);
+  color: black;
+}
+.shimmer,
+.skeleton
+  :is(
+    h1,
+    h2,
+    h3,
+    p,
+    .textLink,
+    .btn,
+    .leaderPhoto,
+    .mentorPhoto,
+    .volume,
+    .poster,
+    .viewport,
+    .joinPhoto,
+    .photos button,
+    input,
+    select,
+    textarea,
+    .lettering svg,
+    .landscape
+  ) {
+  background: linear-gradient(103deg, #191919 30%, #303030 48%, #191919 65%) 110% 0 / 250% 100%;
+  animation: shimmer 1.55s linear infinite;
+  border-radius: 5px;
+}
+@keyframes shimmer {
+  to {
+    background-position: -60% 0;
+  }
+}
+.imageLoading {
+  animation-play-state: paused;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.missingPhoto {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  font-size: 14px;
+  color: var(--dim);
+}
+.waitingImage {
+  opacity: 0;
+}
+.loadedImage {
+  animation: mediaIn 0.38s var(--ease);
+}
+@keyframes mediaIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.skeleton {
+  pointer-events: none;
+  background: var(--bg);
+  overflow: hidden;
+}
+.skeleton * {
+  color: transparent !important;
+  text-shadow: none !important;
+  border-color: transparent !important;
+  transition: none !important;
+}
+.skeleton :is(svg:not(.lettering svg), img, .spine, .jacket, .label span, .signal) {
+  visibility: hidden;
+}
+.skeleton :is(.pageHeading, .hero .lettering, .shelf, .label, .strip, .sectionHead, .story) {
+  animation: none;
+  opacity: 1;
+}
+.skeleton .label {
+  width: fit-content;
+}
+.skeleton input::placeholder,
+.skeleton textarea::placeholder {
+  color: transparent !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .playback {
+    display: none;
+  }
+}
+.skeleton .hero h1 {
+  animation: none;
+  background: none;
+  width: var(--title-width);
+}
+.skeleton .compose label {
+  color: transparent;
+}
+.skeleton .compose :is(input, textarea) {
+  resize: none;
+}
+.pendingRoute {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  pointer-events: auto;
+  height: 100dvh;
+}
+.skeleton .hero .landscape {
+  mask-image: radial-gradient(ellipse 48% 58%, #000 50%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer,
+  .skeleton * {
+    animation: none !important;
+  }
+}
+.skeleton .pageHeading {
+  animation: none;
+}
+.skeleton .poster:after,
+.skeleton .viewport:after,
+.skeleton .viewport:before {
+  visibility: hidden;
+}
+.skeleton .hero h1 small:before,
+.skeleton .hero h1 small:after {
+  visibility: hidden;
+}
+.skeleton .hero h1 small {
+  background: #212121;
+}
+.skeleton .poster .circle,
+.skeleton .poster h3 {
+  visibility: hidden;
+}
+.skeleton .hero .lettering svg {
+  background-color: #232323;
+}
+.skeleton .gallery .viewport {
+  animation: shimmer 1.55s linear infinite;
+}
+.skeleton .btn,
+.skeleton .textLink {
+  border-color: transparent;
+}
+.skeleton .hero .lettering svg path {
+  fill: transparent;
+}

@@ -187,3 +187,25 @@
     max-width: 65%;
   }
 }
+.selection {
+  min-width: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.selection h2 {
+  min-height: 2.1em;
+  font-size: clamp(38px, 5vw, 92px);
+}
+.selection .intro {
+  min-height: 3.2em;
+}
+.indexes button {
+  min-width: 18px;
+}
+@media (max-width: 760px) {
+  .selection h2 {
+    font-size: clamp(30px, 8.2vw, 54px);
+  }
+  .indexes {
+    max-width: 80%;
+  }
+}

@@ -1,12 +1,12 @@
 import DomainExplorer from "@/components/Landing/DomainExplorer";
-import Link from "next/link";
+import Link from "@/components/ChapterLink";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import HeroSection from "@/components/Landing/Herosection";
 import { Label } from "@/components/chapter/Brand";
 import EventCards from "@/components/chapter/Events";
 import Gallery from "@/components/chapter/Gallery";
-import { JoinBanner } from "@/components/chapter/Sections";
-import { copy, events } from "@/content/site";
+import { JoinBanner, Heading } from "@/components/chapter/Sections";
+import { copy, events, pages, featuredEventCount } from "@/content/site";
 
 export default function Home() {
   return (
@@ -15,13 +15,13 @@ export default function Home() {
       <div className="wrap">
         <section id="chapter" className="block split" data-reveal>
           <div className="story">
-            <Label>Inside the chapter</Label>
+            <Label>{pages.home.label}</Label>
             <h2>
-              Code with <em>people.</em>
+              <Heading text={pages.home.heading} />
             </h2>
             <p className="intro">{copy.home}</p>
-            <Link className="textLink" href="/about">
-              More about us <ArrowUpRight />
+            <Link className="textLink" href={pages.about.path}>
+              {copy.chapterLink} <ArrowUpRight />
             </Link>
           </div>
           <Gallery />
@@ -32,16 +32,16 @@ export default function Home() {
         <section className="block divided">
           <div className="sectionHead" data-reveal>
             <div>
-              <Label>Chapter highlights</Label>
+              <Label>{copy.highlights}</Label>
               <h2>
-                Our <em>events.</em>
+                <Heading text={copy.eventsHeading} />
               </h2>
             </div>
-            <Link href="/events" className="textLink">
-              All events <ArrowRight />
+            <Link href={pages.events.path} className="textLink">
+              {copy.allEvents} <ArrowRight />
             </Link>
           </div>
-          <EventCards items={events.slice(0, 3)} />
+          <EventCards items={events.slice(0, featuredEventCount)} />
         </section>
       </div>
       <JoinBanner />

@@ -1,34 +1,28 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import Media from "@/components/chapter/Media";
+import Link from "@/components/ChapterLink";
 import { FAQ, PageHeading } from "@/components/chapter/Sections";
-import { recruitment } from "@/content/site";
-import { pageMeta } from "@/lib/chapter";
+import { pages, recruitment, copy } from "@/content/site";
+import { routeMeta } from "@/lib/chapter";
 
-export const metadata = pageMeta(
-  "Join us",
-  "/join",
-  "Find recruitment updates and explore teams at Coding Ninjas KIIT.",
-);
+export const metadata = routeMeta(pages.join);
 export default function Join() {
   return (
     <div className="wrap page compact">
       <section className="split">
         <div>
-          <PageHeading label="Recruitment" description={recruitment.description}>
-            Become a <em>ninja.</em>
-          </PageHeading>
+          <PageHeading page={pages.join} description={recruitment.description} />
           <div className="actions">
             <a href={recruitment.url} className="btn primary">
               {recruitment.label} <ArrowUpRight />
             </a>
-            <Link className="textLink" href="/about#domains">
-              Explore teams <ArrowRight />
+            <Link className="textLink" href={pages.about.path + "#domains"}>
+              {copy.joinTeams} <ArrowRight />
             </Link>
           </div>
         </div>
         <div className="joinPhoto">
-          <Image
+          <Media
             src={recruitment.photo}
             alt="Students at a chapter gathering on campus"
             priority

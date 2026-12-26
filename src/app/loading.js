@@ -1,9 +1,8 @@
-import { LoadingMark } from "@/components/chapter/Brand";
+"use client";
+import { usePathname } from "next/navigation";
+import RouteSkeleton from "@/components/RouteSkeleton";
 
 export default function Loading() {
-  return (
-    <div className="loadingScreen">
-      <LoadingMark />
-    </div>
-  );
+  const path = usePathname();
+  return <RouteSkeleton path={path} />;
 }

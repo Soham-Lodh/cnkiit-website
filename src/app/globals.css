@@ -1,3 +1,4 @@
+@import "./media.css";
 @import "./chapter.css";
 @import "./reveal.css";
 @import "./explorer.css";
@@ -188,7 +189,6 @@ img {
 }
 .label,
 .scrollLink,
-.loadingMark span,
 .micro {
   display: flex;
   align-items: center;
@@ -241,8 +241,7 @@ img {
   line-height: 1;
   letter-spacing: -0.045em;
 }
-.brand svg,
-.loadingMark svg {
+.brand svg {
   color: var(--orange);
 }
 .brand small {
@@ -305,45 +304,6 @@ img {
   max-width: 44ch;
   text-wrap: pretty;
 }
-.loadingScreen,
-.curtain {
-  display: grid;
-  place-items: center;
-  background: var(--bg);
-}
-.loadingScreen {
-  height: 100svh;
-}
-.curtain {
-  z-index: 2;
-  animation: dismiss 0.38s 1.6s both;
-}
-.curtain.ready,
-.hero:focus-within .curtain {
-  animation-delay: 0s;
-}
-.loadingMark {
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-}
-.loadingMark svg {
-  width: 46px;
-  height: auto;
-}
-.loadingMark i {
-  background: #ffffff26;
-  width: 124px;
-  height: 2px;
-  overflow: hidden;
-}
-.loadingMark i:before {
-  content: "";
-  display: block;
-  height: 2px;
-  background: var(--orange);
-  animation: sweep 0.85s ease-in-out infinite;
-}
 footer .lettering {
   color: #373737;
   margin-bottom: 3vw;
@@ -388,27 +348,6 @@ footer a:hover {
   border-top: 1px solid var(--line);
   padding-block: 22px;
   font-size: 13px;
-}
-.footLine details {
-  margin-left: auto;
-  max-width: 45%;
-}
-.footLine summary {
-  padding-block: 12px;
-}
-@keyframes sweep {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-@keyframes dismiss {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
 }
 @keyframes fadeUp {
   from {
@@ -501,12 +440,6 @@ footer a:hover {
   }
   .footLine {
     flex-wrap: wrap;
-  }
-  .footLine details {
-    order: 1;
-    margin: 0;
-    max-width: 100%;
-    width: 100%;
   }
 }
 @media (max-width: 360px) {
