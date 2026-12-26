@@ -2,7 +2,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FAQ, PageHeading } from "@/components/chapter/Sections";
-import { instagram, pageMeta } from "@/components/data/chapter";
+import { recruitment } from "@/content/site";
+import { pageMeta } from "@/lib/chapter";
 
 export const metadata = pageMeta(
   "Join us",
@@ -14,15 +15,12 @@ export default function Join() {
     <div className="wrap page compact">
       <section className="split">
         <div>
-          <PageHeading
-            label="Recruitment"
-            description="Applications for the 2026 team have closed. Follow the chapter for the next recruitment announcement and application link."
-          >
+          <PageHeading label="Recruitment" description={recruitment.description}>
             Become a <em>ninja.</em>
           </PageHeading>
           <div className="actions">
-            <a href={instagram} className="btn primary">
-              Recruitment updates <ArrowUpRight />
+            <a href={recruitment.url} className="btn primary">
+              {recruitment.label} <ArrowUpRight />
             </a>
             <Link className="textLink" href="/about#domains">
               Explore teams <ArrowRight />
@@ -31,7 +29,7 @@ export default function Join() {
         </div>
         <div className="joinPhoto">
           <Image
-            src="/event1.jpg"
+            src={recruitment.photo}
             alt="Students at a chapter gathering on campus"
             priority
             fill

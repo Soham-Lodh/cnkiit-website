@@ -4,12 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 
-const shots = [
-  ["/slide2.jpg", "Chapter members gathered around a laptop"],
-  ["/slide3.jpg", "A mentor helping a student during a workshop"],
-  ["/slide1.jpg", "Chapter volunteers in a KIIT classroom"],
-  ["/event1.jpg", "Students posing for a group photo on campus"],
-];
+import { shots } from "@/content/site";
 
 export default function Gallery() {
   const [index, setIndex] = useState(0);

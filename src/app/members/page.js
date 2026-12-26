@@ -1,5 +1,6 @@
+import "./books.css";
 import { Suspense } from "react";
-import { pageMeta } from "@/components/data/chapter";
+import { pageMeta } from "@/lib/chapter";
 import { PageHeading, JoinBanner } from "@/components/chapter/Sections";
 import { LoadingMark } from "@/components/chapter/Brand";
 import Directory from "./Directory";
@@ -14,7 +15,7 @@ export default function Members() {
     <>
       <div className="wrap page">
         <PageHeading label="Member directory">
-          Our <em>ninjas.</em>
+          Our <em>domains.</em>
         </PageHeading>
         <Suspense fallback={<LoadingMark />}>
           <Directory />

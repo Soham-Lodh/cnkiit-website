@@ -1,7 +1,8 @@
+import Wordmark from "../chapter/Wordmark";
 import Link from "next/link";
 import { ArrowUp, Instagram, Linkedin } from "lucide-react";
 import { Brand } from "../chapter/Brand";
-import { email, instagram, linkedin, navigation } from "../data/chapter";
+import { brand, copy, email, instagram, linkedin, navigation } from "@/content/site";
 
 export default function Footer() {
   return (
@@ -11,9 +12,9 @@ export default function Footer() {
           <div>
             <Brand />
             <p>
-              KIIT University
+              {brand.campus}
               <br />
-              Bhubaneswar, Odisha, India
+              {brand.location}
             </p>
           </div>
           <nav aria-label="Footer">
@@ -36,14 +37,14 @@ export default function Footer() {
             </div>
           </div>
         </div>
+        <Wordmark />
         <div className="footLine">
-          <span>© {new Date().getFullYear()} Coding Ninjas KIIT Chapter</span>
+          <span>
+            © {new Date().getFullYear()} {brand.name} {brand.chapter}
+          </span>
           <details>
             <summary>Site credits</summary>
-            <p>
-              Soumyadip Maity, Ayush, Rupali Pasa, Sanskar Singh, Eshita Kapat, Anusuya Srivastava, Rahul
-              Ghosh and Arpita Aparna Sahay
-            </p>
+            <p>{copy.credits}</p>
           </details>
           <a className="circle" aria-label="Back to top" href="#top">
             <ArrowUp />
