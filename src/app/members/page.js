@@ -1,26 +1,26 @@
-'use client';
+import { Suspense } from "react";
+import { pageMeta } from "@/components/data/chapter";
+import { PageHeading, JoinBanner } from "@/components/chapter/Sections";
+import { LoadingMark } from "@/components/chapter/Brand";
+import Directory from "./Directory";
 
-import HeroSection from '@/components/membersUpdated/HeroSection';
-import MemberScroll from '@/components/membersUpdated/MemberScroll';
-import React,{useState, useRef} from 'react';
-
+export const metadata = pageMeta(
+  "Members",
+  "/members",
+  "Find Coding Ninjas KIIT members by name, domain, and year.",
+);
 export default function Members() {
-  const [currentDomain , setCurrentDomain] = useState(0);
-  const scrollContainerRef = useRef(null);
   return (
-    <div className="">
-      {/* <HeroSection /> */}
-      {/* <div className="pt-6 pb-12 md:pt-12 md:pb-20">
-        <DomainScroll 
-      currentDomain={currentDomain}
-      setCurrentDomain={setCurrentDomain}
-      scrollContainerRef={scrollContainerRef}
-      />
-      </div> */}
-
-      <HeroSection/>
-
-      <MemberScroll/>
-    </div>
+    <>
+      <div className="wrap page">
+        <PageHeading label="Member directory">
+          Our <em>ninjas.</em>
+        </PageHeading>
+        <Suspense fallback={<LoadingMark />}>
+          <Directory />
+        </Suspense>
+      </div>
+      <JoinBanner />
+    </>
   );
 }

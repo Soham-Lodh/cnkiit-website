@@ -647,5 +647,5 @@ export const domains = {
 export const leadershipData = leadership;
 export const domainsData = domains;
 
-const memberData2025 = { leadership, domains };
+const memberData2025 = { leadership, heads, domains };
 export default memberData2025;
