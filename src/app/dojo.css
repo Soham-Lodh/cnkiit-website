@@ -1,0 +1,400 @@
+@import "./kiko.css";
+.hero {
+  --title-top: max(calc(var(--nav) + 30px), 15svh);
+}
+.hero h1 small {
+  top: calc(100% + 2svh);
+  bottom: auto;
+  color: #ff8146;
+  font-weight: 700;
+  text-shadow: 0 2px 8px #000;
+}
+.landscape {
+  top: calc(var(--title-top) + var(--title-width) * 0.072 + 6.5svh);
+}
+.signatureMark {
+  text-align: center;
+  color: #f16a32;
+  padding: 2vw 0 3vw;
+  font: 600 clamp(12px, 1.4vw, 24px) var(--mono);
+  letter-spacing: 0.52em;
+  text-transform: uppercase;
+}
+.signatureMark .lettering {
+  color: #70645f;
+  margin-bottom: 1.6vw;
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    --title-top: max(calc(var(--nav) + 18px), 14svh);
+  }
+  .landscape {
+    top: calc(var(--title-top) + var(--title-width) * 0.32 + 7svh);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    --title-top: 88px;
+  }
+  .hero h1 small {
+    top: calc(100% + 6px);
+  }
+}
+.frameIndex {
+  display: flex;
+  gap: 6px;
+}
+.frameIndex i {
+  width: 14px;
+  height: 3px;
+  border-radius: 10px;
+  background: #ffffff70;
+  transition: width 0.3s;
+}
+.frameIndex .current {
+  background: var(--orange);
+  width: 32px;
+}
+.domainSign {
+  width: 58px;
+  float: left;
+  margin-right: 18px;
+  color: var(--orange);
+  filter: drop-shadow(0 0 14px #f7521e66);
+}
+.selection .indexes {
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+.selection .indexes button {
+  color: #aaa2a0;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.3s;
+}
+.selection .indexes button:before {
+  display: none;
+}
+.indexes svg {
+  width: 80%;
+  max-width: 40px;
+}
+.selection .indexes button[aria-pressed="true"],
+.selection .indexes button:hover {
+  color: #ff7e42;
+  background: #ff5d181c;
+  transform: translateY(-4px);
+}
+.selection h2 {
+  min-height: auto;
+  font-size: clamp(34px, 4.4vw, 80px);
+}
+.selection .intro {
+  clear: both;
+}
+@media (max-width: 1050px) {
+  .domainSign {
+    width: 42px;
+  }
+  .selection .indexes {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 300px;
+    margin-inline: 0;
+  }
+  .selection .indexes button {
+    width: 100%;
+    max-width: 49px;
+  }
+}
+/* Atmospheric artwork behind the chapter's interior pages. */
+.page {
+  isolation: isolate;
+}
+.page:before {
+  background:
+    linear-gradient(90deg, #070607 4%, #070607f5 25%, #07060716 82%),
+    var(--scene) 100% 43% / min(90vw, 1500px) auto no-repeat,
+    #090709;
+  mask-image: linear-gradient(#000 35%, transparent 98%);
+  height: clamp(390px, 42vw, 665px);
+  opacity: 0.89;
+}
+body {
+  --scene: url("/hero/vermilion.webp");
+}
+body:has(.membersPage) {
+  --scene: url("/hero/carbon.webp");
+}
+.membersPage:before {
+  background-position:
+    center,
+    94% 15%,
+    center;
+  background-size:
+    auto,
+    min(65vw, 1150px) auto,
+    auto;
+}
+.page:has(.split):before,
+.page.split:before {
+  opacity: 0.58;
+  background-position:
+    center,
+    74% 42%,
+    center;
+}
+.pageHeading .label,
+.album > .textLink {
+  color: #ff9965;
+}
+.pageHeading h1,
+.album h1 {
+  text-shadow: 0 4px 36px #0009;
+}
+.pageHeading .intro {
+  color: #f1ebe8;
+  text-shadow: 0 2px 8px #000;
+}
+.clanSeal {
+  display: none;
+}
+.split .clanSeal {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  color: #ff793b;
+  border: 1px solid #ff682b99;
+  transform: rotate(45deg);
+  border-radius: 15px;
+  margin: 0 0 40px 9px;
+  box-shadow:
+    inset 0 0 22px #ff430c21,
+    0 0 28px #f529061c;
+}
+.clanSeal svg {
+  transform: rotate(-45deg);
+  width: 44px;
+}
+.skeleton .clanSeal {
+  visibility: hidden;
+}
+.shelfTools {
+  position: relative;
+}
+.mentor {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(26px, 4vw, 68px);
+  border: 1px solid #f18b4b66;
+  border-radius: 4px 36px 4px 36px;
+  background: #120e0c;
+  box-shadow:
+    inset 0 1px 0 #ffb68d3d,
+    0 30px 80px #0008;
+  margin-bottom: clamp(50px, 6vw, 100px);
+}
+.mentor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #28180fd1, #0c0a0a 28%, #0c0a0afc 50%, #0c0a0a60 83%),
+    url("/hero/shinobi.webp") 125% 50%/65% auto no-repeat;
+  opacity: 0.96;
+}
+.mentor::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #eba16026;
+  border-radius: 1px 26px;
+  pointer-events: none;
+}
+.mentor .mentorPhoto {
+  border: 5px solid #15100f;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #ff873e,
+    0 0 0 8px #100d0d,
+    0 0 0 9px #b47b4759,
+    0 0 65px #ff572542;
+}
+.mentorPhoto img {
+  filter: grayscale(0.62) sepia(0.08);
+  object-fit: cover;
+}
+.mentorBio h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mentorBio h2 svg {
+  width: 30px;
+}
+.mentorBio h3 {
+  font-size: clamp(32px, 3.7vw, 66px);
+  color: #fff5e6;
+  text-shadow: 0 2px 18px #000;
+}
+.mentorBio p {
+  max-width: 48ch;
+  color: #ded3cc;
+  text-shadow: 0 1px 4px #000;
+}
+.mentorBio .textLink {
+  color: #ffad75;
+}
+.leaders {
+  position: relative;
+  border: 0;
+  padding-top: 0;
+}
+.leaders h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.leaders h2:before {
+  content: "";
+  width: 0.45em;
+  height: 0.72em;
+  transform: skew(-20deg);
+  background: linear-gradient(90deg, #ff6028 38%, transparent 38% 57%, #963711 57%);
+}
+.leaders h2:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #fa7130aa, transparent);
+}
+.leaderGrid {
+  gap: clamp(12px, 1.45vw, 30px);
+}
+.leaderGrid article {
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+  background: linear-gradient(150deg, #30231e, #120f10 70%);
+  border: 1px solid #e2966347;
+  border-radius: 4px 20px 4px 20px;
+  padding: 6px 6px 12px;
+  overflow: hidden;
+  transition:
+    transform 0.38s var(--ease),
+    border-color 0.32s;
+}
+.leaderGrid article:is(:hover, :focus-within) {
+  transform: translateY(-7px);
+  border-color: #ff702e;
+}
+.leaderGrid .leaderPhoto {
+  border-radius: 1px 15px 1px 1px;
+}
+.leaderPhoto img {
+  object-fit: cover;
+  filter: saturate(0.76);
+}
+.leaderPhoto:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 60%, #120f10a8);
+  border-bottom: 2px solid #ff6c27;
+}
+.leaderGrid :is(h3, p, .networks) {
+  padding-inline: 8px;
+}
+.leaderGrid p {
+  color: #ffae79;
+  font-size: clamp(12px, 1vw, 16px);
+}
+.leaderGrid h3 {
+  font-size: clamp(16px, 1.4vw, 24px);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.leaderGrid .rank {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 10%;
+  width: clamp(30px, 3vw, 52px);
+  background: #1b110df5;
+  color: #ff955a;
+  padding: 9px 4px 16px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 83%, 0 100%);
+  border-inline: 1px solid #f3733a;
+}
+.leaderGrid .rank svg {
+  display: block;
+  width: 100%;
+}
+.skeleton .rank {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  .page:before,
+  .membersPage:before {
+    background-size:
+      auto,
+      auto 100%,
+      auto;
+    background-position:
+      center,
+      30% 50%,
+      center;
+    height: 335px;
+    opacity: 0.72;
+  }
+  .page .split .clanSeal,
+  .page.split .clanSeal {
+    width: 39px;
+    height: 39px;
+    margin-bottom: 26px;
+  }
+  .clanSeal svg {
+    width: 32px;
+  }
+  .mentor::before {
+    background:
+      linear-gradient(0deg, #0c0a0a 42%, #180a0790),
+      url("/hero/shinobi.webp") 70% top/auto 62% no-repeat;
+  }
+  .mentorPhoto {
+    margin: 12px auto;
+  }
+  .mentorBio {
+    text-align: center;
+  }
+  .mentorBio h2,
+  .mentorBio p {
+    margin-inline: auto;
+    justify-content: center;
+  }
+  .leaderGrid article:first-child:nth-last-child(odd) {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    column-gap: 10px;
+    align-items: center;
+    padding-bottom: 6px;
+  }
+  .leaderGrid article:first-child:nth-last-child(odd) .leaderPhoto {
+    grid-row: 1/4;
+  }
+  .leaderGrid .networks {
+    gap: 5px;
+  }
+  .leaderGrid .rank {
+    left: 12px;
+  }
+}

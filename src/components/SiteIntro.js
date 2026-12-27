@@ -1,50 +1,70 @@
 "use client";
 import { useEffect, useState } from "react";
+import Ninja from "./Ninja";
+import { brand } from "@/content/site";
 
-// Only cover a genuinely slow first paint. Dismiss on image readiness or input.
+function Grip() {
+  return (
+    <div className="grip">
+      <i />
+      <i />
+      <i />
+    </div>
+  );
+}
 export default function SiteIntro() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const hero = document.querySelector(".landscape img:first-child");
-    if (!hero || hero.complete || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || location.pathname !== "/" || location.hash || scrollY) return;
+    const key = "cn-entrance-v2";
+    try {
+      if (sessionStorage.getItem(key)) return;
+    } catch {}
     const ctrl = new AbortController();
-    const delay = setTimeout(() => {
-      if (!hero.complete) setShow(true);
-    }, 420);
-    const close = () => {
-      clearTimeout(delay);
+    // Defer the session marker until the animation actually starts (including Strict Mode).
+    const frame = requestAnimationFrame(() => {
+      if (scrollY) return;
+      try {
+        sessionStorage.setItem(key, "1");
+      } catch {}
+      setShow(true);
+    });
+    const finish = () => {
+      cancelAnimationFrame(frame);
       setShow(false);
       ctrl.abort();
     };
-    const stop = setTimeout(close, 1600);
-    for (const type of ["load", "error"])
-      hero.addEventListener(type, close, { signal: ctrl.signal });
-    for (const type of ["keydown", "pointerdown", "scroll"])
-      window.addEventListener(type, close, { signal: ctrl.signal, passive: true });
+    const timer = setTimeout(finish, 4200);
+    for (const type of ["pointerdown", "keydown", "scroll", "wheel", "touchstart", "pagehide"])
+      window.addEventListener(type, finish, { signal: ctrl.signal, passive: true });
+    motion.addEventListener("change", finish, { signal: ctrl.signal });
     return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
       ctrl.abort();
-      clearTimeout(delay);
-      clearTimeout(stop);
     };
   }, []);
   if (!show) return null;
   return (
-    <div className="preloader" aria-hidden="true">
-      <div className="preloaderInner">
-        <div className="preSigil">
-          <span>忍</span>
+    <div className="entrance" aria-hidden="true">
+      <div className="horizon" />
+      <div className="runner running">
+        <Ninja />
+      </div>
+      <div className="flight">
+        <div className="chucks">
+          <Grip />
+          <div className="linksChain">
+            {Array.from({ length: 9 }, (_, i) => (
+              <i key={i} />
+            ))}
+          </div>
+          <Grip />
         </div>
-        <p className="preName">
-          <strong>Coding Ninjas</strong>
-          <span>KIIT Chapter</span>
-        </p>
-        <div className="preBar">
-          <i />
+        <div className="introMark">
+          <strong>{brand.name}</strong> <span>{brand.chapter}</span>
         </div>
-        <p className="preMeta">
-          <span>Bhubaneswar, IN</span>
-          <span>Entering the dojo</span>
-        </p>
       </div>
     </div>
   );

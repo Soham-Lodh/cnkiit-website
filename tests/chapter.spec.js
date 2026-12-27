@@ -2,6 +2,8 @@ const { test, expect } = require("@playwright/test");
 
 test("brush paints a fading trail and scroll fully reveals the ninja", async ({ page }) => {
   await page.goto("/");
+  await page.locator(".entrance").waitFor();
+  await page.keyboard.press("Escape");
   await expect(page.locator(".waitingHero")).toBeHidden();
   await expect(page.locator("h1")).toHaveText(/coding ninjas\s*kiit chapter/i);
   await expect(page.locator(".hero canvas")).toHaveCount(1);
@@ -45,8 +47,8 @@ test("brush paints a fading trail and scroll fully reveals the ninja", async ({ 
   await page.mouse.move(100, 250);
   await page.waitForTimeout(1200);
   expect(await read()).toEqual(full);
-  await page.locator(".scrollLink").click();
-  await page.getByRole("button", { name: "Next photo" }).click();
+  await expect(page.locator(".scrollLink, .skip, .skipLink")).toHaveCount(0);
+  await page.locator(".gallery").press("ArrowRight");
   await expect(page.locator(".gallery .micro")).toHaveText("02 / 04");
 });
 
@@ -228,7 +230,7 @@ test("only a visible gallery advances and manual input restarts the five seconds
   await expect(position).toHaveText("02 / 04");
   await page.waitForTimeout(500);
   await page.clock.fastForward(2000);
-  await gallery.getByRole("button", { name: "Next photo" }).click();
+  await gallery.press("ArrowRight");
   await page.clock.fastForward(3500);
   await expect(position).toHaveText("03 / 04");
   await expect(gallery.getByRole("button", { name: /Pause|Resume/ })).toHaveCount(0);

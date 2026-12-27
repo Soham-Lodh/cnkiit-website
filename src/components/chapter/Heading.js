@@ -1,4 +1,4 @@
-import Signal from "./Signal";
+import DomainIcon from "./DomainIcon";
 export function Label({ children }) {
   return (
     <p className="label">
@@ -18,7 +18,9 @@ export function Heading({ text }) {
 export function PageHeading({ page, description }) {
   return (
     <div className="pageHeading">
-      <Signal />
+      <div className="clanSeal" aria-hidden="true">
+        <DomainIcon />
+      </div>
       <Label>{page.label}</Label>
       <h1>
         <Heading text={page.heading} />

@@ -1,7 +1,6 @@
 "use client";
 import useEmblaCarousel from "embla-carousel-react";
 import { useRef, useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import Media from "./Media";
 import { useCycle } from "../useCycle";
 
@@ -29,6 +28,11 @@ export default function Gallery() {
       className="gallery"
       data-reveal="right"
       role="region"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") api?.scrollPrev();
+        if (e.key === "ArrowRight") api?.scrollNext();
+      }}
       aria-label="Chapter photos"
       aria-roledescription="carousel"
     >
@@ -46,12 +50,11 @@ export default function Gallery() {
           0{index + 1} / 0{shots.length}
         </span>
 
-        <button className="circle" aria-label="Previous photo" onClick={() => api?.scrollPrev()}>
-          <ArrowLeft />
-        </button>
-        <button className="circle" aria-label="Next photo" onClick={() => api?.scrollNext()}>
-          <ArrowRight />
-        </button>
+        <span className="frameIndex" aria-hidden="true">
+          {shots.map(([src], i) => (
+            <i key={src} className={index === i ? "current" : ""} />
+          ))}
+        </span>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github, Instagram, Linkedin } from "lucide-react";
 import { mentor, copy } from "@/content/site";
+import DomainIcon from "@/components/chapter/DomainIcon";
 import Media from "@/components/chapter/Media";
 const networks = { instagram: Instagram, linkedin: Linkedin, github: Github };
 export function Socials({ person }) {
@@ -36,8 +37,11 @@ export function Mentor({ pending }) {
           />
         )}
       </div>
-      <div>
-        <h2 className="micro">{mentor.role}</h2>
+      <div className="mentorBio">
+        <h2 className="micro">
+          <DomainIcon name="FaUserShield" />
+          {mentor.role}
+        </h2>
         <h3>{mentor.name}</h3>
         <p>{mentor.position}</p>
         <p>{mentor.bio}</p>
@@ -57,7 +61,19 @@ export function Leadership({ people, pending }) {
       <h2>{copy.leadership}</h2>
       <div className="leaderGrid">
         {people.map((person) => (
-          <article key={person.name}>
+          <article className="spot" key={person.name}>
+            <div className="rank" aria-hidden="true">
+              <DomainIcon
+                name={
+                  {
+                    President: "FaUserShield",
+                    "Head of Operations": "FaHandshake",
+                    "Head of Technology": "FaCode",
+                    "Head of Creative": "FaPaintbrush",
+                  }[person.role]
+                }
+              />
+            </div>
             <div className="leaderPhoto">
               {!pending &&
                 (person.image ? (

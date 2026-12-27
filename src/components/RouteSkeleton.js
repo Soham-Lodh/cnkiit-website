@@ -1,6 +1,15 @@
 "use client";
 import { ArrowLeft, ArrowUpRight, ArrowRight, Mail, Instagram, Linkedin } from "lucide-react";
-import { brand, copy, pages, events, recruitment, email, instagramHandle } from "@/content/site";
+import {
+  brand,
+  fullName,
+  copy,
+  pages,
+  events,
+  recruitment,
+  email,
+  instagramHandle,
+} from "@/content/site";
 import { eventSlug } from "@/lib/chapter";
 import { PeopleDirectory } from "@/app/members/Directory";
 import ContactForm from "@/app/contact/ContactForm";
@@ -31,8 +40,8 @@ function Frame({ path }) {
     return (
       <div className="hero">
         <h1>
-          <small>{brand.chapter}</small>
           <Wordmark />
+          <small>{brand.chapter}</small>
         </h1>
         <div className="landscape" />
       </div>
@@ -73,7 +82,7 @@ function Frame({ path }) {
             </span>
             <span className="textLink">
               <Linkedin />
-              {brand.name}
+              {fullName}
             </span>
           </div>
         </div>
