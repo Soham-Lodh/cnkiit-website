@@ -14,6 +14,7 @@ export const brand = {
   logo: "/brand/logoLight.webp",
   backdrop: "/hero/carbon.webp",
   ninja: "/hero/vermilion.webp",
+  stride: "/hero/stride.webp",
   timeZone: "Asia/Kolkata",
   timeLabel: "IST",
   banner: "/hero/shinobi.webp",
@@ -2482,15 +2483,27 @@ export const rosters = {
 export const domains = rosters[currentYear].domains;
 
 export const guide = {
-  hello: "Hi, I’m Kiko, your little guide to " + fullName + ".",
-  home: "Move across the mask to reveal the ninja. Scroll down to meet the teams.",
-  chapter: "Swipe the photos to see the chapter in action.",
-  domains: "Try moving through the sparks. Pick a seal to explore its team.",
-  archive: "Open an event to browse its gallery.",
-  about: "See what we build together, then check the questions below.",
-  members: "Meet our faculty mentor and student leaders. Search for a name or pick a book below.",
-  shelf: "Choose a spine and tap the cover to open the team’s book.",
-  album: "Tap a photo to enlarge it. Swipe to see the next one.",
-  contact: "Write a message here and open your email app to send it.",
-  join: "Check recruitment updates and follow our chapter for the next intake.",
+  hello: "Hey, I’m Kiko!",
+  home:
+    "Welcome to " +
+    fullName +
+    ". Try tracing a line across the mask with your finger or mouse. Scroll a little further and I’ll show you where the teams train.",
+  chapter:
+    "I’m catching my breath by the photos. Swipe through them to see us together on campus, or open the chapter story to learn how we work.",
+  domains:
+    "Give me a second to catch my breath! Stir the sparks in the helmet, then pick a seal to see what that team builds. Tap Meet the team to open their book.",
+  archive:
+    "These are the events we’ve run on campus. Pick a poster to open its photo gallery, then tap a shot for a closer look.",
+  about:
+    "We build projects and run events together. Swipe through the chapter photos, then scroll down to see how technical and creative teams work together.",
+  members:
+    "Start with our faculty mentor and student leaders. Looking for a friend? Search by name, or switch the year to find an earlier team.",
+  shelf:
+    "Choose a book by its spine, then tap the cover. You’ll find a portrait on one page and the member’s own words on the next, where they’ve shared them.",
+  album:
+    "Tap a photograph to see it at full size. Swipe through the gallery, then head back to Events to explore another day on campus.",
+  contact:
+    "Tell us what you’d like to ask or build together. The form opens a draft in your email app. Check it and press Send there, or copy the draft to use elsewhere.",
+  join: "Thinking of joining? Look through the teams in Members and pick what you’d like to try. Recruitment updates on Instagram will tell you when to apply.",
+  faq: "Curious about joining? Tap a question to open the answer. If you still have a question, head to Contact and write to the chapter.",
 };

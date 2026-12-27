@@ -3,6 +3,8 @@ const { test, expect } = require("@playwright/test");
 test("first visit opens the chapter intro once, then Kiko follows the reader", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".introMark")).toHaveText(/Coding Ninjas\s*KIIT Chapter/i);
+  await expect(page.locator(".entrance .shinobi")).toHaveCount(0);
+  await expect(page.locator(".entrance canvas")).toBeVisible();
   await expect(page.locator(".entrance")).toHaveCount(0, { timeout: 6500 });
   const guide = page.getByRole("button", { name: /Kiko/ });
   await guide.click();
@@ -12,7 +14,7 @@ test("first visit opens the chapter intro once, then Kiko follows the reader", a
   await page
     .locator(".explorer")
     .evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
-  await expect(page.locator(".guide")).not.toHaveAttribute("data-place", "center");
+  await expect(page.locator(".guide")).toHaveAttribute("data-place", "rest");
   await guide.click();
   await expect(page.locator(".bubble")).toContainText("sparks");
   await page.reload();
@@ -47,8 +49,13 @@ test("the mobile guide clears the last domain seal after scrolling", async ({ pa
   await page
     .locator(".explorer")
     .evaluate((el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
-  await expect(page.locator(".guide")).toHaveAttribute("data-place", "right");
+  await expect(page.locator(".guide")).toHaveAttribute("data-place", "rest");
   await page.waitForTimeout(950);
+  const kiko = await page.locator(".guide").boundingBox();
+  const bar = await page.locator(".instruments").boundingBox();
+  const copy = await page.locator(".selection").boundingBox();
+  expect(kiko.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  expect(kiko.y + kiko.height).toBeLessThanOrEqual(copy.y);
   const last = page.locator(".indexes button").last();
   await expect(last).toBeInViewport();
   await last.click({ timeout: 2000 });
