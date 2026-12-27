@@ -29,7 +29,7 @@ export default function About() {
             {domains.map(({ title: name, icon, description }) => (
               <Link
                 key={name}
-                className="domain"
+                className="domain spot"
                 href={pages.members.path + "?domain=" + encodeURIComponent(name)}
                 data-reveal
               >

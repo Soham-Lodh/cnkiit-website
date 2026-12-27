@@ -7,7 +7,7 @@ import { pages, brand, questions, copy } from "@/content/site";
 export { Heading, PageHeading } from "./Heading";
 export function JoinBanner() {
   return (
-    <section className="banner" data-reveal>
+    <section className="banner" data-reveal="scale">
       <Media fill src={brand.banner} alt="" sizes="100vw" />
       <div className="wrap">
         <Label>{copy.recruitmentLabel}</Label>

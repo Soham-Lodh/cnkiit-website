@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Media from "@/components/chapter/Media";
 import Link from "@/components/ChapterLink";
 import { FAQ, PageHeading } from "@/components/chapter/Sections";
+import Path from "@/components/Landing/Path";
 import { pages, recruitment, copy } from "@/content/site";
 import { routeMeta } from "@/lib/chapter";
 
@@ -31,6 +32,7 @@ export default function Join() {
           />
         </div>
       </section>
+      <Path bare />
       <FAQ />
     </div>
   );

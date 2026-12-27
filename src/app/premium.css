@@ -1,0 +1,1058 @@
+/* =========================================================
+   Premium layer: entry screen, feedback, motion, home blocks
+   ========================================================= */
+
+/* ---------- Entry screen ---------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #040404;
+  color: var(--ink);
+  pointer-events: none;
+  animation: preExit 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.05s forwards;
+}
+html.intro-seen .preloader {
+  display: none;
+}
+.preloader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 45% at 50% 42%, #ff5b1f24, transparent 70%),
+    repeating-linear-gradient(90deg, #ffffff08 0 1px, transparent 1px 12.5vw);
+  mask-image: radial-gradient(72% 65% at 50% 50%, #000, transparent);
+}
+.preloaderInner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  width: 100%;
+  padding: 24px;
+  text-align: center;
+}
+.preSigil {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+}
+.preSigil::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 1px solid #ffffff1c;
+  border-top-color: var(--orange);
+  border-right-color: #ff5b1f66;
+  border-radius: 50%;
+  animation: preSpin 1.1s linear infinite;
+}
+.preSigil::after {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  border: 1px dashed #ffffff12;
+  border-radius: 50%;
+  animation: preSpin 9s linear infinite reverse;
+}
+.preSigil span {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Songti SC", serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  text-shadow: 0 0 30px #ff5b1f99;
+  animation: prePulse 1.6s ease-in-out infinite;
+}
+.preName {
+  display: grid;
+  gap: 8px;
+}
+.preName strong {
+  font: 400 clamp(32px, 6.4vw, 68px) / 0.95 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.preName span {
+  padding-left: 0.46em;
+  font: 600 10.5px/1 var(--mono);
+  letter-spacing: 0.46em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.preBar {
+  width: min(240px, 58vw);
+  height: 2px;
+  border-radius: 99px;
+  background: #ffffff1c;
+  overflow: hidden;
+}
+.preBar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--ember));
+  transform-origin: left;
+  animation: preBar 1.1s var(--ease) both;
+}
+.preMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  font: 600 9.5px/1.4 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@keyframes preSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes prePulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes preBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes preExit {
+  to {
+    transform: translateY(-102%);
+    visibility: hidden;
+  }
+}
+
+/* ---------- Scroll progress ---------- */
+.scrollBar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+}
+.scrollBar i {
+  display: block;
+  height: 100%;
+  border-radius: 0 99px 99px 0;
+  background: linear-gradient(90deg, var(--orange), var(--ember));
+  box-shadow: 0 0 16px #ff5b1faa;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* ---------- Route change + scroll reveal ---------- */
+.route-enter {
+  animation: routeIn 0.5s var(--ease) backwards;
+}
+@keyframes routeIn {
+  from {
+    opacity: 0;
+  }
+}
+.js [data-reveal]:not(.in),
+.js [data-stagger]:not(.in) > * {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.js [data-reveal="left"]:not(.in) {
+  transform: translateX(-34px);
+}
+.js [data-reveal="right"]:not(.in) {
+  transform: translateX(34px);
+}
+.js [data-reveal="scale"]:not(.in) {
+  transform: scale(0.95);
+}
+.js [data-reveal="clip"]:not(.in) {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(12% 5% 0 5% round var(--r-lg));
+}
+[data-reveal],
+[data-stagger] > * {
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1s var(--ease),
+    clip-path 1.05s var(--ease);
+}
+[data-reveal="clip"] {
+  transition:
+    opacity 0.9s var(--ease),
+    clip-path 1.05s var(--ease);
+}
+[data-reveal].in,
+[data-stagger].in > * {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal="clip"].in {
+  clip-path: inset(0 round var(--r-lg));
+}
+[data-stagger].in > :nth-child(2) {
+  transition-delay: 70ms;
+}
+[data-stagger].in > :nth-child(3) {
+  transition-delay: 140ms;
+}
+[data-stagger].in > :nth-child(4) {
+  transition-delay: 210ms;
+}
+[data-stagger].in > :nth-child(5) {
+  transition-delay: 280ms;
+}
+[data-stagger].in > :nth-child(6) {
+  transition-delay: 350ms;
+}
+[data-stagger].in > :nth-child(7) {
+  transition-delay: 420ms;
+}
+[data-stagger].in > :nth-child(8) {
+  transition-delay: 490ms;
+}
+[data-count] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Spotlight on cards ---------- */
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    #ff7a3d24,
+    transparent 62%
+  );
+}
+.spot.spot-on::before {
+  opacity: 1;
+}
+
+/* ---------- Section headings ---------- */
+.sectionHead {
+  align-items: end;
+  gap: 20px 28px;
+  margin-bottom: clamp(32px, 4vw, 64px);
+}
+.sectionHead h2 {
+  font-size: clamp(38px, 5vw, 86px);
+}
+.split .story h2 {
+  font-size: clamp(38px, 4.4vw, 78px);
+}
+.sectionHead .intro {
+  max-width: 38ch;
+  color: var(--dim);
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.6;
+}
+
+/* ---------- Ticker ---------- */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(18px, 2.2vw, 30px);
+  border-block: 1px solid var(--line);
+  background: linear-gradient(90deg, #0a0a0c, #0d0a08 50%, #0a0a0c);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  animation: tickerMove 40s linear infinite;
+}
+.tickerRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 52px);
+  padding-right: clamp(24px, 3vw, 52px);
+}
+.tickerRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 52px);
+  font: 400 clamp(26px, 4.2vw, 64px) / 1 var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.tickerRow span:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1px #ffffff4d;
+}
+.tickerRow svg {
+  width: 0.5em;
+  height: 0.5em;
+  color: var(--orange);
+}
+@keyframes tickerMove {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  padding-block: clamp(40px, 5vw, 72px);
+}
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+}
+.stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: clamp(22px, 2.6vw, 38px) clamp(16px, 2vw, 30px);
+}
+.stat + .stat {
+  border-left: 1px solid var(--line);
+}
+.stat strong {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font: 400 clamp(44px, 5vw, 84px) / 0.95 var(--display);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.stat strong b {
+  font-weight: 400;
+  font-size: 0.52em;
+  color: var(--orange);
+}
+.statLabel {
+  font: 600 11px/1.5 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.stat small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Bento: the chapter code ---------- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(228px, auto);
+  gap: clamp(14px, 1.4vw, 22px);
+}
+.bentoCard {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  padding: clamp(22px, 2.2vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(165deg, #151518, #0b0b0e 72%);
+  color: inherit;
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.4s,
+    box-shadow 0.5s;
+}
+.bentoCard:hover,
+.bentoCard:focus-visible {
+  transform: translateY(-5px);
+  border-color: #ff5b1f59;
+  box-shadow:
+    0 34px 70px -34px #000,
+    inset 0 1px 0 #ffffff14;
+}
+.bentoCard > div {
+  margin-top: auto;
+}
+.bentoCard h3 {
+  font-size: clamp(21px, 1.9vw, 30px);
+  font-weight: 750;
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+}
+.bentoCard p {
+  max-width: 34ch;
+  margin-top: 8px;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.58;
+}
+.bentoCard .micro {
+  color: var(--muted);
+  letter-spacing: 0.16em;
+}
+.bentoLead {
+  grid-column: span 2;
+  grid-row: span 2;
+  justify-content: space-between;
+  gap: 28px;
+  background:
+    radial-gradient(110% 90% at 85% 0%, #ff5b1f2b, transparent 58%),
+    linear-gradient(160deg, #191210, #0b0b0d 68%);
+}
+.bentoLead h3 {
+  font-size: clamp(36px, 4vw, 68px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.bentoLead p {
+  max-width: 38ch;
+  margin-top: 14px;
+  font-size: clamp(15px, 1.15vw, 17px);
+}
+.bentoLead .textLink {
+  margin-top: 22px;
+}
+.bentoGlyph {
+  position: absolute;
+  right: -6%;
+  bottom: -14%;
+  z-index: -1;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Songti SC", serif;
+  font-size: clamp(200px, 24vw, 340px);
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+}
+.sealGlyph {
+  position: absolute;
+  top: clamp(20px, 2.2vw, 32px);
+  right: clamp(20px, 2.2vw, 32px);
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid #ff5b1f66;
+  border-radius: 50%;
+  background: #ff5b1f14;
+  box-shadow: 0 0 30px -6px #ff5b1f66;
+  color: var(--orange);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Songti SC", serif;
+  font-size: 23px;
+  line-height: 1;
+}
+.bentoIcon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #ff5b1f2e;
+  border-radius: 14px;
+  background: #ff5b1f14;
+  color: var(--orange);
+}
+.bentoIcon svg {
+  width: 21px;
+  height: 21px;
+}
+.bentoGo {
+  position: absolute;
+  top: clamp(20px, 2.2vw, 30px);
+  right: clamp(20px, 2.2vw, 30px);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.4s var(--ease);
+}
+.bentoGo svg {
+  width: 17px;
+  height: 17px;
+}
+.bentoCard:hover .bentoGo {
+  transform: rotate(45deg);
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #0b0705;
+}
+
+/* ---------- Steps: your path in ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 250px;
+  overflow: hidden;
+  padding: clamp(22px, 2.3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(170deg, #141417, #0b0b0e);
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.35s,
+    box-shadow 0.5s;
+}
+.step:hover {
+  transform: translateY(-5px);
+  border-color: #ff5b1f4d;
+  box-shadow: 0 30px 70px -34px #000;
+}
+.stepNo {
+  font: 400 clamp(42px, 4.4vw, 72px) / 1 var(--display);
+  color: transparent;
+  -webkit-text-stroke: 1px #ffffff3d;
+  transition:
+    color 0.35s,
+    -webkit-text-stroke-color 0.35s;
+}
+.step:hover .stepNo {
+  color: var(--orange);
+  -webkit-text-stroke-color: transparent;
+}
+.step h3 {
+  margin-top: auto;
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+.step p {
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.step a {
+  color: var(--orange);
+  font-weight: 650;
+}
+.step a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Hero controls ---------- */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 36%;
+  pointer-events: none;
+  background: linear-gradient(transparent, #000000e0);
+}
+.readout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.campus {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #ffffff12;
+  border-radius: var(--r-pill);
+  background: #0b0b0ee0;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.brushHint {
+  margin: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #ffffff1a;
+  border-radius: var(--r-pill);
+  background: #0b0b0ee0;
+  transition:
+    border-color 0.3s,
+    color 0.3s,
+    background 0.3s;
+}
+.brushHint:hover {
+  border-color: #ff5b1f80;
+  background: #14100ee6;
+  color: var(--ink);
+}
+.heroTools .btn {
+  min-height: 50px;
+  padding-inline: 24px;
+  border-color: transparent;
+  background: var(--orange);
+  color: #0b0705;
+  backdrop-filter: none;
+  box-shadow: 0 16px 44px -16px #ff5b1fcc;
+}
+.heroTools .btn:hover {
+  background: var(--ink);
+  color: #0b0705;
+}
+.heroTools .scrollLink {
+  width: 56px;
+  height: 56px;
+  border-color: #ffffff33;
+  background: #0b0b0ee6;
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s;
+}
+.heroTools .scrollLink:hover {
+  transform: translateX(-50%) scale(1.06);
+  border-color: #ff5b1f99;
+}
+
+/* ---------- Page heading + shared polish ---------- */
+.page {
+  padding-block: calc(var(--nav) + clamp(44px, 5vw, 96px)) clamp(72px, 9vw, 150px);
+}
+.pageHeading h1 {
+  font-size: clamp(48px, 7.4vw, 138px);
+  letter-spacing: -0.07em;
+}
+.page:before {
+  background:
+    radial-gradient(ellipse at 84% 22%, #ff5b1f1f, transparent 52%),
+    repeating-linear-gradient(90deg, transparent 0 calc(8vw - 1px), #ffffff0d 8vw);
+}
+.viewport,
+.panorama,
+.joinPhoto,
+.feature,
+.gallery .viewport {
+  border-radius: var(--r-md);
+}
+.gallery .controls {
+  border-radius: 0 0 var(--r-md) var(--r-md);
+}
+.gallery .micro {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: #0b0b0ee6;
+}
+
+/* ---------- Events posters ---------- */
+.poster {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.35s,
+    box-shadow 0.5s;
+}
+.poster:is(:hover, :focus-visible) {
+  transform: translateY(-6px);
+  border-color: #ff5b1f66;
+  box-shadow: 0 36px 80px -36px #000;
+}
+.poster h3 {
+  letter-spacing: -0.055em;
+}
+
+/* ---------- About domains ---------- */
+.domain {
+  gap: 18px;
+  margin-inline: -16px;
+  padding: 20px 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.domain:first-child {
+  padding-top: 20px;
+}
+.domain:hover {
+  border-color: transparent;
+  background: #ffffff08;
+}
+.domain > div {
+  min-width: 0;
+}
+.domain > svg:first-child {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  padding: 12px;
+  border: 1px solid #ff5b1f2e;
+  border-radius: 13px;
+  background: #ff5b1f12;
+  color: var(--orange);
+}
+
+/* ---------- FAQ ---------- */
+.rules details {
+  border-radius: 14px;
+  transition: background 0.3s;
+}
+.rules summary {
+  gap: 16px;
+  padding: 20px 12px;
+}
+.rules details:first-child summary {
+  padding-top: 20px;
+}
+.rules details[open] {
+  background: #ffffff06;
+}
+.rules details p {
+  padding: 0 12px 22px;
+}
+
+/* ---------- Contact form ---------- */
+.compose {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(170deg, #151518, #0b0b0e);
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    var(--shadow);
+}
+.compose::before {
+  content: "";
+  width: 56px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--orange);
+  box-shadow: 0 0 24px #ff5b1fcc;
+}
+input,
+textarea,
+select {
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: #0b0b0d;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
+}
+input:focus,
+textarea:focus,
+select:focus,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--orange);
+  background: #0e0e11;
+  box-shadow: 0 0 0 4px #ff5b1f2b;
+}
+
+/* ---------- Join banner ---------- */
+.banner {
+  width: min(94%, 1400px);
+  margin-inline: auto;
+  padding-block: clamp(96px, 11vw, 180px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+}
+.banner::before {
+  content: "忍";
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  z-index: -1;
+  transform: translateY(-50%);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Songti SC", serif;
+  font-size: clamp(160px, 22vw, 340px);
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.07;
+  pointer-events: none;
+}
+.banner h2 {
+  max-width: 12ch;
+}
+.banner .btn {
+  margin-top: 36px;
+}
+
+/* ---------- Footer CTA ---------- */
+.footCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-block: clamp(56px, 7vw, 104px) clamp(44px, 5vw, 72px);
+  border-bottom: 1px solid var(--line);
+}
+.footCta h2 {
+  font-size: clamp(40px, 5.4vw, 96px);
+}
+
+/* ---------- Explorer polish ---------- */
+.explorer {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 55% 85% at 24% 48%, #ff5b1f12, transparent 66%),
+    #070708;
+}
+.explorer::before {
+  content: "忍";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Songti SC", serif;
+  font-size: clamp(240px, 38vw, 580px);
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.032;
+  pointer-events: none;
+}
+.explorerGrid {
+  position: relative;
+  padding-block: clamp(64px, 8vw, 120px);
+}
+.specimen::after {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  z-index: -2;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff5b1f38, transparent 64%);
+  filter: blur(36px);
+  pointer-events: none;
+}
+.reticle::after {
+  animation: reticleSpin 70s linear infinite;
+}
+@keyframes reticleSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.instruments > span,
+.instruments summary {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: #ffffff07;
+}
+.instruments summary {
+  border-color: #ff5b1f3d;
+  background: #ff5b1f0f;
+}
+.selection h2 {
+  font-weight: 800;
+  font-size: clamp(38px, 5vw, 90px);
+  letter-spacing: -0.065em;
+}
+.selectedTeam .intro {
+  max-width: 42ch;
+}
+.selection .controls {
+  gap: 10px;
+  margin-top: 30px;
+}
+.indexes {
+  flex: 1;
+  margin-inline: 4px;
+  max-width: 280px;
+}
+.indexes button {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  height: 46px;
+  min-width: 14px;
+}
+.indexes button::before {
+  content: "";
+  width: 100%;
+  max-width: 44px;
+  height: 3px;
+  border-radius: 99px;
+  background: #ffffff2e;
+  transform: scaleX(0.55);
+  transition:
+    transform 0.35s var(--ease),
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.indexes button[aria-pressed="true"]::before {
+  height: 3px;
+  background: var(--orange);
+  box-shadow: 0 0 14px #ff5b1f99;
+  transform: scaleX(1);
+}
+.indexes button:hover::before {
+  height: 3px;
+  background: #ffffffb3;
+  transform: scaleX(0.82);
+}
+.indexes button[aria-pressed="true"]:hover::before {
+  background: var(--orange);
+  transform: scaleX(1);
+}
+
+/* ---------- Member books polish ---------- */
+.mentorPhoto,
+.leaderPhoto {
+  border-radius: var(--r-md);
+}
+.shelfTitle h2,
+.leaders h2 {
+  letter-spacing: -0.06em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(210px, auto);
+  }
+  .bentoLead {
+    grid-column: span 2;
+    grid-row: auto;
+    min-height: 320px;
+  }
+  .bentoGlyph {
+    font-size: clamp(180px, 34vw, 300px);
+  }
+}
+@media (max-width: 860px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat:nth-child(3) {
+    border-left: 0;
+  }
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 820px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step {
+    min-height: 0;
+  }
+}
+@media (max-width: 760px) {
+  .explorerGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 52px;
+    padding-block: 44px 76px;
+  }
+  .explorer::before {
+    top: 30%;
+    right: -12%;
+    font-size: 300px;
+  }
+  .selection h2 {
+    font-size: clamp(32px, 8.6vw, 56px);
+  }
+  .indexes {
+    margin-inline: 0;
+    max-width: none;
+  }
+}
+@media (max-width: 700px) {
+  .brushHint {
+    gap: 6px;
+    padding: 0 12px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .heroTools .btn {
+    gap: 6px;
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 12px;
+  }
+  .heroTools .scrollLink {
+    width: 46px;
+    height: 46px;
+  }
+}
+@media (max-width: 620px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .bentoCard {
+    min-height: 200px;
+  }
+  .bentoLead {
+    grid-column: auto;
+    min-height: 0;
+  }
+  .bentoGlyph {
+    right: -10%;
+    bottom: -18%;
+    font-size: 190px;
+  }
+  .sectionHead .intro {
+    max-width: none;
+  }
+}
+@media (max-width: 420px) {
+  .stat {
+    padding: 20px 12px;
+  }
+  .stat small {
+    display: none;
+  }
+  .bentoCard {
+    padding: 22px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none !important;
+  }
+  .js [data-reveal]:not(.in),
+  .js [data-stagger]:not(.in) > *,
+  .js [data-reveal="clip"]:not(.in) {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .route-enter {
+    animation: none;
+  }
+}

@@ -1,28 +1,63 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
+function countUp(el) {
+  const target = Number(el.dataset.count);
+  if (!Number.isFinite(target) || el.dataset.done) return;
+  el.dataset.done = "1";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = String(target);
+    return;
+  }
+  const start = performance.now(),
+    duration = 1400;
+  const step = (now) => {
+    const p = Math.min(1, (now - start) / duration),
+      eased = 1 - Math.pow(1 - p, 4);
+    el.textContent = String(Math.round(target * eased));
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = String(target);
+  };
+  el.textContent = "0";
+  requestAnimationFrame(step);
+}
+
+// One observer per page reveals sections as they enter, then stops watching.
+// The first load never fades the whole page, so the hero can paint at once.
 export default function Template({ children }) {
   const root = useRef(null);
+  const [entering] = useState(() => typeof window !== "undefined" && window.__cnRouteSeen);
   useEffect(() => {
-    if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    window.__cnRouteSeen = true;
+    const node = root.current;
+    if (!node) return;
+    const items = node.querySelectorAll("[data-reveal], [data-stagger], [data-count]");
+    if (!items.length) return;
+    if (
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      items.forEach((el) => el.classList.add("in"));
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
-          if (!isIntersecting) return;
-          target.animate?.(
-            [
-              { opacity: 0, transform: "translateY(26px)" },
-              { opacity: 1, transform: "none" },
-            ],
-            { duration: 700, easing: "cubic-bezier(.2,.78,.22,1)" },
-          );
-          observer.unobserve(target);
-        });
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          el.classList.add("in");
+          if (el.dataset.count !== undefined) countUp(el);
+          observer.unobserve(el);
+        }
       },
-      { rootMargin: "0px 0px -4% 0px" },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
     );
-    root.current.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+    items.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  return <div ref={root}>{children}</div>;
+  return (
+    <div ref={root} className={entering ? "route route-enter" : "route"}>
+      {children}
+    </div>
+  );
 }

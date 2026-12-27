@@ -1,13 +1,29 @@
 import Wordmark from "../chapter/Wordmark";
 import Link from "@/components/ChapterLink";
-import { ArrowUp, Instagram, Linkedin } from "lucide-react";
-import { Brand } from "../chapter/Brand";
-import { brand, pages, email, instagram, linkedin, navigation } from "@/content/site";
+import { ArrowRight, ArrowUp, ArrowUpRight, Instagram, Linkedin } from "lucide-react";
+import { Brand, Label } from "../chapter/Brand";
+import { brand, pages, email, instagram, linkedin, navigation, copy } from "@/content/site";
 
 export default function Footer() {
   return (
     <footer>
       <div className="wrap">
+        <div className="footCta">
+          <div>
+            <Label>Next step</Label>
+            <h2>
+              Build your next <em>move.</em>
+            </h2>
+          </div>
+          <div className="actions">
+            <Link className="btn primary" href={pages.join.path}>
+              {pages.join.title} <ArrowUpRight />
+            </Link>
+            <Link className="btn" href={pages.events.path}>
+              {copy.allEvents} <ArrowRight />
+            </Link>
+          </div>
+        </div>
         <div className="footLinks">
           <div>
             <Brand />

@@ -23,7 +23,7 @@ export default function EventCards({ items = events, headingLevel: Heading = "h3
         <Link
           key={name}
           href={pages.events.path + "/" + eventSlug(name)}
-          className="poster"
+          className="poster spot"
           data-reveal
         >
           {images[0] && <Cover images={images} />}

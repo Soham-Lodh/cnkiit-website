@@ -109,9 +109,6 @@ export default function HeroSection() {
               )}
             </button>
           </div>
-          <a href="#chapter" aria-label="Scroll to chapter" className="scrollLink">
-            <ArrowDown size={20} />
-          </a>
           <Link className="btn" href={pages.events.path}>
             {copy.explore} <ArrowUpRight />
           </Link>

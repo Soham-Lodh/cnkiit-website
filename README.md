@@ -22,3 +22,13 @@ All images are WebP. Keep each new file in the folder for its role:
 - **Site content** includes page titles, navigation, metadata, social links, contact email, recruitment, photos and FAQs. The hero uses `brand.backdrop` initially, and `brand.hover` (the vermilion artwork) for the hover brush trail and the scroll reveal. The lettering in Wordmark.js is custom artwork.
 - **People** start with the shared `mentor`. Each year in `rosters` has a `leadership` array of individual profiles and a `domains` array of books. Set `currentYear` to change the default directory, homepage emblems and About teams. Domain titles identify deep links. Each domain's icon selects its emblem. Each member gets a portrait page and a bio page. Leave `bio` blank until the member provides an introduction. The contact and bio links use the visitor’s email app.
 - **Motion** follows `autoplayMs` in milliseconds. Each visible sequence gets a fresh interval after manual interaction or returning to view, and none have pause buttons. Reduced motion disables automatic advancement.
+
+## Design system and motion
+
+The interface follows Apple Human Interface Guidelines: a clear hierarchy, one set of color, radius and easing tokens, visible feedback for every action, glass materials, direct manipulation and full reduced-motion support. Tokens live in `src/app/globals.css`. Entry screen, reveal system and home blocks live in `src/app/premium.css`.
+
+- **Entry screen** (`SiteIntro.js`) plays once per browser tab (`sessionStorage` key `cn-intro-v1`). It never blocks input or focus. The inline boot script in `layout.js` adds `intro-seen` before first paint, and `js` so reveal styles only apply when scripts run. Change the key to show it again.
+- **Scroll reveal**: add `data-reveal` to a block for a fade-up, or `data-reveal="left"`, `"right"`, `"scale"` or `"clip"` for other directions. Add `data-stagger` to a parent to reveal its children in order. Add `data-count` to a number to count it up when it enters view; keep the final value as its text. `template.js` runs one observer per page and keeps the server-rendered value as the fallback.
+- **Card light**: add `spot` to a card to get the pointer spotlight; `SiteFx.js` updates `--mx` and `--my` with one shared listener on desktop pointers.
+- **Scroll progress** is drawn by `ScrollProgress.js` at the top of the viewport. The domain explorer has previous and next buttons beside the index bars; the hero brush reveal and the auto-moving cards and books work as before.
+- **Do not add reveal attributes to album photos or book cards.** Their bounding boxes are measured during loading and tests.

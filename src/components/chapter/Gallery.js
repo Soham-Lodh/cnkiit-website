@@ -27,6 +27,7 @@ export default function Gallery() {
     <div
       ref={root}
       className="gallery"
+      data-reveal="right"
       role="region"
       aria-label="Chapter photos"
       aria-roledescription="carousel"

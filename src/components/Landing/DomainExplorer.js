@@ -1,6 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Rotate3D, SlidersHorizontal, RotateCcw } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Rotate3D,
+  SlidersHorizontal,
+  RotateCcw,
+} from "lucide-react";
 import Link from "@/components/ChapterLink";
 import { Label } from "../chapter/Brand";
 import { sculpture } from "./sculpture";
@@ -150,7 +157,14 @@ export default function DomainExplorer() {
             </div>
           </div>
           <div className="controls">
-
+            <button
+              type="button"
+              className="circle"
+              aria-label="Previous domain"
+              onClick={() => change(-1)}
+            >
+              <ArrowLeft />
+            </button>
             <div className="indexes">
               {teams.map(({ title }, i) => (
                 <button
@@ -162,6 +176,14 @@ export default function DomainExplorer() {
                 />
               ))}
             </div>
+            <button
+              type="button"
+              className="circle"
+              aria-label="Next domain"
+              onClick={() => change(1)}
+            >
+              <ArrowRight />
+            </button>
           </div>
         </div>
       </div>
