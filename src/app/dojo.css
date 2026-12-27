@@ -1,4 +1,4 @@
-@import "./kiko.css";
+@import "./intro.css";
 .hero {
   --title-top: max(calc(var(--nav) + 30px), 15svh);
 }

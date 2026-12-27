@@ -1,4 +1,3 @@
-import Guide from "@/components/Guide";
 import "./members/books.css";
 import "@fontsource/anton/latin.css";
 import "@fontsource-variable/manrope";
@@ -114,7 +113,6 @@ export default function RootLayout({ children }) {
         <main id="main">{children}</main>
         <Footer />
         <Trail />
-        <Guide />
         <SiteFx />
         <StructuredData data={organization} />
       </body>
