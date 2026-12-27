@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/ChapterLink";
-import { ArrowDown, ArrowUpRight, Scan, Globe2 } from "lucide-react";
+import { ArrowUpRight, Scan, Globe2 } from "lucide-react";
 import { brand, copy, pages } from "@/content/site";
 
 import Wordmark from "../chapter/Wordmark";
@@ -48,8 +48,8 @@ export default function HeroSection() {
       <div className="hero" data-active={visible}>
         <h1 id="site-title">
           <span className="sr">{brand.name} </span>
-          <small>{brand.chapter}</small>
           <Wordmark />
+          <small>{brand.chapter}</small>
         </h1>
         <div className="landscape">
           <Image
@@ -103,9 +103,7 @@ export default function HeroSection() {
               )}
             </button>
           </div>
-          <a href="#chapter" aria-label="Scroll to chapter" className="scrollLink">
-            <ArrowDown size={20} />
-          </a>
+
           <Link className="btn" href={pages.events.path}>
             {copy.explore} <ArrowUpRight />
           </Link>

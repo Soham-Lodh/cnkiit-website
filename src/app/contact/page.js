@@ -1,7 +1,7 @@
 import { Instagram, Linkedin, Mail } from "lucide-react";
 import { PageHeading } from "@/components/chapter/Sections";
 import ContactForm from "./ContactForm";
-import { pages, email, instagram, linkedin, instagramHandle, brand, copy } from "@/content/site";
+import { pages, email, instagram, linkedin, instagramHandle, fullName, copy } from "@/content/site";
 import { routeMeta } from "@/lib/chapter";
 
 export const metadata = routeMeta(pages.contact);
@@ -19,7 +19,7 @@ export default function Contact() {
             <Instagram /> @{instagramHandle}
           </a>
           <a className="textLink" href={linkedin}>
-            <Linkedin /> {brand.name}
+            <Linkedin /> {fullName}
           </a>
         </div>
       </div>

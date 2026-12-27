@@ -1,15 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Rotate3D,
-  SlidersHorizontal,
-  RotateCcw,
-} from "lucide-react";
+import { ArrowUpRight, Rotate3D, SlidersHorizontal, RotateCcw } from "lucide-react";
 import Link from "@/components/ChapterLink";
 import { Label } from "../chapter/Brand";
+import DomainIcon from "../chapter/DomainIcon";
 import { sculpture } from "./sculpture";
 import { pages, copy, domains as teams } from "@/content/site";
 import { useCycle } from "../useCycle";
@@ -84,7 +78,7 @@ export default function DomainExplorer() {
           </div>
           <div className="instruments">
             <span>
-              <Rotate3D size={16} /> Drag to rotate
+              <Rotate3D size={16} /> Hover or drag
             </span>
             <details>
               <summary>
@@ -147,6 +141,9 @@ export default function DomainExplorer() {
           </Label>
           <div aria-live={cycle.reduced ? "polite" : "off"} aria-atomic="true">
             <div className="selectedTeam" key={team.title}>
+              <div className="domainSign">
+                <DomainIcon name={team.icon} />
+              </div>
               <h2>{team.title}</h2>
               <p className="intro">{team.description}</p>
               <Link
@@ -158,14 +155,6 @@ export default function DomainExplorer() {
             </div>
           </div>
           <div className="controls">
-            <button
-              type="button"
-              className="circle"
-              aria-label="Previous domain"
-              onClick={() => change(-1)}
-            >
-              <ArrowLeft />
-            </button>
             <div className="indexes">
               {teams.map(({ title }, i) => (
                 <button
@@ -174,17 +163,11 @@ export default function DomainExplorer() {
                   aria-label={title}
                   aria-pressed={index === i}
                   onClick={() => select(i)}
-                />
+                >
+                  <DomainIcon name={teams[i].icon} />
+                </button>
               ))}
             </div>
-            <button
-              type="button"
-              className="circle"
-              aria-label="Next domain"
-              onClick={() => change(1)}
-            >
-              <ArrowRight />
-            </button>
           </div>
         </div>
       </div>

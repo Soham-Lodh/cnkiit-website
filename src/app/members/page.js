@@ -9,7 +9,7 @@ export const metadata = routeMeta(pages.members);
 export default function Members() {
   return (
     <>
-      <div className="wrap page">
+      <div className="wrap page membersPage">
         <PageHeading page={pages.members} />
         <Directory />
       </div>

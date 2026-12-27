@@ -1,0 +1,431 @@
+.shinobi {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px #000a);
+}
+.shinobi .ties {
+  transform-origin: 41px 48px;
+  animation: ribbon 1.8s ease-in-out infinite alternate;
+}
+.shinobi .eyes {
+  transform-origin: 70px 53px;
+  animation: blink 5s infinite;
+}
+.shinobi .armA {
+  transform-origin: 49px 77px;
+}
+.shinobi .armB {
+  transform-origin: 85px 77px;
+}
+.shinobi .footA {
+  transform-origin: 59px 97px;
+}
+.shinobi .footB {
+  transform-origin: 75px 97px;
+}
+.shinobi .headRig {
+  transform-origin: 69px 78px;
+  transform: rotate(var(--look, 0deg));
+  transition: transform 0.32s ease-out;
+}
+.running .footA,
+.running .footB,
+.running .armA,
+.running .armB {
+  animation: stride 0.34s ease-in-out infinite alternate;
+}
+.running .footB,
+.running .armA {
+  animation-direction: alternate-reverse;
+}
+.running .bodyRig {
+  animation: bounce 0.34s ease-in-out infinite;
+}
+.running .ties {
+  animation-duration: 0.18s;
+}
+@keyframes blink {
+  0%,
+  46%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.06);
+  }
+}
+@keyframes ribbon {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+@keyframes bounce {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes stride {
+  from {
+    transform: rotate(-39deg);
+  }
+  to {
+    transform: rotate(39deg);
+  }
+}
+
+.entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 51%, #451504 0%, #190904 21%, #060608 56%);
+  pointer-events: auto;
+  perspective: 950px;
+  animation: exitScene 3.95s both;
+}
+.entrance::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: min(63vmin, 530px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  background: linear-gradient(#ff6825, #c62804 76%, transparent);
+  border-radius: 100%;
+  box-shadow: 0 0 80px #ff4c182e;
+  animation: settingSun 3.9s both;
+}
+.horizon {
+  position: absolute;
+  inset: 54% -50% -80%;
+  transform: rotateX(72deg);
+  transform-origin: 50% 0;
+  background:
+    linear-gradient(#ff6d3426 1px, transparent 1px),
+    linear-gradient(90deg, #ff6d3426 1px, transparent 1px), #090708;
+  background-size: 64px 56px;
+  animation: floorMove 0.6s linear infinite;
+  mask-image: linear-gradient(transparent, #000 10%, transparent 65%);
+}
+@keyframes floorMove {
+  to {
+    background-position: 0 56px;
+  }
+}
+@keyframes settingSun {
+  0% {
+    opacity: 0;
+    scale: 0.74;
+  }
+  20% {
+    opacity: 1;
+  }
+  44%,
+  100% {
+    opacity: 0.08;
+    scale: 1.24;
+  }
+}
+@keyframes exitScene {
+  0%,
+  88% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 100%);
+  }
+}
+.runner {
+  position: absolute;
+  width: min(43vmin, 330px);
+  animation: sprint 1.85s linear both;
+}
+.runner .armB {
+  animation: throw 0.57s 0.84s both;
+}
+@keyframes sprint {
+  0% {
+    transform: translate(8%, -3%) scale(0.06);
+    opacity: 0;
+  }
+  13% {
+    opacity: 1;
+  }
+  41% {
+    transform: translate(-8%, 0) scale(0.55);
+  }
+  63% {
+    transform: translate(-17%, 0) scale(1.15) rotate(-8deg);
+    opacity: 1;
+  }
+  81% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(-57%, 5%) scale(0.64);
+    opacity: 0;
+  }
+}
+@keyframes throw {
+  0% {
+    transform: rotate(-45deg);
+  }
+  42% {
+    transform: rotate(-132deg);
+  }
+  85%,
+  100% {
+    transform: rotate(-16deg);
+  }
+}
+.flight {
+  width: min(86vw, 780px);
+  position: relative;
+  animation: fly 3.95s both;
+  transform-style: preserve-3d;
+}
+.chucks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  transform-style: preserve-3d;
+  animation: spinWeapon 3.95s both;
+}
+.grip {
+  position: relative;
+  flex: 1;
+  height: clamp(17px, 3.6vw, 34px);
+  border-radius: 5px;
+  border: 1px solid #ffc59588;
+  background: linear-gradient(
+    #ff7936,
+    #3b170b 12%,
+    #151419 24%,
+    #545054 34%,
+    #26242b 48%,
+    #080809 75%,
+    #381303
+  );
+  box-shadow: 0 0 28px #ff5f211f;
+}
+.grip:before {
+  content: "";
+  position: absolute;
+  inset: 2px 12%;
+  background:
+    repeating-linear-gradient(48deg, transparent 0 8px, #090909 9px 12px),
+    repeating-linear-gradient(-48deg, transparent 0 8px, #090909 9px 12px);
+}
+.grip i {
+  position: absolute;
+  inset: -5% auto -5% 1%;
+  width: 5%;
+  border-radius: 2px;
+  background: linear-gradient(#fff6c5, #c84911 33%, #ffbc61 50%, #6d2204 92%, #ffc680);
+}
+.grip i:nth-child(2) {
+  left: 8%;
+  width: 1.6%;
+}
+.grip i:nth-child(3) {
+  left: 94%;
+}
+.grip:last-child {
+  scale: -1 1;
+}
+.linksChain {
+  display: flex;
+  align-items: center;
+  width: 18%;
+  justify-content: center;
+}
+.linksChain i {
+  flex: none;
+  width: 16%;
+  margin: 0 -2.5%;
+  aspect-ratio: 1.7;
+  border: clamp(1px, 0.3vw, 3px) solid #d8b89d;
+  border-radius: 99px;
+}
+.linksChain i:nth-child(even) {
+  transform: scaleY(0.38);
+}
+.introMark {
+  position: relative;
+  display: grid;
+  text-align: center;
+  text-transform: uppercase;
+  line-height: 1;
+  animation: titleHold 3.95s both;
+}
+.introMark strong {
+  font: 400 clamp(38px, 10.8vw, 108px)/1 var(--display);
+  letter-spacing: 0.015em;
+}
+.introMark span {
+  color: #ff8649;
+  font: 700 clamp(14px, 2vw, 25px)/1.3 var(--mono);
+  letter-spacing: 0.42em;
+  margin: 1em 0 0 0.42em;
+}
+@keyframes titleHold {
+  0%,
+  41% {
+    opacity: 0;
+    filter: blur(8px);
+    scale: 0.78;
+  }
+  51%,
+  81% {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+  }
+  89%,
+  100% {
+    opacity: 0;
+    scale: 1.1;
+  }
+}
+@keyframes fly {
+  0%,
+  27% {
+    opacity: 0;
+    transform: translate(5%, 13%) scale(0.02);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(10%, 6%) scale(0.18);
+  }
+  39% {
+    transform: translate(3%, 0) scale(1.28);
+  }
+  50% {
+    transform: scale(0.96);
+  }
+  78% {
+    transform: scale(1);
+  }
+  84% {
+    transform: translateX(-3%) scale(0.95);
+  }
+  98%,
+  100% {
+    transform: translate(130vw, -40vh) rotate(135deg) scale(1.7);
+  }
+}
+@keyframes spinWeapon {
+  0%,
+  27% {
+    transform: rotateZ(-550deg) rotateY(60deg);
+  }
+  39% {
+    transform: rotateZ(-120deg) rotateY(-25deg);
+  }
+  49% {
+    transform: translateY(80%) rotateZ(4deg);
+  }
+  56%,
+  79% {
+    transform: translateY(83%) rotateZ(0deg);
+  }
+  91%,
+  100% {
+    transform: translateY(0) rotateZ(240deg);
+  }
+}
+.guide {
+  --edge: clamp(8px, 1.25vw, 24px);
+  position: fixed;
+  bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+  right: var(--edge);
+  z-index: 17;
+  width: clamp(56px, 5.4vw, 86px);
+  transform: translateY(calc(-1 * var(--lift, 0px)));
+  transition:
+    right 0.8s var(--ease),
+    transform 0.25s ease-out;
+}
+.guide[data-place="left"] {
+  right: calc(100% - var(--edge) - clamp(56px, 5.4vw, 86px));
+}
+.guide[data-place="center"] {
+  right: 50%;
+  transform: translateX(50%);
+  bottom: 5svh;
+}
+.guide button {
+  width: 100%;
+  padding: 0;
+  display: block;
+  background: radial-gradient(ellipse, #ff58172e, transparent 69%);
+  transition: scale 0.22s;
+}
+.guide button:hover {
+  scale: 1.12;
+}
+.guide.back .shinobi {
+  transform: scaleX(-1);
+}
+.guide .bubble {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: 0;
+  width: min(285px, 84vw);
+  padding: 17px 20px;
+  background: #151214fa;
+  box-shadow: 0 12px 55px #0009;
+  border: 1px solid #ff854b70;
+  border-radius: 20px 20px 3px 20px;
+  font-size: 14px;
+  color: #d9d4d1;
+  line-height: 1.55;
+  animation: fadeUp 0.28s var(--ease);
+}
+.bubble strong {
+  display: block;
+  color: #ff985c;
+  margin-bottom: 6px;
+}
+.guide[data-place="left"] .bubble {
+  left: 0;
+  right: auto;
+}
+.guide[data-place="center"] .bubble {
+  right: 50%;
+  translate: 50%;
+  border-radius: 20px;
+}
+body:has(dialog[open], .entrance, .pendingRoute, nav.open, input:focus, textarea:focus) .guide {
+  display: none;
+}
+@media (max-width: 740px) {
+  .guide {
+    width: 52px;
+  }
+  .guide[data-place="center"] {
+    bottom: max(19px, 4svh);
+  }
+  .guide:not([data-place="center"]) {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 410px) {
+  .guide[data-place="center"] {
+    bottom: calc(4svh + 52px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrance {
+    display: none;
+  }
+}

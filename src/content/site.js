@@ -18,7 +18,7 @@ export const brand = {
   timeLabel: "IST",
   banner: "/hero/shinobi.webp",
   description:
-    "Meet the students behind Coding Ninjas at KIIT, Bhubaneswar. Explore events, project teams and recruitment.",
+    "Meet the students behind Coding Ninjas KIIT Chapter in Bhubaneswar. Explore events, project teams and recruitment.",
 };
 export const fullName = brand.name + " " + brand.chapter;
 export const instagramHandle = "cnkiit";
@@ -49,7 +49,7 @@ export const pages = {
     label: "About the chapter",
     heading: ["Learn by", "doing."],
     description:
-      "How Coding Ninjas at KIIT learns together, builds projects, and runs student events.",
+      "How Coding Ninjas KIIT Chapter learns together, builds projects, and runs student events.",
   },
   events: {
     path: "/events",
@@ -57,7 +57,7 @@ export const pages = {
     label: "Archive",
     heading: ["Chapter", "events."],
     description:
-      "Explore photos and artwork from Coding Ninjas KIIT events at KIIT University in Bhubaneswar.",
+      "Explore photos and artwork from Coding Ninjas KIIT Chapter events at KIIT University in Bhubaneswar.",
   },
   members: {
     path: "/members",
@@ -71,14 +71,15 @@ export const pages = {
     title: "Contact",
     label: "Contact us",
     heading: ["Get in", "touch."],
-    description: "Contact Coding Ninjas KIIT for event questions, collaborations, and membership.",
+    description:
+      "Contact Coding Ninjas KIIT Chapter for event questions, collaborations, and membership.",
   },
   join: {
     path: "/join",
     title: "Join us",
     label: "Recruitment",
     heading: ["Become a", "ninja."],
-    description: "Find recruitment updates and explore teams at Coding Ninjas KIIT.",
+    description: "Find recruitment updates and explore teams at Coding Ninjas KIIT Chapter.",
   },
 };
 export const navigation = Object.values(pages)
@@ -119,7 +120,7 @@ export const copy = {
   mentorLink: "Faculty profile",
   home: "At KIIT, we build apps, train models and race the clock in coding contests. Bring a bug you’re stuck on or a prototype you want to try. Find someone to build it with.",
   about:
-    "Coding Ninjas is a student-run tech community at KIIT University in Bhubaneswar. We bring students from different disciplines together to build software and learn from each other.",
+    "Coding Ninjas KIIT Chapter is a student-led technology community at KIIT University in Bhubaneswar. We bring students from different disciplines together to build software and learn from each other.",
   contact:
     "Have a question about recruitment, an idea for a workshop, or a collaboration in mind? Reach the chapter team here.",
 };
@@ -2479,3 +2480,17 @@ export const rosters = {
   },
 };
 export const domains = rosters[currentYear].domains;
+
+export const guide = {
+  hello: "Hi, I’m Kiko, your little guide to " + fullName + ".",
+  home: "Move across the mask to reveal the ninja. Scroll down to meet the teams.",
+  chapter: "Swipe the photos to see the chapter in action.",
+  domains: "Try moving through the sparks. Pick a seal to explore its team.",
+  archive: "Open an event to browse its gallery.",
+  about: "See what we build together, then check the questions below.",
+  members: "Meet our faculty mentor and student leaders. Search for a name or pick a book below.",
+  shelf: "Choose a spine and tap the cover to open the team’s book.",
+  album: "Tap a photo to enlarge it. Swipe to see the next one.",
+  contact: "Write a message here and open your email app to send it.",
+  join: "Check recruitment updates and follow our chapter for the next intake.",
+};

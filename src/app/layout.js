@@ -1,3 +1,4 @@
+import Guide from "@/components/Guide";
 import "./members/books.css";
 import "@fontsource/anton/latin.css";
 import "@fontsource-variable/manrope";
@@ -23,7 +24,6 @@ export const metadata = {
   description,
   applicationName: name,
   keywords: [
-    "Coding Ninjas KIIT",
     "Coding Ninjas KIIT Chapter",
     "KIIT tech community",
     "KIIT University",
@@ -78,7 +78,7 @@ const organization = {
       "@type": ["Organization", "EducationalOrganization"],
       "@id": url + "/#organization",
       name,
-      alternateName: "CN KIIT",
+
       url,
       email,
       description,
@@ -109,13 +109,12 @@ export default function RootLayout({ children }) {
       <body id="top">
         <SiteIntro />
         <ScrollProgress />
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
+
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
         <Trail />
+        <Guide />
         <SiteFx />
         <StructuredData data={organization} />
       </body>

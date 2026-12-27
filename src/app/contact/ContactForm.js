@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { ArrowUpRight, Copy } from "lucide-react";
-import { email, brand } from "@/content/site";
+import { email, fullName } from "@/content/site";
 
 export default function ContactForm() {
   const [status, setStatus] = useState("");
@@ -12,7 +12,7 @@ export default function ContactForm() {
       setStatus("Enter a message first.");
       return;
     }
-    const subject = brand.chapter + " enquiry from " + form.get("name").trim();
+    const subject = fullName + " enquiry from " + form.get("name").trim();
     const body =
       form.get("message").trim() + "\n\n" + form.get("name").trim() + "\n" + form.get("email");
     if (event.nativeEvent.submitter?.value === "copy") {

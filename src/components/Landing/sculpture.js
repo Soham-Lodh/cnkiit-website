@@ -1,51 +1,88 @@
-// Draw each crest once at selection time. Sample the lit area into a shallow
-// 3D mask so the particles can move between emblems without loading textures.
+import { crests, star } from "../chapter/crests";
 const { sin, cos } = Math;
-const crests = {
-  FaCode:
-    "M89 42 55 66 89 86 89 73 75 65 89 55Z M111 42 145 66 111 86 111 73 125 65 111 55Z M100 42 109 42 99 86 90 86Z",
-  FaRobot: "M100 28 111 52 133 60 111 69 100 90 89 69 67 60 89 52Z M100 50 91 60 100 70 109 60Z",
-  FaMobileScreen: "M100 26 132 57 100 88 68 57Z M100 42 84 57 100 72 116 57Z",
-  FaShieldHalved: "M100 29 133 43Q133 70 100 89Q67 70 67 43Z M100 42 80 50 100 76Z",
-  FaPaintbrush:
-    "M100 85 Q42 77 60 44 Q95 46 100 85 M100 85 Q158 77 140 44 Q105 46 100 85 M100 70 Q72 48 100 25 Q128 48 100 70",
-  FaTerminal: "M67 35 103 63 67 87V73L85 63 67 50Z M102 75H139V85H102Z",
-  FaHandshake: "M100 85 65 55 65 38 100 66 135 38 135 55Z M100 58 79 38 100 27 121 38Z",
-  FaBullhorn: "M52 43 100 60 148 43 131 63 100 70 69 63Z M72 69 100 77 128 69 100 91Z",
-  FaUserShield: "M64 49 84 60 100 28 116 60 136 49 123 80 77 80Z",
-  FaHashtag: "M72 35Q130 67 121 83L91 79Z M132 33 114 69 101 52Z M59 59 96 72 85 86Z",
-  FaCloud: "M62 80Q42 80 42 62Q42 44 62 44Q68 26 90 28Q108 20 120 38Q146 36 148 60Q164 64 160 80Z M100 48 112 64 100 82 88 64Z",
-  FaPenNib: "M100 24 126 58 108 90 100 76 92 90 74 58Z M100 46V72 M74 100H126V108H74Z M86 120H114V128H86Z",
-  shuriken: "M100 24 112 70 158 56 126 90 152 138 106 114 100 168 88 116 46 136 78 96 40 54 92 72Z M100 78 116 96 100 116 84 96Z",
-};
-const hood =
-  "M100 10Q52 11 29 63L16 104 40 151 62 166 29 103Q53 38 100 19Q147 38 171 103L138 166 160 151 184 104 171 63Q148 11 100 10 M36 96Q49 68 63 64L55 79 92 96 39 106Z M164 96Q151 68 137 64L145 79 108 96 161 106Z M45 113 94 127 74 127 56 121 85 147 48 131Z M155 113 106 127 126 127 144 121 115 147 152 131Z M100 119 146 139 130 166 100 192 70 166 54 139Z M100 130 69 143 94 177Z M106 137 128 147 107 174Z";
-function sampleMask(icon, target) {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 240;
-  const ctx = canvas.getContext("2d");
-  ctx.scale(1.2, 1.2);
-  ctx.fill(new Path2D(hood), "evenodd");
-  ctx.fill(new Path2D(crests[icon] || crests.shuriken), "evenodd");
-  const data = ctx.getImageData(0, 0, 240, 240).data;
-  const lit = [];
-  for (let i = 3; i < data.length; i += 4) if (data[i] > 115) lit.push((i - 3) / 4);
-  for (let i = 0; i < target.length; i += 3) {
-    const pixel = lit[Math.floor((((i / 3) * 0.61803398875) % 1) * lit.length)];
-    const x = ((pixel % 240) - 120) / 112,
-      y = (Math.floor(pixel / 240) - 120) / 112;
-    target[i] = x;
-    target[i + 1] = y;
-    target[i + 2] = 0.37 - 0.65 * x * x - 0.38 * y * y + sin(i * 17) * 0.05;
+
+// Draw one half of the kabuto, visor and layered face guard, then reflect it.
+// Luminance drives each spark's heat, and distance from the nose drives depth.
+function sampleMask(icon, target, heat) {
+  const layer = document.createElement("canvas");
+  layer.width = layer.height = 400;
+  const c = layer.getContext("2d");
+  c.scale(2, 2);
+  function draw(d, intensity, stroke = 0, rule = "evenodd") {
+    const path = new Path2D(d);
+    c.fillStyle = c.strokeStyle = "rgb(" + [intensity, intensity, intensity].join(",") + ")";
+    if (stroke) {
+      c.lineWidth = stroke;
+      c.stroke(path);
+    } else c.fill(path, rule);
+  }
+  for (const side of [1, -1]) {
+    c.save();
+    c.translate(100, 0);
+    c.scale(side, 1);
+    // Katana hilt and wrapped grip behind the helmet
+    draw("M55 70L81 34L88 40L62 77Z M49 63L72 80L70 84L46 67Z", 140);
+    for (let n = 0; n < 6; n++)
+      draw("M" + (80 - n * 4) + " " + (39 + n * 5.4) + "l4 1 -1 4 -4 -1Z", 2);
+    draw("M0 18Q43 20 53 64L65 92 54 107 45 77 0 69Z", 68);
+    draw("M0 18Q41 19 53 65M0 22Q31 23 39 58M0 22Q22 26 27 47", 177, 1.6);
+    // Swept golden horns and folded brow
+    draw("M16 62Q57 46 73 11Q70 47 29 68L12 75Z", 215);
+    draw("M22 64Q53 51 67 27Q54 55 22 64", 76);
+    draw("M0 75Q22 65 51 67L61 83 46 77 16 86 0 98Z", 126);
+    draw("M1 94L17 83 45 76 59 81", 235, 1.7);
+    draw(
+      "M55 90 75 116 54 110 45 97Z M55 114 75 121 81 131 55 126Z M52 130 78 136 83 146 51 140Z M50 144 78 150 55 155 40 159Z",
+      130,
+    );
+    draw("M55 114 74 120M53 130 78 136M51 144 77 150", 207, 1.2);
+    // Eye, cheekbones and segmented face armour
+    draw("M6 104L45 86 34 100 16 106Z", 255);
+    draw("M40 89L9 103", 255, 3);
+    draw("M0 102 14 119 43 104 50 119 40 150 19 177 0 188Z", 62);
+    draw("M0 103 12 120 0 130Z M14 122 44 108 31 125 4 135Z", 168);
+    draw("M49 114 39 150 20 175 0 188 5 177 35 147Z", 212);
+    draw(
+      "M0 138L28 128 24 137 0 145Z M0 150L23 142 18 151 0 157Z M0 162L15 156 10 165 0 171Z",
+      151,
+    );
+    draw("M6 184L38 169 55 162 42 174Z", 98);
+    c.restore();
+  }
+  c.beginPath();
+  c.arc(100, 51, 24, 0, 2 * Math.PI);
+  c.fillStyle = "black";
+  c.fill();
+  c.strokeStyle = "white";
+  c.lineWidth = 1.3;
+  c.stroke();
+  c.save();
+  c.translate(78, 29);
+  c.scale(0.6875, 0.6875);
+  draw(crests[icon] || star, 250, 0, icon === "FaHashtag" ? "nonzero" : "evenodd");
+  c.restore();
+  const pixels = c.getImageData(0, 0, 400, 400).data,
+    lit = [];
+  for (let i = 0; i < pixels.length; i += 4)
+    if (pixels[i] > 20 && pixels[i + 3] > 110) lit.push(i / 4);
+  for (let k = 0; k < target.length; k += 3) {
+    const id = lit[Math.floor((((k / 3) * 0.61803398875) % 1) * lit.length)];
+    const x = ((id % 400) - 200) / 205,
+      y = (Math.floor(id / 400) - 200) / 205;
+    target[k] = x;
+    target[k + 1] = y;
+    target[k + 2] = 0.33 - 0.64 * x * x - 0.34 * y * y + sin(k * 17) * 0.04;
+    heat[k / 3] = pixels[id * 4] / 255;
   }
 }
-
 export function sculpture(canvas) {
   const context = canvas.getContext("2d");
   const motion = matchMedia("(prefers-reduced-motion:reduce)");
-  const rows = 44,
-    columns = 164;
-  const points = new Float32Array(rows * columns * 3);
+  const count = matchMedia("(pointer: coarse)").matches ? 8000 : 14200;
+  const heat = new Float32Array(count);
+  const points = new Float32Array(count * 3);
+  const displacement = new Float32Array(count * 2);
+  let pointer = null;
   const target = new Float32Array(points.length);
   let allowed = true,
     active = false,
@@ -62,7 +99,7 @@ export function sculpture(canvas) {
     if (active && allowed && !document.hidden && !frame) frame = requestAnimationFrame(paint);
   }
   function set(icon) {
-    sampleMask(icon, target);
+    sampleMask(icon, target, heat);
     if (!initialized || motion.matches) points.set(target);
     initialized = true;
     request();
@@ -80,11 +117,13 @@ export function sculpture(canvas) {
   function paint(now) {
     frame = 0;
     if (!active || !allowed || document.hidden || !width) return;
-    const dt = Math.min(50, now - last);
+    const dt = Math.min(50, Math.max(1, now - last));
     last = now;
     if (!motion.matches && !drag) {
-      spin += (sin(now * 0.0007) * 0.26 - spin) * Math.min(1, dt * 0.004);
-      tilt += (sin(now * 0.001) * 0.08 - tilt) * Math.min(1, dt * 0.004);
+      spin +=
+        ((pointer ? pointer.x * 0.36 : sin(now * 0.0007) * 0.14) - spin) * Math.min(1, dt * 0.004);
+      tilt +=
+        ((pointer ? -pointer.y * 0.29 : sin(now * 0.001) * 0.06) - tilt) * Math.min(1, dt * 0.004);
     }
     const ease = motion.matches ? 1 : 1 - Math.exp(-dt * 0.006);
     const ca = cos(spin),
@@ -104,12 +143,38 @@ export function sculpture(canvas) {
       const y = cb * points[k + 1] - sb * depth,
         z = sb * points[k + 1] + cb * depth;
       const focal = 1 / (1 - z * 0.21);
-      const size = sizeFactor * width * (k % 69 === 0 ? 0.005 : 0.00325) * focal;
-      const light = Math.max(0, Math.min(7, Math.floor(3.5 + z * 4.2 + (k % 33 === 0 ? 1 : 0))));
+      const i = k / 3,
+        sx = 0.5 + x * 0.43 * focal,
+        sy = 0.5 + y * 0.43 * focal;
+      let dx = 0,
+        dy = 0,
+        power = 0;
+      if (pointer && !motion.matches && !drag) {
+        const ax = sx - 0.5 - pointer.x,
+          ay = sy - 0.5 - pointer.y,
+          d = ax * ax + ay * ay;
+        if (d < 0.0225) {
+          power = 1 - d / 0.0225;
+          const f = (power * power * 0.078) / Math.sqrt(d + 0.00003);
+          dx = (ax - 0.47 * ay) * f;
+          dy = (ay + 0.47 * ax) * f;
+        }
+      }
+      const rate = motion.matches ? 1 : Math.min(0.95, dt * (power ? 0.018 : 0.009));
+      const a = i * 2;
+      displacement[a] += (dx - displacement[a]) * rate;
+      displacement[a + 1] += (dy - displacement[a + 1]) * rate;
+      const glow = heat[i];
+      const size =
+        sizeFactor * width * (0.00155 + glow * 0.0021 + (i % 67 === 0 ? 0.0016 : 0)) * focal;
+      const light = Math.min(
+        7,
+        Math.max(0, Math.floor(glow * 6.6 + power * 3 + z * 0.85 + (i % 9 === 0 ? 0.9 : 0))),
+      );
       context.fillStyle = shades[light];
       context.fillRect(
-        width * (0.5 + x * 0.43 * focal),
-        width * (0.5 + y * 0.43 * focal),
+        width * (sx + displacement[a]),
+        width * (sy + displacement[a + 1]),
         size,
         size,
       );
@@ -141,7 +206,18 @@ export function sculpture(canvas) {
   canvas.addEventListener(
     "pointermove",
     (e) => {
-      if (!drag || !e.isPrimary) return;
+      if (!e.isPrimary) return;
+      if (!drag) {
+        if (e.pointerType === "mouse" && !motion.matches) {
+          const rect = canvas.getBoundingClientRect();
+          pointer = {
+            x: (e.clientX - rect.left) / rect.width - 0.5,
+            y: (e.clientY - rect.top) / rect.height - 0.5,
+          };
+          request();
+        }
+        return;
+      }
       spin = drag.spin + (e.clientX - drag.x) * 0.012;
       tilt = drag.tilt - (e.clientY - drag.y) * 0.01;
       request();
@@ -152,6 +228,14 @@ export function sculpture(canvas) {
     "lostpointercapture",
     () => {
       drag = null;
+      request();
+    },
+    options,
+  );
+  canvas.addEventListener(
+    "pointerleave",
+    () => {
+      pointer = null;
       request();
     },
     options,

@@ -1,6 +1,6 @@
 import Wordmark from "../chapter/Wordmark";
 import Link from "@/components/ChapterLink";
-import { ArrowRight, ArrowUp, ArrowUpRight, Instagram, Linkedin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Instagram, Linkedin } from "lucide-react";
 import { Brand, Label } from "../chapter/Brand";
 import { brand, pages, email, instagram, linkedin, navigation, copy } from "@/content/site";
 
@@ -53,14 +53,14 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <Wordmark />
+        <div className="signatureMark" aria-hidden="true">
+          <Wordmark />
+          <span>{brand.chapter}</span>
+        </div>
         <div className="footLine">
           <span>
             © {new Date().getFullYear()} {brand.name} {brand.chapter}
           </span>
-          <a className="circle" aria-label="Back to top" href="#top">
-            <ArrowUp />
-          </a>
         </div>
       </div>
     </footer>
