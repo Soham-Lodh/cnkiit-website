@@ -429,3 +429,17 @@ body:has(dialog[open], .entrance, .pendingRoute, nav.open, input:focus, textarea
     display: none;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  #introGate[data-start] + .introCover {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: #060608;
+    animation: releaseCover 0.95s step-end forwards;
+  }
+}
+@keyframes releaseCover {
+  to {
+    visibility: hidden;
+  }
+}

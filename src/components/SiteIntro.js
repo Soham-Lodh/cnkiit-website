@@ -12,12 +12,22 @@ function Grip() {
     </div>
   );
 }
+const key = "cn-entrance-v2";
+// Decide before the browser paints. The cover expires independently of hydration.
+const prime = `(() => {
+  if (location.pathname !== "/" || location.hash || scrollY ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try { if (sessionStorage.getItem("${key}")) return; } catch {}
+  document.currentScript.dataset.start = performance.now();
+})();`;
+
 export default function SiteIntro() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches || location.pathname !== "/" || location.hash || scrollY) return;
-    const key = "cn-entrance-v2";
+    const start = document.getElementById("introGate")?.dataset.start;
+    if (!start || performance.now() - Number(start) > 850) return;
     try {
       if (sessionStorage.getItem(key)) return;
     } catch {}
@@ -45,7 +55,17 @@ export default function SiteIntro() {
       ctrl.abort();
     };
   }, []);
-  if (!show) return null;
+  if (!show)
+    return (
+      <>
+        <script
+          id="introGate"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: prime }}
+        />
+        <div className="introCover" aria-hidden="true" />
+      </>
+    );
   return (
     <div className="entrance" aria-hidden="true">
       <div className="horizon" />
