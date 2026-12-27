@@ -2,10 +2,10 @@ import DomainExplorer from "@/components/Landing/DomainExplorer";
 import Link from "@/components/ChapterLink";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import HeroSection from "@/components/Landing/Herosection";
-import Pillars from "@/components/Landing/Pillars";
+
 import Ticker from "@/components/Landing/Ticker";
 import Stats from "@/components/Landing/Stats";
-import Path from "@/components/Landing/Path";
+
 import { Label } from "@/components/chapter/Brand";
 import EventCards from "@/components/chapter/Events";
 import Gallery from "@/components/chapter/Gallery";
@@ -21,7 +21,7 @@ export default function Home() {
     {
       value: roster.domains.length,
       suffix: "",
-      label: "Domains",
+      label: "Teams",
       note: "Web, AI, apps, design and more",
     },
     {
@@ -34,7 +34,10 @@ export default function Home() {
       value: events.length,
       suffix: "",
       label: "Flagship events",
-      note: "Metron, Badlav and Cybersearch",
+      note: events
+        .slice(0, 3)
+        .map((e) => e.name)
+        .join(" · "),
     },
     {
       value: 100,
@@ -63,7 +66,7 @@ export default function Home() {
           <Gallery />
         </section>
       </div>
-      <Pillars />
+
       <DomainExplorer />
       <div className="wrap">
         <section className="block divided">
@@ -81,7 +84,7 @@ export default function Home() {
           <EventCards items={events.slice(0, featuredEventCount)} />
         </section>
       </div>
-      <Path />
+
       <JoinBanner />
     </>
   );

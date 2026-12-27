@@ -17,7 +17,7 @@ export default function Join() {
             <a href={recruitment.url} className="btn primary">
               {recruitment.label} <ArrowUpRight />
             </a>
-            <Link className="textLink" href={pages.about.path + "#domains"}>
+            <Link className="textLink" href={pages.members.path + "#domains"}>
               {copy.joinTeams} <ArrowRight />
             </Link>
           </div>

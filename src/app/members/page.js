@@ -1,10 +1,9 @@
 import { pages } from "@/content/site";
 
-import { Suspense } from "react";
 import { routeMeta } from "@/lib/chapter";
 import { PageHeading, JoinBanner } from "@/components/chapter/Sections";
 
-import Directory, { PeopleDirectory } from "./Directory";
+import Directory from "./Directory";
 
 export const metadata = routeMeta(pages.members);
 export default function Members() {
@@ -12,15 +11,7 @@ export default function Members() {
     <>
       <div className="wrap page">
         <PageHeading page={pages.members} />
-        <Suspense
-          fallback={
-            <div className="skeleton" inert aria-hidden="true">
-              <PeopleDirectory pending />
-            </div>
-          }
-        >
-          <Directory />
-        </Suspense>
+        <Directory />
       </div>
       <JoinBanner />
     </>

@@ -33,7 +33,7 @@ export default function Media({ src, alt, ...props }) {
         src={src}
         alt={alt}
         className={done === src ? "loadedImage" : "waitingImage"}
-        unoptimized={/^https?:/.test(src)}
+        unoptimized={/^https?:/.test(src) || src.endsWith(".webp")}
         onLoad={() => setDone(src)}
         onError={() => setBroken(src)}
       />

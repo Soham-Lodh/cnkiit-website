@@ -31,20 +31,25 @@ export default function Template({ children }) {
     window.__cnRouteSeen = true;
     const node = root.current;
     if (!node) return;
-    const items = node.querySelectorAll("[data-reveal], [data-stagger], [data-count]");
+    const items = node.querySelectorAll(
+      "[data-reveal], [data-stagger], [data-count], .ticker, .explorer",
+    );
     if (!items.length) return;
     if (
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
     ) {
-      items.forEach((el) => el.classList.add("in"));
       return;
     }
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
           const el = entry.target;
+          if (el.matches(".ticker,.explorer")) {
+            el.classList.toggle("moving", entry.isIntersecting);
+            continue;
+          }
+          if (!entry.isIntersecting) continue;
           el.classList.add("in");
           if (el.dataset.count !== undefined) countUp(el);
           observer.unobserve(el);

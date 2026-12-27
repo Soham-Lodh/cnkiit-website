@@ -58,7 +58,7 @@
   color: var(--dim);
 }
 .waitingImage {
-  opacity: 0;
+  opacity: 1;
 }
 .loadedImage {
   animation: mediaIn 0.38s var(--ease);

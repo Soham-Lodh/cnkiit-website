@@ -163,65 +163,35 @@ html.intro-seen .preloader {
     opacity: 0;
   }
 }
-.js [data-reveal]:not(.in),
-.js [data-stagger]:not(.in) > * {
-  opacity: 0;
-  transform: translateY(30px);
+/* Render first. A missed observer or a delayed script must never hide content. */
+@keyframes arrive {
+  from {
+    opacity: 0.4;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
-.js [data-reveal="left"]:not(.in) {
-  transform: translateX(-34px);
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].in,
+  [data-stagger].in > * {
+    animation: arrive 0.58s var(--ease) backwards;
+  }
+  [data-stagger].in > :nth-child(2) {
+    animation-delay: 55ms;
+  }
+  [data-stagger].in > :nth-child(3) {
+    animation-delay: 110ms;
+  }
+  [data-stagger].in > :nth-child(n + 4) {
+    animation-delay: 165ms;
+  }
 }
-.js [data-reveal="right"]:not(.in) {
-  transform: translateX(34px);
-}
-.js [data-reveal="scale"]:not(.in) {
-  transform: scale(0.95);
-}
-.js [data-reveal="clip"]:not(.in) {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(12% 5% 0 5% round var(--r-lg));
-}
-[data-reveal],
-[data-stagger] > * {
-  transition:
-    opacity 0.9s var(--ease),
-    transform 1s var(--ease),
-    clip-path 1.05s var(--ease);
-}
-[data-reveal="clip"] {
-  transition:
-    opacity 0.9s var(--ease),
-    clip-path 1.05s var(--ease);
-}
-[data-reveal].in,
-[data-stagger].in > * {
-  opacity: 1;
-  transform: none;
-}
-[data-reveal="clip"].in {
-  clip-path: inset(0 round var(--r-lg));
-}
-[data-stagger].in > :nth-child(2) {
-  transition-delay: 70ms;
-}
-[data-stagger].in > :nth-child(3) {
-  transition-delay: 140ms;
-}
-[data-stagger].in > :nth-child(4) {
-  transition-delay: 210ms;
-}
-[data-stagger].in > :nth-child(5) {
-  transition-delay: 280ms;
-}
-[data-stagger].in > :nth-child(6) {
-  transition-delay: 350ms;
-}
-[data-stagger].in > :nth-child(7) {
-  transition-delay: 420ms;
-}
-[data-stagger].in > :nth-child(8) {
-  transition-delay: 490ms;
+.ticker:not(.moving) .tickerTrack,
+.explorer:not(.moving) .reticle::after {
+  animation-play-state: paused;
 }
 [data-count] {
   font-variant-numeric: tabular-nums;
@@ -822,9 +792,7 @@ select:focus-visible {
   position: relative;
   overflow: hidden;
   border-block: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse 55% 85% at 24% 48%, #ff5b1f12, transparent 66%),
-    #070708;
+  background: radial-gradient(ellipse 55% 85% at 24% 48%, #ff5b1f12, transparent 66%), #070708;
 }
 .explorer::before {
   content: "忍";
@@ -1044,13 +1012,6 @@ select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .preloader {
     display: none !important;
-  }
-  .js [data-reveal]:not(.in),
-  .js [data-stagger]:not(.in) > *,
-  .js [data-reveal="clip"]:not(.in) {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
   }
   .route-enter {
     animation: none;
