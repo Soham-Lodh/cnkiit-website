@@ -1,24 +1,31 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const KEY = "cn-intro-v1";
-
-// First visit in a session gets a short branded entry. It never blocks input,
-// never traps focus and never hides the page below from assistive tech.
+// Only cover a genuinely slow first paint. Dismiss on image readiness or input.
 export default function SiteIntro() {
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState(false);
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = Boolean(sessionStorage.getItem(KEY));
-      sessionStorage.setItem(KEY, "1");
-    } catch {}
-    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const hero = document.querySelector(".landscape img:first-child");
+    if (!hero || hero.complete || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctrl = new AbortController();
+    const delay = setTimeout(() => {
+      if (!hero.complete) setShow(true);
+    }, 420);
+    const close = () => {
+      clearTimeout(delay);
       setShow(false);
-      return;
-    }
-    const timer = setTimeout(() => setShow(false), 1950);
-    return () => clearTimeout(timer);
+      ctrl.abort();
+    };
+    const stop = setTimeout(close, 1600);
+    for (const type of ["load", "error"])
+      hero.addEventListener(type, close, { signal: ctrl.signal });
+    for (const type of ["keydown", "pointerdown", "scroll"])
+      window.addEventListener(type, close, { signal: ctrl.signal, passive: true });
+    return () => {
+      ctrl.abort();
+      clearTimeout(delay);
+      clearTimeout(stop);
+    };
   }, []);
   if (!show) return null;
   return (

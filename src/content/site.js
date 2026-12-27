@@ -13,8 +13,7 @@ export const brand = {
   url: "https://www.cnkiit.in",
   logo: "/brand/logoLight.webp",
   backdrop: "/hero/carbon.webp",
-  ninja: "/hero/signal.webp",
-  hover: "/hero/vermilion.webp",
+  ninja: "/hero/vermilion.webp",
   timeZone: "Asia/Kolkata",
   timeLabel: "IST",
   banner: "/hero/shinobi.webp",
@@ -57,7 +56,8 @@ export const pages = {
     title: "Events",
     label: "Archive",
     heading: ["Chapter", "events."],
-    description: "Browse the Coding Ninjas KIIT event galleries.",
+    description:
+      "Explore photos and artwork from Coding Ninjas KIIT events at KIIT University in Bhubaneswar.",
   },
   members: {
     path: "/members",
@@ -102,7 +102,7 @@ export const copy = {
   faqHeading: ["Questions", "?"],
   leadership: "Leadership",
   domains: "Our domains",
-  domainHint: "Open a book to meet the team.",
+  domainHint: "Select a spine, then open the cover to meet the team.",
   introPending: "Introduction coming soon.",
   submitBio: "Email my bio to the chapter",
   memberBioHeading: "In my own words",

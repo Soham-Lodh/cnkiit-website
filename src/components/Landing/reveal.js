@@ -1,10 +1,9 @@
 // Keep the title accessible in the DOM. Paint an opaque second scene only
-// inside the union of the temporary brush and the expanding scroll aperture.
-export function mountReveal(track, onOpen) {
+// inside the union of the temporary brush and the scroll wipe. Both use one cover-fit image.
+export function mountReveal(track, onOpen, onVisible) {
   const hero = track.firstElementChild,
     figure = hero.querySelector(".landscape");
   const art = hero.querySelector(".hiddenNinja"),
-    hover = art,
     canvas = hero.querySelector("canvas"),
     ctx = canvas.getContext("2d");
   const dot = hero.querySelector(".brushCursor");
@@ -16,11 +15,15 @@ export function mountReveal(track, onOpen) {
     ratio,
     dest,
     frame,
+    timer,
     visible,
     progress = 0;
   const LIFE = 1100;
   let stamps = [],
-    last = null;
+    last = null,
+    autoT = 0,
+    previousAuto = null,
+    lastMove = performance.now();
   function addStamp(x, y, now) {
     const base = Math.min(
         180,
@@ -57,8 +60,18 @@ export function mountReveal(track, onOpen) {
     }
     addStamp(x, y, now);
     last = { x, y };
-    const held = false;
-    hero.classList.toggle("hoveredScene", held);
+    lastMove = now;
+    previousAuto = null;
+  }
+  function autoWander(now) {
+    if (now - lastMove < 2500) return;
+    autoT += 0.016;
+    const x = W * 0.5 + Math.sin(autoT * 1.3) * Math.min(W, hero.clientWidth) * 0.28,
+      y = H * (0.32 + Math.sin(autoT * 0.9 + 1) * 0.22);
+    if (!previousAuto || Math.hypot(x - previousAuto.x, y - previousAuto.y) > W * 0.02) {
+      addStamp(x, y, now);
+      previousAuto = { x, y };
+    }
   }
   function trail(c, now) {
     stamps = stamps.filter((s) => now - s.now < LIFE);
@@ -78,8 +91,8 @@ export function mountReveal(track, onOpen) {
   }
   function leave() {
     last = null;
-
-    hero.classList.remove("painting", "hoveredScene");
+    if (coarse && visible && !document.hidden && progress === 0) schedule();
+    hero.classList.remove("painting");
   }
   function point(e) {
     if (!e.isPrimary || e.target.closest("a,button") || reduced.matches || progress === 1)
@@ -94,51 +107,71 @@ export function mountReveal(track, onOpen) {
   }
   function paint(now) {
     frame = 0;
-
-    if (!visible || !dest || !ctx) return;
+    clearTimeout(timer);
+    if (!visible || !ctx) return;
     hero.style.setProperty("--progress", progress);
     figure.style.transform = reduced.matches
       ? "translateX(-50%)"
       : `translate(-50%,${-16 * progress}%) scale(${1 + 0.28 * progress})`;
     // A frame can run after the preference changes but before the change event.
+    if (!dest) return;
     if (reduced.matches) stamps = [];
+    const wander = coarse && !reduced.matches && progress === 0 && !last;
+    const idle = now - lastMove - 2500;
+    if (wander && idle >= 0) autoWander(now);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, W, H);
     if (progress === 1) {
       ctx.drawImage(art, ...dest);
       return;
     }
+    ctx.beginPath();
+    // Move an uneven brush edge upwards. Trace clockwise, like the lobes,
+    // so the two paths form a union even where they overlap.
     if (progress) {
-      ctx.beginPath();
-      ctx.arc(W / 2, H * 0.49, progress * Math.hypot(W, H) * 0.54, 0, Math.PI * 2);
+      const edge = H * (1 - progress * 1.14);
+      ctx.moveTo(0, H);
+      for (let i = 0; i <= 96; i++) {
+        const x = i / 96;
+        const wave =
+          0.11 * Math.abs(x - 0.5) +
+          0.014 * Math.sin(17 * x) +
+          0.007 * Math.sin(87 * x) +
+          0.003 * Math.cos(221 * x);
+        ctx.lineTo(x * W, edge + wave * H);
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath();
+    }
+    trail(ctx, now);
+    if (stamps.length || progress) {
       ctx.save();
       ctx.clip();
       ctx.drawImage(art, ...dest);
       ctx.restore();
     }
-    if (stamps.length && dest) {
-      ctx.beginPath();
-      trail(ctx, now);
-      ctx.save();
-      ctx.clip();
-      ctx.drawImage(hover, ...dest);
-      ctx.restore();
-      if (stamps.length) schedule();
-    }
+    if (stamps.length || (wander && idle >= 0)) schedule();
+    else if (wander) timer = setTimeout(schedule, Math.ceil(-idle) + 1);
   }
   function scroll() {
     const bounds = track.getBoundingClientRect();
-    visible = !document.hidden && bounds.bottom > 0 && bounds.top < innerHeight;
+    const next = !document.hidden && bounds.bottom > 0 && bounds.top < innerHeight;
+    if (visible !== next) {
+      visible = next;
+      onVisible(visible);
+      lastMove = performance.now();
+      previousAuto = null;
+    }
     if (!visible) {
       leave();
       stamps = [];
+      clearTimeout(timer);
       cancelAnimationFrame(frame);
       frame = 0;
       return;
     }
     const fraction = Math.max(0, -bounds.top / Math.max(1, bounds.height - hero.clientHeight));
     progress = reduced.matches ? Number(fraction >= 0.45) : Math.min(1, fraction / 0.85);
-    hero.classList.toggle("scrollingScene", progress > 0);
     if (progress === 1) {
       stamps = [];
       leave();
@@ -154,14 +187,14 @@ export function mountReveal(track, onOpen) {
     canvas.width = Math.round(W * ratio);
     canvas.height = Math.round(H * ratio);
     if (art.naturalWidth) {
-      const fit = Math.max(W / art.naturalWidth, H / art.naturalHeight),
-        aw = art.naturalWidth * fit,
-        ah = art.naturalHeight * fit;
-      dest = [(W - aw) / 2, H - ah, aw, ah];
+      const fit = Math.max(W / art.naturalWidth, H / art.naturalHeight);
+      const width = art.naturalWidth * fit,
+        height = art.naturalHeight * fit;
+      dest = [(W - width) / 2, H - height, width, height];
     }
     leave();
     stamps = [];
-
+    previousAuto = null;
     scroll();
   }
   const controller = new AbortController();
@@ -172,12 +205,14 @@ export function mountReveal(track, onOpen) {
   listen(hero, "pointerleave", leave);
   listen(hero, "pointercancel", leave);
   listen(hero, "pointerup", (e) => {
-    if (e.pointerType !== "mouse") leave();
+    if (e.pointerType !== "mouse") {
+      lastMove = performance.now();
+      leave();
+    }
   });
   listen(window, "scroll", scroll);
   listen(document, "visibilitychange", scroll);
   listen(art, "load", resize);
-  listen(hover, "load", schedule);
   listen(reduced, "change", resize);
   listen(touch, "change", resize);
   const observer = new ResizeObserver(resize);
@@ -188,5 +223,6 @@ export function mountReveal(track, onOpen) {
     controller.abort();
     observer.disconnect();
     cancelAnimationFrame(frame);
+    clearTimeout(timer);
   };
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "@/components/ChapterLink";
 import { ArrowDown, ArrowUpRight, Scan, Globe2 } from "lucide-react";
 import { brand, copy, pages } from "@/content/site";
-import { useCycle } from "../useCycle";
+
 import Wordmark from "../chapter/Wordmark";
 import { mountReveal } from "./reveal";
 
@@ -33,11 +33,9 @@ function CampusTime({ visible }) {
 
 export default function HeroSection() {
   const track = useRef(null);
-  const [ready, setReady] = useState(false),
+  const [visible, setVisible] = useState(false),
     [open, setOpen] = useState(false);
-  const stage = useRef(null);
-  const cycle = useCycle(stage, () => {}, ready);
-  useEffect(() => mountReveal(track.current, setOpen), []);
+  useEffect(() => mountReveal(track.current, setOpen, setVisible), []);
   function toggle() {
     const el = track.current;
     const top = window.scrollY + el.getBoundingClientRect().top;
@@ -47,11 +45,7 @@ export default function HeroSection() {
   }
   return (
     <section className="revealTrack" ref={track} aria-labelledby="site-title">
-      <div
-        ref={stage}
-        className="hero"
-        data-active={cycle.visible}
-      >
+      <div className="hero" data-active={visible}>
         <h1 id="site-title">
           <span className="sr">{brand.name} </span>
           <small>{brand.chapter}</small>
@@ -62,15 +56,15 @@ export default function HeroSection() {
             src={brand.backdrop}
             alt=""
             priority
+            unoptimized
             fetchPriority="high"
             fill
             sizes="(max-width: 760px) 100vw, 70vw"
-            onLoad={() => setReady(true)}
-            onError={() => setReady(true)}
           />
           <Image
             className="hiddenNinja"
-            src={brand.hover}
+            unoptimized
+            src={brand.ninja}
             alt=""
             loading="eager"
             fetchPriority="low"
@@ -95,7 +89,7 @@ export default function HeroSection() {
         <i className="brushCursor" aria-hidden="true" />
         <div className="heroTools wrap">
           <div className="readout">
-            <CampusTime visible={cycle.visible} />
+            <CampusTime visible={visible} />
             <button type="button" onClick={toggle} className="brushHint">
               <Scan size={18} />
               {open ? (
@@ -109,6 +103,9 @@ export default function HeroSection() {
               )}
             </button>
           </div>
+          <a href="#chapter" aria-label="Scroll to chapter" className="scrollLink">
+            <ArrowDown size={20} />
+          </a>
           <Link className="btn" href={pages.events.path}>
             {copy.explore} <ArrowUpRight />
           </Link>

@@ -59,7 +59,7 @@ export default function DomainExplorer() {
     () => scene.current?.enable(cycle.visible || teams.length === 1),
     [cycle.visible, armed],
   );
-  useEffect(() => scene.current?.adjust(twist, size), [twist, size]);
+  useEffect(() => scene.current?.adjust(twist, size), [twist, size, armed]);
   if (!team) return null;
   function change(step) {
     select((i) => (i + step + teams.length) % teams.length);
@@ -67,6 +67,7 @@ export default function DomainExplorer() {
   return (
     <section
       className="explorer"
+      id="domains"
       ref={root}
       aria-label="Explore domains"
       onKeyDown={(e) => {

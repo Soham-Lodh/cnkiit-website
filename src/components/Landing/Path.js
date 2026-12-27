@@ -10,15 +10,14 @@ const steps = [
     title: "Follow the chapter",
     body: (
       <>
-        Catch intake dates and event drops on{" "}
-        <a href={instagram}>Instagram @{instagramHandle}</a>.
+        Catch intake dates and event drops on <a href={instagram}>Instagram @{instagramHandle}</a>.
       </>
     ),
   },
   {
     n: "02",
-    title: "Find your domain",
-    body: "Explore ten teams and pick where you want to build, design or organise.",
+    title: "Choose a team",
+    body: "Pick a team based on what you want to build, design or organise.",
   },
   {
     n: "03",

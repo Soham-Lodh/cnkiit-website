@@ -6,7 +6,7 @@ import { pages, copy } from "@/content/site";
 
 const cards = [
   {
-    href: pages.about.path + "#domains",
+    href: pages.members.path + "#domains",
     icon: Code2,
     title: "Build real work",
     body: "Join a domain team and ship interfaces, models and events that people use.",
@@ -61,7 +61,7 @@ export default function Pillars() {
               Ninjas train in silence and deliver when it counts. We bring the same calm focus to
               code, design and every event we run.
             </p>
-            <Link className="textLink" href={pages.about.path + "#domains"}>
+            <Link className="textLink" href={pages.members.path + "#domains"}>
               Explore the teams <ArrowUpRight />
             </Link>
           </div>

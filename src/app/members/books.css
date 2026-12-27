@@ -1,3 +1,11 @@
+.bookLoading {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(86vw, 920px);
+  height: min(70dvh, 600px);
+  z-index: 50;
+}
 .shelfTools,
 .shelfTools p,
 .matches button,
@@ -63,28 +71,30 @@
   color: var(--dim);
   padding: 12px 0;
 }
+.domainShelf {
+  container-type: inline-size;
+}
 .shelf {
-  --height: clamp(320px, 28vw, 460px);
   position: relative;
   isolation: isolate;
-  display: flex;
-  align-items: end;
-  gap: 4px;
-  height: var(--height);
-  margin: 0 auto 44px;
+  margin-bottom: 28px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  overflow: clip;
+  padding: 34px 0 48px;
 }
 .shelf:before {
   content: "";
   position: absolute;
-  inset: -22% -4% -10%;
-  background: radial-gradient(ellipse at 50% 100%, #70543f60, transparent 72%);
+  inset: 0;
   z-index: -1;
+  background: radial-gradient(ellipse at 50% 95%, #70543f55, transparent 70%);
 }
 .shelf:after {
   content: "";
   position: absolute;
-  bottom: -18px;
-  inset-inline: -2%;
+  bottom: 30px;
+  inset-inline: 0;
   height: 18px;
   border-radius: 3px;
   border-top: 2px solid #77726d;
@@ -92,30 +102,94 @@
   box-shadow: 0 16px 30px #000;
   z-index: -1;
 }
+/* Centre the cover when the spines overflow. The same math runs during loading. */
+.shelfRow {
+  --cover: min(77cqw, 302px);
+  --gap: 5px;
+  --thickness: clamp(
+    46px,
+    calc((100cqw - var(--cover) - 36px) / max(1, var(--others)) - var(--gap)),
+    95px
+  );
+  --slot: calc(var(--thickness) + var(--gap));
+  --space: calc(100cqw - var(--cover) - var(--others) * var(--slot));
+  --offset: calc((100cqw - var(--cover)) / 2 - var(--index) * var(--slot));
+  --shift: clamp(
+    min(calc(var(--space) / 2), calc(var(--space) - 12px)),
+    var(--offset),
+    max(calc(var(--space) / 2), 12px)
+  );
+  --turn: 0.62s cubic-bezier(0.2, 0.84, 0.23, 1);
+  display: flex;
+  align-items: end;
+  gap: var(--gap);
+  height: clamp(336px, calc(var(--cover) * 1.31), 405px);
+  transform: translateX(calc(var(--shift) + var(--pull, 0px)));
+  transition: transform var(--turn);
+}
+.shelf[style*="--pull"] .shelfRow {
+  transition-duration: 80ms;
+}
 .volume {
-  height: 95%;
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  perspective: 1400px;
-  transition:
-    flex 0.48s var(--ease),
-    transform 0.45s var(--ease);
-}
-.volume:nth-child(3n + 1) {
-  height: 92%;
-}
-.volume:nth-child(3n + 2) {
+  flex: none;
   height: 100%;
+  width: var(--thickness);
+  position: relative;
+  perspective: 1500px;
+  transition:
+    width var(--turn),
+    transform 0.42s var(--ease) 0.1s;
 }
 .volume.featured {
-  flex: 3.8 1 0;
+  width: var(--cover);
   transform: translateY(-10px);
+  z-index: 2;
+  transition-delay: 0s;
 }
-.volume:hover,
-.volume:focus-visible {
-  transform: translateY(-18px);
+.volume:is(:hover, :focus-visible):not(.featured) {
+  transform: translateY(-8px) rotateX(-4deg);
+  transition-delay: 0s;
 }
+/* Both faces meet at the spine's right edge. Turn the solid book,
+   keeping the artwork at its full size throughout the animation. */
+.binding {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--thickness);
+  transform-origin: 100% 50%;
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 0) rotateY(0deg);
+  transition: transform var(--turn);
+}
+.featured .binding {
+  transform: translate3d(-100%, 0, 28px) rotateY(-90deg);
+  transition-delay: 65ms;
+}
+.binding .jacket {
+  left: 100%;
+  right: auto;
+  width: var(--cover);
+  padding: calc(var(--cover) * 0.07) calc(var(--cover) * 0.08) calc(var(--cover) * 0.07)
+    calc(var(--cover) * 0.12);
+  transform-origin: left;
+  transform: rotateY(90deg);
+  backface-visibility: hidden;
+}
+.binding .spine {
+  backface-visibility: hidden;
+}
+.skeleton .binding {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelfRow,
+  .volume,
+  .binding {
+    transition: none !important;
+  }
+}
+
 .spine,
 .jacket {
   position: absolute;
@@ -183,21 +257,7 @@
   background: #0002;
   box-shadow: 2px 0 #fff2;
 }
-.volume .jacket {
-  transform-origin: left;
-  transform: rotateY(89deg);
-  opacity: 0;
-  transition:
-    transform 0.4s var(--ease),
-    opacity 0.16s;
-}
-.volume.featured .jacket {
-  transform: rotateY(-4deg);
-  opacity: 1;
-}
-.volume.featured .spine {
-  opacity: 0;
-}
+
 .imprint {
   justify-content: space-between;
   font-size: clamp(9px, 4.6cqw, 16px);
@@ -231,7 +291,7 @@
   width: 24%;
   height: 24%;
 }
-.volume:hover .seal svg:first-child {
+.volume.featured .seal svg:first-child {
   transform: rotate(calc(var(--lean) + 55deg));
   transition: transform 1.5s var(--ease);
 }
@@ -494,12 +554,6 @@
     flex: 1;
     min-width: 120px;
   }
-  .shelf {
-    --height: 300px;
-  }
-  .volume.featured {
-    flex-grow: 4.6;
-  }
 }
 @media (max-width: 720px) {
   .shelfTools {
@@ -513,55 +567,6 @@
   .shelfTools select {
     width: 98px;
     padding-inline: 10px 0;
-  }
-  .shelf {
-    flex-direction: column;
-    height: auto;
-    align-items: start;
-    gap: 4px;
-  }
-  .shelf:after {
-    inset-inline: 0;
-  }
-  .volume,
-  .volume.featured {
-    width: 100%;
-    height: 62px !important;
-    flex: none;
-    transform: none;
-  }
-  .volume:nth-child(3n + 1) {
-    width: 96%;
-    margin-left: 2%;
-  }
-  .volume .spine,
-  .volume.featured .spine {
-    opacity: 1;
-    flex-direction: row;
-    justify-content: start;
-    padding: 0 18px;
-  }
-  .spine > span {
-    writing-mode: horizontal-tb;
-    transform: none;
-    font-size: clamp(16px, 4.8vw, 23px);
-  }
-  .spine small {
-    border: 0;
-    border-right: 3px double currentColor;
-    padding: 6px 10px 6px 0;
-  }
-  .spine svg {
-    margin-left: auto;
-    flex-shrink: 0;
-    width: 16px;
-  }
-  .volume .jacket {
-    display: none;
-  }
-  .volume:hover,
-  .volume:focus-visible {
-    transform: translateX(4px);
   }
   .reader {
     --page: min(90vw, 430px, max(285px, calc((100dvh - 184px) * 0.76)));
@@ -687,7 +692,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 60px;
+  margin-bottom: 22px;
 }
 .bookBar .playback {
   margin-left: auto;
@@ -711,12 +716,5 @@
   }
   .shelfTitle {
     margin-bottom: 25px;
-  }
-  .volume.featured .spine {
-    border-color: var(--foil);
-    transform: translateX(5px);
-  }
-  .volume .spine {
-    transition: transform 0.4s var(--ease);
   }
 }
