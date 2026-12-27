@@ -3,8 +3,10 @@ import Media from "@/components/chapter/Media";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { Label, Heading } from "./Heading";
 import { pages, brand, questions, copy } from "@/content/site";
+import ShinyButton from "@/components/ui/ShinyButton";
 
 export { Heading, PageHeading } from "./Heading";
+
 export function JoinBanner() {
   return (
     <section className="banner" data-reveal="scale">
@@ -14,9 +16,17 @@ export function JoinBanner() {
         <h2>
           <Heading text={copy.recruitmentHeading} />
         </h2>
-        <Link className="btn primary" href={pages.join.path}>
-          {copy.joinLink} <ArrowUpRight />
-        </Link>
+        <div style={{ marginTop: 34 }}>
+          <ShinyButton
+            href={pages.join.path}
+            label={copy.joinLink}
+            icon={<ArrowUpRight />}
+            cornerRadius={14}
+            fillColor="#0b0806"
+            accentColor="#ff5f00"
+            accentSoftColor="#ffab70"
+          />
+        </div>
       </div>
     </section>
   );

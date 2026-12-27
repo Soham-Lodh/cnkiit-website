@@ -15,6 +15,8 @@ import { PeopleDirectory } from "@/app/members/Directory";
 import ContactForm from "@/app/contact/ContactForm";
 import Wordmark from "./chapter/Wordmark";
 import { PageHeading } from "./chapter/Heading";
+import ShinyButton from "@/components/ui/ShinyButton";
+import { TacticalButton } from "@/components/ui/Buttons";
 
 // Use the real labels, wrapping constraints, grid and roster lengths to lay
 // out the placeholders. No mocked names or network requests during loading.
@@ -108,14 +110,18 @@ function Frame({ path }) {
             <div>
               <PageHeading page={page} description={recruitment.description} />
               <div className="actions">
-                <span className="btn primary">
-                  {recruitment.label}
-                  <ArrowUpRight />
-                </span>
-                <span className="textLink">
+                <ShinyButton
+                  label={recruitment.label}
+                  icon={<ArrowUpRight />}
+                  cornerRadius={14}
+                  fillColor="#090807"
+                  accentColor="#ff5f00"
+                  accentSoftColor="#ffa266"
+                />
+                <TacticalButton>
                   {copy.joinTeams}
                   <ArrowRight />
-                </span>
+                </TacticalButton>
               </div>
             </div>
             <div className="joinPhoto" />

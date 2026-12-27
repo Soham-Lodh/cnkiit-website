@@ -2,7 +2,8 @@ import Link from "@/components/ChapterLink";
 import { ArrowUpRight, Code2, Trophy, Users, Sparkles } from "lucide-react";
 import { Label } from "../chapter/Brand";
 import { Heading } from "../chapter/Heading";
-import { pages, copy } from "@/content/site";
+import { ScrollReveal, StaggerGrid, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { pages } from "@/content/site";
 
 const cards = [
   {
@@ -34,7 +35,7 @@ const cards = [
 export default function Pillars() {
   return (
     <section className="wrap block pillars" aria-labelledby="pillars-title">
-      <div className="sectionHead" data-reveal>
+      <ScrollReveal className="sectionHead" y={20}>
         <div>
           <Label>The chapter code</Label>
           <h2 id="pillars-title">
@@ -45,8 +46,8 @@ export default function Pillars() {
           A student-run crew at KIIT. We learn in public, build in teams and hold each other to a
           high standard.
         </p>
-      </div>
-      <div className="bento" data-stagger>
+      </ScrollReveal>
+      <StaggerGrid className="bento" stagger={0.08}>
         <article className="bentoCard bentoLead spot">
           <span className="bentoGlyph" aria-hidden="true">
             忍
@@ -67,20 +68,22 @@ export default function Pillars() {
           </div>
         </article>
         {cards.map(({ href, icon: Icon, title, body }) => (
-          <Link key={title} href={href} className="bentoCard spot">
-            <span className="bentoIcon">
-              <Icon aria-hidden="true" />
-            </span>
-            <span className="bentoGo" aria-hidden="true">
-              <ArrowUpRight />
-            </span>
-            <div>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          </Link>
+          <StaggerItem key={title}>
+            <Link href={href} className="bentoCard spot" style={{ height: "100%" }}>
+              <span className="bentoIcon">
+                <Icon aria-hidden="true" />
+              </span>
+              <span className="bentoGo" aria-hidden="true">
+                <ArrowUpRight />
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            </Link>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGrid>
     </section>
   );
 }

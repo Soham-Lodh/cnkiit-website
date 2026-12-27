@@ -1,0 +1,500 @@
+/* =========================================================
+   Apple HIG Materials + 21st.dev-inspired Button Systems
+   ========================================================= */
+
+:root {
+  --glass-bg: rgba(14, 14, 18, 0.68);
+  --glass-bg-strong: rgba(10, 10, 13, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --glass-blur: blur(22px) saturate(165%);
+  --apple-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 1. Corner-Bracket Tactical Button ---------- */
+.btn-tactical {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: rgba(12, 12, 16, 0.72);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: visible;
+  box-shadow: var(--glass-specular), 0 12px 32px -18px rgba(0, 0, 0, 0.9);
+  transition:
+    background 0.28s var(--apple-ease),
+    border-color 0.28s var(--apple-ease),
+    transform 0.22s var(--apple-ease),
+    box-shadow 0.28s var(--apple-ease),
+    color 0.25s;
+}
+.btn-tactical--accent {
+  border-color: rgba(255, 91, 31, 0.45);
+  background: linear-gradient(135deg, rgba(255, 91, 31, 0.18), rgba(14, 10, 8, 0.85));
+}
+.btn-tactical .tk-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-tactical svg {
+  width: 16px;
+  height: 16px;
+  color: var(--orange-bright);
+  transition: transform 0.3s var(--apple-ease);
+}
+.btn-tactical .tk-corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: var(--orange);
+  border-style: solid;
+  opacity: 0.75;
+  transition:
+    transform 0.28s var(--apple-ease),
+    opacity 0.25s,
+    width 0.28s var(--apple-ease),
+    height 0.28s var(--apple-ease);
+}
+.tk-tl {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 4px;
+}
+.tk-tr {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 4px;
+}
+.tk-bl {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 4px;
+}
+.tk-br {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 4px;
+}
+.btn-tactical:is(:hover, :focus-visible) {
+  background: rgba(255, 91, 31, 0.14);
+  border-color: rgba(255, 122, 61, 0.72);
+  color: #fff;
+  box-shadow:
+    var(--glass-specular),
+    0 16px 38px -14px rgba(255, 91, 31, 0.45);
+}
+.btn-tactical:is(:hover, :focus-visible) .tk-corner {
+  opacity: 1;
+  width: 14px;
+  height: 14px;
+}
+.btn-tactical:is(:hover, :focus-visible) .tk-tl {
+  transform: translate(-3px, -3px);
+}
+.btn-tactical:is(:hover, :focus-visible) .tk-tr {
+  transform: translate(3px, -3px);
+}
+.btn-tactical:is(:hover, :focus-visible) .tk-bl {
+  transform: translate(-3px, 3px);
+}
+.btn-tactical:is(:hover, :focus-visible) .tk-br {
+  transform: translate(3px, 3px);
+}
+.btn-tactical:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -1px);
+}
+.btn-tactical:active {
+  transform: scale(0.96);
+}
+
+/* ---------- 2. Diagonal Chamfered Blade Button ---------- */
+.btn-blade {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  overflow: hidden;
+  border: none;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s var(--apple-ease), color 0.3s var(--apple-ease);
+}
+.btn-blade--accent {
+  background: linear-gradient(135deg, #ff5b1f, #ff7a3d);
+  color: #0b0604;
+  box-shadow: 0 10px 28px -10px rgba(255, 91, 31, 0.7);
+}
+.btn-blade--ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.btn-blade .blade-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #f7f4ef;
+  transform: translateX(-101%) skewX(-16deg);
+  transition: transform 0.42s var(--apple-ease);
+}
+.btn-blade--ghost .blade-fill {
+  background: linear-gradient(135deg, #ff5b1f, #ff7a3d);
+}
+.btn-blade .blade-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  transform: translateX(-130%);
+  transition: transform 0.65s var(--apple-ease);
+}
+.btn-blade .blade-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-blade svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s var(--apple-ease);
+}
+.btn-blade:is(:hover, :focus-visible) .blade-fill {
+  transform: translateX(0) skewX(0);
+}
+.btn-blade:is(:hover, :focus-visible) .blade-sheen {
+  transform: translateX(130%);
+}
+.btn-blade--ghost:is(:hover, :focus-visible) {
+  color: #0b0604;
+}
+.btn-blade:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
+.btn-blade:active {
+  transform: scale(0.96);
+}
+
+/* ---------- 3. Magnetic Squircle Icon Tile ---------- */
+.tile-magnetic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 20, 24, 0.72);
+  backdrop-filter: blur(16px);
+  color: var(--ink);
+  box-shadow: var(--glass-specular);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+.tile-magnetic svg {
+  width: 18px;
+  height: 18px;
+}
+.tile-magnetic:is(:hover, :focus-visible) {
+  border-color: rgba(255, 91, 31, 0.65);
+  background: rgba(255, 91, 31, 0.16);
+  color: #ff9a63;
+  box-shadow: 0 0 24px -6px rgba(255, 91, 31, 0.6), var(--glass-specular);
+}
+
+/* ---------- 4. Kinetic Underline Link ---------- */
+.textLink {
+  position: relative;
+}
+.textLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--orange), var(--ember));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.36s var(--apple-ease);
+}
+.textLink:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- 5. Expanding Search Dock ---------- */
+.searchDock {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 60;
+}
+.searchDockTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(20, 20, 25, 0.72);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  color: var(--ink);
+  box-shadow: var(--glass-specular), 0 8px 24px -12px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+.searchDockTrigger:is(:hover, :focus-visible) {
+  border-color: rgba(255, 91, 31, 0.65);
+  background: rgba(255, 91, 31, 0.14);
+  color: var(--orange-bright);
+}
+.searchDockForm {
+  position: relative;
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  .heroTools [class^="gleam-edge-"],
+  .heroTools [class*=" gleam-edge-"] {
+    padding: 0.72rem 1.05rem;
+    min-height: 44px;
+    font-size: 0.78rem;
+  }
+  .heroTools .btn-tactical {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+}
+.searchDockField {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(16, 16, 20, 0.86);
+  box-shadow: var(--glass-specular), 0 14px 40px -16px rgba(0, 0, 0, 0.9);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.searchDockField:focus-within {
+  border-color: rgba(255, 91, 31, 0.75);
+  box-shadow: 0 0 0 3px rgba(255, 91, 31, 0.2), var(--glass-specular);
+}
+.searchDockIcon {
+  margin-left: 14px;
+  display: flex;
+  color: var(--orange-bright);
+  flex-shrink: 0;
+}
+.searchDockInput {
+  height: 44px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px 0 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 13.5px !important;
+  color: var(--ink);
+  outline: none;
+}
+.searchDockInput::placeholder {
+  color: #9e9da6;
+}
+.searchDockClose {
+  margin-right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  color: var(--dim);
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+}
+.searchDockClose:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+}
+
+/* ---------- 6. Animated Sidebar Drawer ---------- */
+.sidebarBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(2, 2, 4, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.sidebarDrawer {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 95;
+  width: min(390px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(120% 55% at 100% 0%, rgba(255, 91, 31, 0.18), transparent 60%),
+    linear-gradient(180deg, rgba(16, 16, 20, 0.92), rgba(8, 8, 10, 0.96));
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    -24px 0 80px -20px rgba(0, 0, 0, 0.95);
+  overflow-y: auto;
+}
+.sidebarTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sidebarBadge {
+  font: 600 10.5px/1 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange-bright);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sidebarBadge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 10px var(--orange);
+}
+.sidebarNav {
+  display: grid;
+  gap: 6px;
+  margin-block: 24px;
+}
+.sidebarLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  color: #cfced6;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+.sidebarLink:hover,
+.sidebarLink[aria-current="page"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 91, 31, 0.35);
+}
+.sidebarLinkNum {
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.16em;
+  color: var(--orange-bright);
+  margin-right: 12px;
+}
+.sidebarLinkMain {
+  display: flex;
+  align-items: center;
+}
+.sidebarActiveBar {
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--orange-bright), var(--orange));
+  box-shadow: 0 0 12px var(--orange);
+}
+.sidebarMeta {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  gap: 16px;
+}
+.sidebarQuick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.sidebarGlyph {
+  position: absolute;
+  right: -12px;
+  bottom: 64px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  font-size: 190px;
+  line-height: 1;
+  color: rgba(255, 91, 31, 0.055);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Ensure reduced-motion users keep instant interactions */
+@media (prefers-reduced-motion: reduce) {
+  .searchDockTrigger,
+  .searchDockField,
+  .btn-tactical,
+  .btn-blade,
+  .tile-magnetic {
+    transition: none !important;
+  }
+}
+
+/* ---------- 7. Kinetic Rule Divider ---------- */
+.kinetic-rule {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(255, 91, 31, 0.7), rgba(255, 255, 255, 0.14) 45%, transparent);
+  transform-origin: left;
+}

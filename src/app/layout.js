@@ -10,6 +10,7 @@ import Trail from "@/components/Trail";
 import SiteIntro from "@/components/SiteIntro";
 import ScrollProgress from "@/components/ScrollProgress";
 import SiteFx from "@/components/SiteFx";
+import MotionProvider from "@/components/ui/MotionProvider";
 const { url, description } = brand;
 const ogImage = {
   url: brand.ninja,
@@ -106,14 +107,16 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-IN">
       <body id="top">
-        <SiteIntro />
-        <ScrollProgress />
+        <MotionProvider>
+          <SiteIntro />
+          <ScrollProgress />
 
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
-        <Trail />
-        <SiteFx />
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+          <Trail />
+          <SiteFx />
+        </MotionProvider>
         <StructuredData data={organization} />
       </body>
     </html>

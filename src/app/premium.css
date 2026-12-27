@@ -455,7 +455,7 @@ html.intro-seen .preloader {
   width: 38px;
   height: 38px;
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: 10px;
   color: var(--ink);
   transition:
     background 0.3s,
@@ -552,11 +552,14 @@ html.intro-seen .preloader {
   gap: 6px;
 }
 .campus {
-  height: 40px;
+  height: 38px;
   padding: 0 14px;
-  border: 1px solid #ffffff12;
-  border-radius: var(--r-pill);
-  background: #0b0b0ee0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: rgba(11, 11, 14, 0.78);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   font-size: 10px;
   letter-spacing: 0.1em;
 }
@@ -564,18 +567,8 @@ html.intro-seen .preloader {
   margin: 0;
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid #ffffff1a;
-  border-radius: var(--r-pill);
-  background: #0b0b0ee0;
-  transition:
-    border-color 0.3s,
-    color 0.3s,
-    background 0.3s;
-}
-.brushHint:hover {
-  border-color: #ff5b1f80;
-  background: #14100ee6;
-  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.08em;
 }
 .heroTools .btn {
   min-height: 50px;
@@ -630,8 +623,9 @@ html.intro-seen .preloader {
 .gallery .micro {
   padding: 7px 12px;
   border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  background: #0b0b0ee6;
+  border-radius: 9px;
+  background: rgba(11, 11, 14, 0.84);
+  backdrop-filter: blur(14px);
 }
 
 /* ---------- Events posters ---------- */

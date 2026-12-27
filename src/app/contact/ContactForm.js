@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { ArrowUpRight, Copy } from "lucide-react";
 import { email, fullName } from "@/content/site";
+import ShinyButton from "@/components/ui/ShinyButton";
+import { TacticalButton } from "@/components/ui/Buttons";
 
 export default function ContactForm() {
   const [status, setStatus] = useState("");
@@ -49,12 +51,18 @@ export default function ContactForm() {
       </label>
       <p role="status">{status || "Review and send your message in your email app."}</p>
       <div className="actions">
-        <button className="btn primary" type="submit">
-          Open email app <ArrowUpRight />
-        </button>
-        <button className="textLink" type="submit" value="copy">
+        <ShinyButton
+          type="submit"
+          label="Open email app"
+          icon={<ArrowUpRight />}
+          cornerRadius={14}
+          fillColor="#08080a"
+          accentColor="#ff5f00"
+          accentSoftColor="#ffa266"
+        />
+        <TacticalButton type="submit" value="copy">
           <Copy /> Copy draft
-        </button>
+        </TacticalButton>
       </div>
     </form>
   );

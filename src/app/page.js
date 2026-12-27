@@ -10,6 +10,8 @@ import { Label } from "@/components/chapter/Brand";
 import EventCards from "@/components/chapter/Events";
 import Gallery from "@/components/chapter/Gallery";
 import { JoinBanner, Heading } from "@/components/chapter/Sections";
+import { TacticalButton } from "@/components/ui/Buttons";
+import { KineticRule, ScrollReveal } from "@/components/ui/MotionPrimitives";
 import { copy, events, pages, featuredEventCount, rosters, currentYear } from "@/content/site";
 
 export default function Home() {
@@ -50,27 +52,34 @@ export default function Home() {
     <>
       <HeroSection />
       <Ticker />
-      <Stats items={stats} />
+      <ScrollReveal y={18}>
+        <Stats items={stats} />
+      </ScrollReveal>
       <div className="wrap">
+        <KineticRule />
         <section id="chapter" className="block split">
-          <div className="story" data-stagger>
+          <ScrollReveal className="story" y={24}>
             <Label>{pages.home.label}</Label>
             <h2>
               <Heading text={pages.home.heading} />
             </h2>
             <p className="intro">{copy.home}</p>
-            <Link className="textLink" href={pages.about.path}>
-              {copy.chapterLink} <ArrowUpRight />
-            </Link>
-          </div>
-          <Gallery />
+            <div style={{ marginTop: 28 }}>
+              <TacticalButton href={pages.about.path}>
+                {copy.chapterLink} <ArrowUpRight />
+              </TacticalButton>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.1} y={32} scale={0.97}>
+            <Gallery />
+          </ScrollReveal>
         </section>
       </div>
 
       <DomainExplorer />
       <div className="wrap">
         <section className="block divided">
-          <div className="sectionHead" data-reveal>
+          <ScrollReveal className="sectionHead" y={20}>
             <div>
               <Label>{copy.highlights}</Label>
               <h2>
@@ -80,7 +89,7 @@ export default function Home() {
             <Link href={pages.events.path} className="textLink">
               {copy.allEvents} <ArrowRight />
             </Link>
-          </div>
+          </ScrollReveal>
           <EventCards items={events.slice(0, featuredEventCount)} />
         </section>
       </div>

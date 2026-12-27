@@ -2,6 +2,7 @@ import Link from "@/components/ChapterLink";
 import { ArrowUpRight } from "lucide-react";
 import { Label } from "../chapter/Brand";
 import { Heading } from "../chapter/Heading";
+import { ScrollReveal, StaggerGrid, StaggerItem } from "@/components/ui/MotionPrimitives";
 import { pages, instagram, instagramHandle } from "@/content/site";
 
 const steps = [
@@ -29,7 +30,7 @@ const steps = [
 export default function Path({ bare = false }) {
   return (
     <section className={"block pathBlock" + (bare ? "" : " wrap")} aria-labelledby="path-title">
-      <div className="sectionHead" data-reveal>
+      <ScrollReveal className="sectionHead" y={20}>
         <div>
           <Label>Your path in</Label>
           <h2 id="path-title">
@@ -39,18 +40,20 @@ export default function Path({ bare = false }) {
         <Link className="textLink" href={pages.join.path}>
           {pages.join.title} <ArrowUpRight />
         </Link>
-      </div>
-      <ol className="steps" data-stagger>
+      </ScrollReveal>
+      <StaggerGrid className="steps" stagger={0.09}>
         {steps.map(({ n, title, body }) => (
-          <li className="step spot" key={n}>
-            <span className="stepNo" aria-hidden="true">
-              {n}
-            </span>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </li>
+          <StaggerItem key={n}>
+            <div className="step spot" style={{ height: "100%" }}>
+              <span className="stepNo" aria-hidden="true">
+                {n}
+              </span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          </StaggerItem>
         ))}
-      </ol>
+      </StaggerGrid>
     </section>
   );
 }

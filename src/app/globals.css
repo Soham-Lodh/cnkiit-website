@@ -4,6 +4,7 @@
 @import "./explorer.css";
 @import "./premium.css";
 @import "./dojo.css";
+@import "./buttons.css";
 
 :root {
   color-scheme: dark;
@@ -133,7 +134,7 @@ img {
   flex-wrap: wrap;
 }
 
-/* ---------- Buttons: soft pills, clear press feedback ---------- */
+/* ---------- Buttons: architectural squircle & crisp press feedback ---------- */
 .btn,
 .circle {
   position: relative;
@@ -143,15 +144,18 @@ img {
   justify-content: center;
   gap: 12px;
   overflow: hidden;
-  min-height: 52px;
-  padding: 0 26px;
+  min-height: 48px;
+  padding: 0 22px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-pill);
-  background: #ffffff0a;
-  font-size: 15px;
+  border-radius: 12px;
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  font-size: 14.5px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition:
     background 0.3s var(--ease),
     border-color 0.3s var(--ease),
@@ -181,28 +185,29 @@ img {
 }
 .circle {
   flex-shrink: 0;
-  width: 48px;
-  min-height: 48px;
+  width: 44px;
+  min-height: 44px;
   padding: 0;
+  border-radius: 12px;
 }
 .btn.primary {
   border-color: var(--orange);
-  background: var(--orange);
+  background: linear-gradient(135deg, var(--orange), #ff7a3d);
   color: #0b0705;
-  box-shadow: 0 14px 40px -16px #ff5b1faa;
+  box-shadow: 0 14px 36px -14px #ff5b1faa;
 }
 .btn.primary svg {
   stroke-width: 2.4;
 }
 .btn:hover,
 .circle:hover {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #111;
+  border-color: rgba(255, 122, 61, 0.65);
+  background: rgba(255, 91, 31, 0.16);
+  color: var(--ink);
 }
 .btn.primary:hover {
   border-color: var(--orange-bright);
-  background: var(--orange-bright);
+  background: var(--ink);
   color: #0b0705;
 }
 .btn:hover svg {
@@ -244,7 +249,7 @@ img {
     16px 0 var(--orange);
 }
 
-/* ---------- Floating glass navigation ---------- */
+/* ---------- Floating Apple HIG Liquid Glass navigation ---------- */
 .mast {
   position: fixed;
   inset: var(--bar-top) 0 auto;
@@ -257,28 +262,30 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  width: min(94%, 1320px);
+  width: min(94%, 1340px);
   height: var(--bar-h);
   margin-inline: auto;
-  padding: 0 8px 0 22px;
-  border: 1px solid #ffffff12;
-  border-radius: var(--r-pill);
-  background: linear-gradient(180deg, #151519e6, #0a0a0de6);
+  padding: 0 10px 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(20, 20, 25, 0.72), rgba(10, 10, 14, 0.76));
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
   box-shadow:
-    inset 0 1px 0 #ffffff12,
-    0 18px 50px -28px #000000e6;
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 20px 52px -26px rgba(0, 0, 0, 0.92);
   pointer-events: auto;
   transition:
-    background 0.4s,
-    border-color 0.4s,
-    box-shadow 0.4s;
+    background 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
 }
 .mast.solid .bar {
-  border-color: #ffffff1f;
-  background: linear-gradient(180deg, #121216f2, #08080bf2);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, rgba(16, 16, 20, 0.88), rgba(8, 8, 11, 0.92));
   box-shadow:
-    inset 0 1px 0 #ffffff12,
-    0 24px 60px -26px #000;
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 26px 64px -24px #000;
 }
 .brand {
   display: inline-flex;
@@ -306,60 +313,80 @@ img {
   letter-spacing: 0.3em;
   color: var(--dim);
 }
-.bar nav {
+.desktopNav {
   position: absolute;
   left: 50%;
   display: flex;
-  gap: 4px;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
   transform: translateX(-50%);
 }
-.bar nav a {
+.navItem {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 36px;
   padding: 0 14px;
-  border-radius: var(--r-pill);
+  border-radius: 10px;
   color: #c9c7cb;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 650;
-  transition:
-    color 0.25s,
-    background 0.25s;
+  transition: color 0.25s;
 }
-.bar nav a:hover,
-.bar nav a[aria-current="page"] {
+.navItemText {
+  position: relative;
+  z-index: 1;
+}
+.navItem:hover,
+.navItem[aria-current="page"] {
   color: #fff;
-  background: #ffffff0f;
 }
-.bar nav i {
+.navActivePill {
   position: absolute;
-  left: 50%;
-  bottom: 3px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 10px var(--orange);
-  transform: translateX(-50%);
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 91, 31, 0.24), rgba(255, 91, 31, 0.12));
+  border: 1px solid rgba(255, 118, 56, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 18px -6px rgba(255, 91, 31, 0.65);
+}
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 .joinBtn {
-  gap: 10px;
-  min-height: 46px;
-  padding: 0 20px;
-  border-color: transparent;
-  background: var(--orange);
-  color: #0b0705;
-  font-size: 14px;
-  box-shadow: 0 10px 30px -12px #ff5b1faa;
-}
-.joinBtn:hover {
-  border-color: transparent;
-  background: var(--ink);
-  color: #0b0705;
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 12.5px;
 }
 .menu {
   display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+.posterArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(8, 8, 10, 0.62);
+  backdrop-filter: blur(14px);
+  color: var(--ink);
+  transition: background 0.3s var(--ease), border-color 0.3s, color 0.3s, transform 0.35s var(--ease);
+}
+.poster:is(:hover, :focus-visible) .posterArrow {
+  background: var(--orange);
+  border-color: var(--orange-bright);
+  color: #0b0604;
+  transform: rotate(45deg);
 }
 
 /* ---------- Intro paragraphs ---------- */
@@ -445,6 +472,14 @@ footer a:hover {
     gap: 4px 24px;
   }
 }
+@media (max-width: 1120px) {
+  .desktopNav {
+    display: none;
+  }
+  .menu {
+    display: inline-flex;
+  }
+}
 @media (max-width: 900px) {
   :root {
     --bar-top: 10px;
@@ -452,7 +487,7 @@ footer a:hover {
   }
   .mast .bar {
     gap: 8px;
-    padding: 0 6px 0 16px;
+    padding: 0 8px 0 14px;
   }
   .brand {
     gap: 8px;
@@ -465,52 +500,10 @@ footer a:hover {
   .brand small {
     font-size: 8.5px;
   }
-  .menu {
-    display: inline-flex;
-    order: 1;
-    width: 44px;
-    min-height: 44px;
-  }
-  .bar nav {
-    display: none;
-  }
-  .bar nav.open {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    right: 0;
-    display: grid;
-    gap: 2px;
-    width: auto;
-    padding: 10px;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: #0c0c0ff5;
-    box-shadow: 0 40px 90px #000d;
-    transform: none;
-    animation: menuIn 0.35s var(--ease);
-  }
-  .bar nav a {
-    min-height: 52px;
-    padding: 0 18px;
-    border-radius: 14px;
-    font-size: 18px;
-  }
-  .bar nav i {
-    top: 50%;
-    right: 20px;
-    bottom: auto;
-    left: auto;
-    width: 7px;
-    height: 7px;
-    transform: translateY(-50%);
-  }
   .joinBtn {
-    gap: 8px;
-    min-height: 42px;
-    margin-left: auto;
-    padding-inline: 16px;
-    font-size: 13px;
+    min-height: 38px;
+    padding-inline: 14px;
+    font-size: 12px;
   }
 }
 @media (max-width: 600px) {
@@ -532,7 +525,7 @@ footer a:hover {
 @media (max-width: 380px) {
   .mast .bar {
     gap: 6px;
-    padding: 0 5px 0 12px;
+    padding: 0 6px 0 10px;
   }
   .brand {
     gap: 6px;
@@ -547,18 +540,18 @@ footer a:hover {
     letter-spacing: 0.22em;
   }
   .menu {
-    width: 40px;
-    min-height: 40px;
+    width: 38px;
+    height: 38px;
   }
   .joinBtn {
     gap: 4px;
-    min-height: 40px;
-    padding-inline: 12px;
-    font-size: 12px;
+    min-height: 38px;
+    padding-inline: 10px;
+    font-size: 11px;
   }
   .joinBtn svg {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

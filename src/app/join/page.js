@@ -1,12 +1,14 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Media from "@/components/chapter/Media";
-import Link from "@/components/ChapterLink";
 import { FAQ, PageHeading } from "@/components/chapter/Sections";
 import Path from "@/components/Landing/Path";
 import { pages, recruitment, copy } from "@/content/site";
 import { routeMeta } from "@/lib/chapter";
+import ShinyButton from "@/components/ui/ShinyButton";
+import { TacticalButton } from "@/components/ui/Buttons";
 
 export const metadata = routeMeta(pages.join);
+
 export default function Join() {
   return (
     <div className="wrap page compact">
@@ -14,12 +16,19 @@ export default function Join() {
         <div>
           <PageHeading page={pages.join} description={recruitment.description} />
           <div className="actions">
-            <a href={recruitment.url} className="btn primary">
-              {recruitment.label} <ArrowUpRight />
-            </a>
-            <Link className="textLink" href={pages.members.path + "#domains"}>
+            <ShinyButton
+              href={recruitment.url}
+              external
+              label={recruitment.label}
+              icon={<ArrowUpRight />}
+              cornerRadius={14}
+              fillColor="#090807"
+              accentColor="#ff5f00"
+              accentSoftColor="#ffa266"
+            />
+            <TacticalButton href={pages.members.path + "#domains"}>
               {copy.joinTeams} <ArrowRight />
-            </Link>
+            </TacticalButton>
           </div>
         </div>
         <div className="joinPhoto">

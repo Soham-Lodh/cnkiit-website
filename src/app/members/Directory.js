@@ -1,10 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 
-import { ArrowUpRight, BookOpen, Search } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { pages, copy, mentor, rosters, currentYear } from "@/content/site";
 import { Mentor, Leadership } from "./People";
 import dynamic from "next/dynamic";
+import ExpandingSearchDock from "@/components/ui/ExpandingSearchDock";
+import { TacticalButton } from "@/components/ui/Buttons";
+
 const Reader = dynamic(() => import("./Reader"), {
   loading: () => <div className="bookLoading shimmer" role="status" aria-label="Opening book" />,
 });
@@ -13,6 +16,7 @@ import DomainShelf from "./DomainShelf";
 export default function Directory() {
   return <PeopleDirectory />;
 }
+
 export function PeopleDirectory({ pending = false }) {
   const [year, setYear] = useState(currentYear),
     [query, setQuery] = useState("");
@@ -57,16 +61,15 @@ export function PeopleDirectory({ pending = false }) {
           <BookOpen size={18} />
           {copy.domainHint}
         </p>
-        <label>
-          <Search size={17} />
-          <input
-            type="search"
-            aria-label="Search by name"
-            placeholder="Search by name"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
+        <ExpandingSearchDock
+          value={query}
+          onQueryChange={setQuery}
+          placeholder="Search by name"
+          ariaLabel="Search by name"
+          inputType="search"
+          defaultExpanded
+          expandedWidth={280}
+        />
         <select
           aria-label="Year"
           value={year}
@@ -93,9 +96,7 @@ export function PeopleDirectory({ pending = false }) {
               <ArrowUpRight size={18} />
             </button>
           ))}
-          <button className="textLink" onClick={() => setQuery("")}>
-            Clear search
-          </button>
+          <TacticalButton onClick={() => setQuery("")}>Clear search</TacticalButton>
         </div>
       ) : (
         <DomainShelf

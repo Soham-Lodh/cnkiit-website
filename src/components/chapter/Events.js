@@ -6,6 +6,7 @@ import { useState, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { events, pages } from "@/content/site";
 import { eventSlug } from "@/lib/chapter";
+
 function Cover({ images }) {
   const frame = useRef(null);
   const [i, set] = useState(0);
@@ -16,6 +17,7 @@ function Cover({ images }) {
     </span>
   );
 }
+
 export default function EventCards({ items = events, headingLevel: Heading = "h3" }) {
   return (
     <div className="posters">
@@ -31,7 +33,7 @@ export default function EventCards({ items = events, headingLevel: Heading = "h3
             <span className="micro">
               {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
             </span>
-            <span className="circle">
+            <span className="posterArrow">
               <ArrowUpRight aria-hidden="true" />
             </span>
           </span>

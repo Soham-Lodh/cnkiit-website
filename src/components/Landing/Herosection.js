@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "@/components/ChapterLink";
 import { ArrowUpRight, Scan, Globe2 } from "lucide-react";
 import { brand, copy, pages } from "@/content/site";
+import ShinyButton from "@/components/ui/ShinyButton";
+import { TacticalButton } from "@/components/ui/Buttons";
 
 import Wordmark from "../chapter/Wordmark";
 import { mountReveal } from "./reveal";
@@ -17,7 +18,7 @@ function CampusTime({ visible }) {
       timeStyle: "medium",
     });
     const tick = () => {
-      time.current.textContent = clock.format(new Date());
+      if (time.current) time.current.textContent = clock.format(new Date());
     };
     tick();
     const id = setInterval(tick, 1000);
@@ -25,7 +26,7 @@ function CampusTime({ visible }) {
   }, [visible]);
   return (
     <span className="campus">
-      <Globe2 size={16} />
+      <Globe2 size={15} />
       {brand.location.split(",")[0]} <time ref={time} /> {brand.timeLabel}
     </span>
   );
@@ -90,8 +91,8 @@ export default function HeroSection() {
         <div className="heroTools wrap">
           <div className="readout">
             <CampusTime visible={visible} />
-            <button type="button" onClick={toggle} className="brushHint">
-              <Scan size={18} />
+            <TacticalButton onClick={toggle} className="brushHint">
+              <Scan size={16} />
               {open ? (
                 "Show title"
               ) : (
@@ -101,12 +102,18 @@ export default function HeroSection() {
                   <span className="stillHint">Reveal ninja</span>
                 </>
               )}
-            </button>
+            </TacticalButton>
           </div>
 
-          <Link className="btn" href={pages.events.path}>
-            {copy.explore} <ArrowUpRight />
-          </Link>
+          <ShinyButton
+            href={pages.events.path}
+            label={copy.explore}
+            icon={<ArrowUpRight />}
+            cornerRadius={14}
+            fillColor="#090807"
+            accentColor="#ff5f00"
+            accentSoftColor="#ffa266"
+          />
         </div>
       </div>
     </section>
