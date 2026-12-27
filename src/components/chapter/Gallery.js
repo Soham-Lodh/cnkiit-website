@@ -3,7 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useRef, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Media from "./Media";
-import { Playback, useCycle } from "../useCycle";
+import { useCycle } from "../useCycle";
 
 import { shots } from "@/content/site";
 
@@ -41,10 +41,10 @@ export default function Gallery() {
         </div>
       </div>
       <div className="controls">
-        <span className="micro" aria-live={cycle.paused ? "polite" : "off"}>
+        <span className="micro" aria-live={cycle.reduced ? "polite" : "off"}>
           0{index + 1} / 0{shots.length}
         </span>
-        <Playback cycle={cycle} label="chapter photos" />
+
         <button className="circle" aria-label="Previous photo" onClick={() => api?.scrollPrev()}>
           <ArrowLeft />
         </button>

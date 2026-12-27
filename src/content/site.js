@@ -1,8 +1,8 @@
 // All chapter content. New albums go first. Paths are relative to public/.
 export const events = [
-  { name: "Metron", images: ["/metron-bg.png", "/metron-bg-mobile.png"] },
-  { name: "Badlav", images: ["/badlav-bg.png", "/badlav-bg-mobile.png"] },
-  { name: "Cybersearch", images: ["/cyber-bg.png", "/cyber-bg-mobile.png"] },
+  { name: "Metron", images: ["/events/metron-bg.webp", "/events/metron-bg-mobile.webp"] },
+  { name: "Badlav", images: ["/events/badlav-bg.webp", "/events/badlav-bg-mobile.webp"] },
+  { name: "Cybersearch", images: ["/events/cyber-bg.webp", "/events/cyber-bg-mobile.webp"] },
 ];
 export const currentYear = 2026;
 export const brand = {
@@ -11,13 +11,13 @@ export const brand = {
   campus: "KIIT University",
   location: "Bhubaneswar, Odisha, India",
   url: "https://www.cnkiit.in",
-  logo: "/logoLight.png",
-  backdrop: "/carbon.webp",
-  ninja: "/signal.webp",
-  hover: "/vermilion.webp",
+  logo: "/brand/logoLight.webp",
+  backdrop: "/hero/carbon.webp",
+  ninja: "/hero/signal.webp",
+  hover: "/hero/vermilion.webp",
   timeZone: "Asia/Kolkata",
   timeLabel: "IST",
-  banner: "/shinobi.webp",
+  banner: "/hero/shinobi.webp",
   description:
     "Meet the students behind Coding Ninjas at KIIT, Bhubaneswar. Explore events, project teams and recruitment.",
 };
@@ -32,7 +32,7 @@ export const featuredEventCount = 3;
 export const mentor = {
   name: "Dr. Chittaranjan Pradhan",
   role: "Faculty mentor",
-  image: "/chittaranjan.png",
+  image: "/people/chittaranjan.webp",
   position: "Associate Professor, School of Computer Engineering, KIIT",
   bio: "His research spans information security, image processing, machine learning and multimedia systems.",
   profile: "https://cse.kiit.ac.in/profiles/chittaranjan-pradhan/",
@@ -92,7 +92,7 @@ export const recruitment = {
     " team have closed. Follow the chapter for the next recruitment announcement and application link.",
   label: "Recruitment updates",
   url: instagram,
-  photo: "/event1.jpg",
+  photo: "/events/event1.webp",
 };
 export const copy = {
   domainLabel: "Domains",
@@ -124,10 +124,10 @@ export const copy = {
     "Have a question about recruitment, an idea for a workshop, or a collaboration in mind? Reach the chapter team here.",
 };
 export const shots = [
-  ["/slide2.jpg", "Chapter members gathered around a laptop"],
-  ["/slide3.jpg", "A mentor helping a student during a workshop"],
-  ["/slide1.jpg", "Chapter volunteers in a KIIT classroom"],
-  ["/event1.jpg", "Students posing for a group photo on campus"],
+  ["/events/slide2.webp", "Chapter members gathered around a laptop"],
+  ["/events/slide3.webp", "A mentor helping a student during a workshop"],
+  ["/events/slide1.webp", "Chapter volunteers in a KIIT classroom"],
+  ["/events/event1.webp", "Students posing for a group photo on campus"],
 ];
 export const questions = [
   [
@@ -159,14 +159,14 @@ export const rosters = {
       {
         name: "Ayush Srivastava",
         role: "President",
-        image: "/ayush_shrivastava.png",
+        image: "/2025/ayush_shrivastava.webp",
         bio: "",
         social: {},
       },
       {
         name: "Rahul Lenka",
         role: "Vice President",
-        image: "/rahul_lenka.png",
+        image: "/2025/rahul_lenka.webp",
         bio: "",
         social: {
           instagram: "https://www.instagram.com/rahulllll.8",
@@ -183,7 +183,7 @@ export const rosters = {
           {
             name: "Ojanshu Pati Tripathi",
             role: "Lead",
-            image: "/WEB_Ojanshu_Pati_Tripathi.jpeg",
+            image: "/2025/WEB_Ojanshu_Pati_Tripathi.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/0janshu/",
@@ -194,7 +194,7 @@ export const rosters = {
           {
             name: "Soumyadip Maity",
             role: "Member",
-            image: "/WEB_Soumyadip.jpg",
+            image: "/2025/WEB_Soumyadip.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/smilingsoumya1/",
@@ -205,7 +205,7 @@ export const rosters = {
           {
             name: "Aayush",
             role: "Member",
-            image: "/WEB_Ayush.jpg",
+            image: "/2025/WEB_Ayush.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ig._aayush/",
@@ -216,7 +216,7 @@ export const rosters = {
           {
             name: "Sanskar Singh",
             role: "Member",
-            image: "/WEB_Sanskar_Singh.jpeg",
+            image: "/2025/WEB_Sanskar_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/mesanskarsingh/",
@@ -227,7 +227,7 @@ export const rosters = {
           {
             name: "Eshita Kapat",
             role: "Member",
-            image: "/WEB_Eshita_Kapat.jpeg",
+            image: "/2025/WEB_Eshita_Kapat.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/eshita-kapat",
@@ -237,7 +237,7 @@ export const rosters = {
           {
             name: "Rahul Ghosh",
             role: "Member",
-            image: "/WEB_Rahul_Ghosh.jpg",
+            image: "/2025/WEB_Rahul_Ghosh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/gili_gili_6u",
@@ -247,7 +247,7 @@ export const rosters = {
           {
             name: "Kaushik Verma",
             role: "Member",
-            image: "/WEB_Kaushik_Verma.jpg",
+            image: "/2025/WEB_Kaushik_Verma.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/kaushikverma.me",
@@ -258,7 +258,7 @@ export const rosters = {
           {
             name: "Archi Shaw",
             role: "Member",
-            image: "/WEB_Archi_Shaw.jpg",
+            image: "/2025/WEB_Archi_Shaw.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/archi-shaw-279a34277",
@@ -267,7 +267,7 @@ export const rosters = {
           {
             name: "Yash Raj Singh",
             role: "Member",
-            image: "/WEB_Yash_Raj_Singh.jpg",
+            image: "/2025/WEB_Yash_Raj_Singh.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/yash-raj-singh-b48756256/",
@@ -283,14 +283,14 @@ export const rosters = {
           {
             name: "Keshav Dudani",
             role: "Lead",
-            image: "/ML_Keshav_Dudani.jpeg",
+            image: "/2025/ML_Keshav_Dudani.webp",
             bio: "",
             social: {},
           },
           {
             name: "Akshat Gupta",
             role: "Member",
-            image: "/ML_Akshat_Gupta.jpg",
+            image: "/2025/ML_Akshat_Gupta.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/akshatgupta105/",
@@ -300,7 +300,7 @@ export const rosters = {
           {
             name: "Arpita Aparna Sahay",
             role: "Member",
-            image: "/ML_Arpita_Aparna_Sahay.jpg",
+            image: "/2025/ML_Arpita_Aparna_Sahay.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/arpita-aparna-125b60305/",
@@ -310,7 +310,7 @@ export const rosters = {
           {
             name: "Gyan Prakash",
             role: "Member",
-            image: "/ML_Gyan_Prakash.jpg",
+            image: "/2025/ML_Gyan_Prakash.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/gyan-prakash-7bb196262",
@@ -320,7 +320,7 @@ export const rosters = {
           {
             name: "Ishan Chowdhury",
             role: "Member",
-            image: "/ML_Ishan_Chowdhury.jpg",
+            image: "/2025/ML_Ishan_Chowdhury.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/ishan-chowdhury-",
@@ -330,7 +330,7 @@ export const rosters = {
           {
             name: "Ishwar Patra",
             role: "Member",
-            image: "/ML_Ishwar_Patra.jpg",
+            image: "/2025/ML_Ishwar_Patra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/iswar_knows",
@@ -341,7 +341,7 @@ export const rosters = {
           {
             name: "Nikita Nayak",
             role: "Member",
-            image: "/ML_Nikita Nayak.jpg",
+            image: "/2025/ML_Nikita Nayak.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/nikita-nayak-4b46b8261",
@@ -351,7 +351,7 @@ export const rosters = {
           {
             name: "Prerit Arya",
             role: "Member",
-            image: "/ML_Prerit Arya.jpg",
+            image: "/2025/ML_Prerit Arya.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/prerit_arya_",
@@ -361,7 +361,7 @@ export const rosters = {
           {
             name: "Suprovo Mallick",
             role: "Member",
-            image: "/ML_Suprovo_Mallick.jpg",
+            image: "/2025/ML_Suprovo_Mallick.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/suprovo-mallick-abb582287",
@@ -385,7 +385,7 @@ export const rosters = {
           {
             name: "Mihir Raj",
             role: "Member",
-            image: "/APP_Mihir_Raj.jpg",
+            image: "/2025/APP_Mihir_Raj.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_mihir.h/",
@@ -395,7 +395,7 @@ export const rosters = {
           {
             name: "Ritam Patra",
             role: "Member",
-            image: "/APP_Ritam_Patra.jpg",
+            image: "/2025/APP_Ritam_Patra.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/ritam-patra/",
@@ -405,7 +405,7 @@ export const rosters = {
           {
             name: "Vivek Fatwani",
             role: "Member",
-            image: "/APP_Vivek_Fatwani.jpg",
+            image: "/2025/APP_Vivek_Fatwani.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/vivekforsure_",
@@ -422,7 +422,7 @@ export const rosters = {
           {
             name: "Adwika Sarraf",
             role: "Lead",
-            image: "/CYBER_Adwika_Sarraf.jpg",
+            image: "/2025/CYBER_Adwika_Sarraf.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/adwika-sarraf-b8893326b/",
@@ -431,7 +431,7 @@ export const rosters = {
           {
             name: "Ananya Panda",
             role: "Member",
-            image: "/CYBER_Ananya_Panda.jpg",
+            image: "/2025/CYBER_Ananya_Panda.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/ananya-panda-5434b8357",
@@ -441,14 +441,14 @@ export const rosters = {
           {
             name: "Arghya Bose",
             role: "Member",
-            image: "/CYBER_Arghya_Bose.jpg",
+            image: "/2025/CYBER_Arghya_Bose.webp",
             bio: "",
             social: {},
           },
           {
             name: "Arin Srivastava",
             role: "Member",
-            image: "/CYBER_Arin_Srivastava.jpg",
+            image: "/2025/CYBER_Arin_Srivastava.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_arrinnn._",
@@ -458,7 +458,7 @@ export const rosters = {
           {
             name: "Ishan Gupta",
             role: "Member",
-            image: "/CYBER_Ishan_Gupta.jpg",
+            image: "/2025/CYBER_Ishan_Gupta.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ishangupta294/",
@@ -469,7 +469,7 @@ export const rosters = {
           {
             name: "Srikanth J",
             role: "Member",
-            image: "/CYBER_Srikanth_J.jpeg",
+            image: "/2025/CYBER_Srikanth_J.webp",
             bio: "",
             social: {},
           },
@@ -483,7 +483,7 @@ export const rosters = {
           {
             name: "Krrish Chopra",
             role: "Lead",
-            image: "/DESIGN_Krrish_Chopra.jpg",
+            image: "/2025/DESIGN_Krrish_Chopra.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/krrishchopra7",
@@ -493,7 +493,7 @@ export const rosters = {
           {
             name: "Anusuya Srivastava",
             role: "Member",
-            image: "/DESIGN_Anusuya_Srivastava.jpg",
+            image: "/2025/DESIGN_Anusuya_Srivastava.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/anusuyyyaa/",
@@ -504,7 +504,7 @@ export const rosters = {
           {
             name: "Ashwika Srivastava",
             role: "Member",
-            image: "/DESIGN_Ashwika_Srivastava.jpg",
+            image: "/2025/DESIGN_Ashwika_Srivastava.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/srivastavaashwika",
@@ -514,7 +514,7 @@ export const rosters = {
           {
             name: "Rupali Pasa",
             role: "Member",
-            image: "/DESIGN_Rupali_Pasa.jpg",
+            image: "/2025/DESIGN_Rupali_Pasa.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/rupalipasa/",
@@ -524,7 +524,7 @@ export const rosters = {
           {
             name: "Sahithi Jalaparti",
             role: "Member",
-            image: "/DESIGN_Sahithi_Jalaparti.jpg",
+            image: "/2025/DESIGN_Sahithi_Jalaparti.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/itss_sahithii/",
@@ -541,7 +541,7 @@ export const rosters = {
           {
             name: "Ayush Suman",
             role: "Lead",
-            image: "/CP_Ayush_Suman.jpg",
+            image: "/2025/CP_Ayush_Suman.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/ayushsuman001",
@@ -551,7 +551,7 @@ export const rosters = {
           {
             name: "Aditya Roy",
             role: "Member",
-            image: "/CP_Aditya_Roy.jpeg",
+            image: "/2025/CP_Aditya_Roy.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/aditya-roy18",
@@ -561,7 +561,7 @@ export const rosters = {
           {
             name: "Arka Routh",
             role: "Member",
-            image: "/CP_Arka_Routh.jpg",
+            image: "/2025/CP_Arka_Routh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/arka_routh",
@@ -571,7 +571,7 @@ export const rosters = {
           {
             name: "Arya Roy",
             role: "Member",
-            image: "/CP_Arya_Roy.jpg",
+            image: "/2025/CP_Arya_Roy.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/arya-roy-06a608285/",
@@ -581,14 +581,14 @@ export const rosters = {
           {
             name: "Avni Anand",
             role: "Member",
-            image: "/CP_Avni_Anand.jpg",
+            image: "/2025/CP_Avni_Anand.webp",
             bio: "",
             social: {},
           },
           {
             name: "Gorangi Malik",
             role: "Member",
-            image: "/CP_Gorangi_Malik.jpg",
+            image: "/2025/CP_Gorangi_Malik.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/gorangi-malik-bb3229322/",
@@ -598,7 +598,7 @@ export const rosters = {
           {
             name: "Kshitij Kumar",
             role: "Member",
-            image: "/CP_Kshitij_Kumar.jpg",
+            image: "/2025/CP_Kshitij_Kumar.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/kshitij-kumar04/",
@@ -608,7 +608,7 @@ export const rosters = {
           {
             name: "Mohammad Zeeshan Ahmad",
             role: "Member",
-            image: "/CP_Mohammad_Zeeshan_Ahmad.jpg",
+            image: "/2025/CP_Mohammad_Zeeshan_Ahmad.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/mohammadzeeshanahmad-/",
@@ -618,7 +618,7 @@ export const rosters = {
           {
             name: "Saanket Mondal",
             role: "Member",
-            image: "/CP_Saanket_Mondal.jpg",
+            image: "/2025/CP_Saanket_Mondal.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/mondalsaanket",
@@ -627,7 +627,7 @@ export const rosters = {
           {
             name: "Shubham Kumar",
             role: "Member",
-            image: "/CP_Shubham_Kumar.jpg",
+            image: "/2025/CP_Shubham_Kumar.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_.shubh.u_/",
@@ -637,7 +637,7 @@ export const rosters = {
           {
             name: "Sourav Paul",
             role: "Member",
-            image: "/CP_Sourav_Paul.jpeg",
+            image: "/2025/CP_Sourav_Paul.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/souravvvvv_4",
@@ -661,7 +661,7 @@ export const rosters = {
           {
             name: "Ritwik Rish Raj",
             role: "Member",
-            image: "/CLOUD_Ritwik_Rish_Raj.jpg",
+            image: "/2025/CLOUD_Ritwik_Rish_Raj.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/ritwik-rish-raj-4880a8322/",
@@ -671,7 +671,7 @@ export const rosters = {
           {
             name: "Sourish Dey",
             role: "Member",
-            image: "/CLOUD_Sourish_Dey.jpg",
+            image: "/2025/CLOUD_Sourish_Dey.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/sourish_dey_/",
@@ -688,7 +688,7 @@ export const rosters = {
           {
             name: "Ayush Lohia",
             role: "Lead",
-            image: "/MARKETING_Ayush_Lohia.jpg",
+            image: "/2025/MARKETING_Ayush_Lohia.webp",
             bio: "",
             social: {
               linkedin: "https://linkedin.com/in/ayushlohia15704/",
@@ -698,7 +698,7 @@ export const rosters = {
           {
             name: "Akshat Singh",
             role: "Member",
-            image: "/MARKETING_Akshat_Singh.jpg",
+            image: "/2025/MARKETING_Akshat_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/akshat_6353/",
@@ -708,7 +708,7 @@ export const rosters = {
           {
             name: "Mayank Malik",
             role: "Member",
-            image: "/MARKETING_Mayank_Malik.jpeg",
+            image: "/2025/MARKETING_Mayank_Malik.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/mayank.19__",
@@ -718,7 +718,7 @@ export const rosters = {
           {
             name: "Ritesh Kumar Singh",
             role: "Member",
-            image: "/MARKETING_Ritesh_Kumar_Singh.jpg",
+            image: "/2025/MARKETING_Ritesh_Kumar_Singh.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/ritesh-kumar-singh-2228b031b",
@@ -727,14 +727,14 @@ export const rosters = {
           {
             name: "Riya Rastogi",
             role: "Member",
-            image: "/MARKETING_Riya_Rastogi.jpg",
+            image: "/2025/MARKETING_Riya_Rastogi.webp",
             bio: "",
             social: {},
           },
           {
             name: "Sanket Kumar Gupta",
             role: "Member",
-            image: "/MARKETING_Sanket_Kumar_Gupta.jpg",
+            image: "/2025/MARKETING_Sanket_Kumar_Gupta.webp",
             bio: "",
             social: {},
           },
@@ -742,13 +742,13 @@ export const rosters = {
       },
       {
         title: "Administration",
-        icon: "FaShieldHalved",
+        icon: "FaUserShield",
         description: "Coordinate venues, schedules, volunteers, and event logistics.",
         members: [
           {
             name: "Shubham Agarwal",
             role: "Lead",
-            image: "/ADMIN_Shubham_Agarwal.jpg",
+            image: "/2025/ADMIN_Shubham_Agarwal.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/shubham2.303",
@@ -759,14 +759,14 @@ export const rosters = {
           {
             name: "Navprabhat Mishra",
             role: "Member",
-            image: "/ADMIN_Navprabhat_Mishra.jpeg",
+            image: "/2025/ADMIN_Navprabhat_Mishra.webp",
             bio: "",
             social: {},
           },
           {
             name: "Ronit Chandra",
             role: "Member",
-            image: "/ADMIN_Ronit_Chandra.jpg",
+            image: "/2025/ADMIN_Ronit_Chandra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ronith.chandra",
@@ -783,7 +783,7 @@ export const rosters = {
           {
             name: "Arghajit Acharjee",
             role: "Lead",
-            image: "/CONTENT_Arghajit_Acharjee.jpeg",
+            image: "/2025/CONTENT_Arghajit_Acharjee.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/arghajitacharya/",
@@ -793,7 +793,7 @@ export const rosters = {
           {
             name: "Pushpita Ghosh",
             role: "Member",
-            image: "/CONTENT_Pushpita_Ghosh.jpg",
+            image: "/2025/CONTENT_Pushpita_Ghosh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/virtue_in_velvet",
@@ -803,7 +803,7 @@ export const rosters = {
           {
             name: "Swayam Gupta",
             role: "Member",
-            image: "/CONTENT_Swayam_Gupta.jpeg",
+            image: "/2025/CONTENT_Swayam_Gupta.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/swayam-gupta-a62b66329/",
@@ -819,14 +819,14 @@ export const rosters = {
       {
         name: "Navprabhat Mishra",
         role: "President",
-        image: "/2026/Navprabhat_Mishra.jpeg",
+        image: "/2026/Navprabhat_Mishra.webp",
         bio: "",
         social: {},
       },
       {
         name: "Shubham Agarwal",
         role: "Head of Operations",
-        image: "/2026/Shubham_Agarwal.jpeg",
+        image: "/2026/Shubham_Agarwal.webp",
         bio: "",
         social: {
           instagram: "https://www.instagram.com/shubham2.303",
@@ -837,7 +837,7 @@ export const rosters = {
       {
         name: "Ishan Gupta",
         role: "Head of Technology",
-        image: "/2026/CYBER_Ishan_Gupta.jpeg",
+        image: "/2026/CYBER_Ishan_Gupta.webp",
         bio: "",
         social: {
           instagram: "https://www.instagram.com/ishangupta294/",
@@ -848,7 +848,7 @@ export const rosters = {
       {
         name: "Nikita Nayak",
         role: "Head of Technology",
-        image: "/2026/ML_Nikita_Nayak.jpeg",
+        image: "/2026/ML_Nikita_Nayak.webp",
         bio: "",
         social: {
           linkedin: "https://www.linkedin.com/in/nikita-nayak-4b46b8261",
@@ -858,7 +858,7 @@ export const rosters = {
       {
         name: "Krrish Chopra",
         role: "Head of Creative",
-        image: "/2026/DESIGN_Krrish_Chopra.jpeg",
+        image: "/2026/DESIGN_Krrish_Chopra.webp",
         bio: "",
         social: {
           linkedin: "https://www.linkedin.com/in/krrishchopra7",
@@ -875,7 +875,7 @@ export const rosters = {
           {
             name: "Eshita Kapat",
             role: "Lead",
-            image: "/2026/WEB_Eshita_Kapat.jpeg",
+            image: "/2026/WEB_Eshita_Kapat.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/eshita-kapat",
@@ -885,7 +885,7 @@ export const rosters = {
           {
             name: "Sanskar Singh",
             role: "Co-lead",
-            image: "/2026/WEB_Sanskar_Singh.jpeg",
+            image: "/2026/WEB_Sanskar_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/mesanskarsingh/",
@@ -896,7 +896,7 @@ export const rosters = {
           {
             name: "Shrey Pandey",
             role: "Member",
-            image: "/2026/WEB_Shrey_Pandey.jpeg",
+            image: "/2026/WEB_Shrey_Pandey.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/shreyyyyy.23",
@@ -907,7 +907,7 @@ export const rosters = {
           {
             name: "Soham Lodh",
             role: "Member",
-            image: "/2026/WEB_Soham_Lodh.jpeg",
+            image: "/2026/WEB_Soham_Lodh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/soham__lodh",
@@ -918,7 +918,7 @@ export const rosters = {
           {
             name: "Rudraksh Sinha",
             role: "Member",
-            image: "/2026/WEB_Rudraksh_Sinha.jpeg",
+            image: "/2026/WEB_Rudraksh_Sinha.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/rudraksh_sinha",
@@ -929,7 +929,7 @@ export const rosters = {
           {
             name: "Jagadish Mohanty",
             role: "Member",
-            image: "/2026/WEB_Jagadish_Mohanty.jpeg",
+            image: "/2026/WEB_Jagadish_Mohanty.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/JagTheFriend12",
@@ -940,7 +940,7 @@ export const rosters = {
           {
             name: "Sanchita Gupta",
             role: "Member",
-            image: "/2026/WEB_Sanchita_Gupta.jpeg",
+            image: "/2026/WEB_Sanchita_Gupta.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/sanchita.07",
@@ -951,7 +951,7 @@ export const rosters = {
           {
             name: "Mohit Agarwal",
             role: "Member",
-            image: "/2026/WEB_Mohit_Agarwal.jpeg",
+            image: "/2026/WEB_Mohit_Agarwal.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/mohitagarwal.04",
@@ -962,7 +962,7 @@ export const rosters = {
           {
             name: "Asmit Sahu",
             role: "Member",
-            image: "/2026/WEB_Asmit_Sahu.jpeg",
+            image: "/2026/WEB_Asmit_Sahu.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/asmitsahu01",
@@ -972,7 +972,7 @@ export const rosters = {
           {
             name: "Omm Tripathi",
             role: "Member",
-            image: "/2026/WEB_Omm_Tripathi.jpeg",
+            image: "/2026/WEB_Omm_Tripathi.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/nomalphonse",
@@ -983,7 +983,7 @@ export const rosters = {
           {
             name: "Ankit Kumar Pandey",
             role: "Member",
-            image: "/2026/WEB_Ankit_Kumar_Pandey.jpeg",
+            image: "/2026/WEB_Ankit_Kumar_Pandey.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ankitp.andey",
@@ -994,7 +994,7 @@ export const rosters = {
           {
             name: "Pratik Halder",
             role: "Member",
-            image: "/2026/WEB_Pratik_Halder.jpeg",
+            image: "/2026/WEB_Pratik_Halder.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/pro__trick",
@@ -1005,7 +1005,7 @@ export const rosters = {
           {
             name: "Shourya Singh",
             role: "Member",
-            image: "/2026/WEB_Shourya_Singh.jpeg",
+            image: "/2026/WEB_Shourya_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/shourya._.singh7812",
@@ -1016,7 +1016,7 @@ export const rosters = {
           {
             name: "Aditya Bhakat",
             role: "Member",
-            image: "/2026/WEB_Aditya_Bhakat.jpeg",
+            image: "/2026/WEB_Aditya_Bhakat.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/adityabhakatt",
@@ -1027,7 +1027,7 @@ export const rosters = {
           {
             name: "Aadarsh Chandra",
             role: "Member",
-            image: "/2026/WEB_Aadarsh_Chandra.jpeg",
+            image: "/2026/WEB_Aadarsh_Chandra.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/aadarsh-chandra-646548367/",
@@ -1037,7 +1037,7 @@ export const rosters = {
           {
             name: "Awani Rashmi",
             role: "Member",
-            image: "/2026/WEB_Awani_Rashmi.jpeg",
+            image: "/2026/WEB_Awani_Rashmi.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/awanirashmi.26",
@@ -1048,7 +1048,7 @@ export const rosters = {
           {
             name: "Sudiksha Mahapatra",
             role: "Member",
-            image: "/2026/WEB_Sudiksha_Mahapatra.jpeg",
+            image: "/2026/WEB_Sudiksha_Mahapatra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_skies.in.bloom_",
@@ -1059,7 +1059,7 @@ export const rosters = {
           {
             name: "Shreyanshi Singh",
             role: "Member",
-            image: "/2026/WEB_Shreyanshi_Singh.jpeg",
+            image: "/2026/WEB_Shreyanshi_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/rishetakesthelead",
@@ -1070,7 +1070,7 @@ export const rosters = {
           {
             name: "Aashish Raj",
             role: "Member",
-            image: "/2026/WEB_Aashish_Raj.jpeg",
+            image: "/2026/WEB_Aashish_Raj.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/aashishraj01",
@@ -1087,7 +1087,7 @@ export const rosters = {
           {
             name: "Nikita Nayak",
             role: "Lead",
-            image: "/2026/ML_Nikita_Nayak.jpeg",
+            image: "/2026/ML_Nikita_Nayak.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/nikita-nayak-4b46b8261",
@@ -1097,7 +1097,7 @@ export const rosters = {
           {
             name: "Akshat Gupta",
             role: "Member",
-            image: "/2026/ML_Akshat_Gupta.jpeg",
+            image: "/2026/ML_Akshat_Gupta.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/akshatg_01",
@@ -1108,7 +1108,7 @@ export const rosters = {
           {
             name: "Sourish Dey",
             role: "Member",
-            image: "/2026/ML_Sourish_Dey.jpeg",
+            image: "/2026/ML_Sourish_Dey.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/sourish_dey_/",
@@ -1119,7 +1119,7 @@ export const rosters = {
           {
             name: "Swastika Khatua",
             role: "Member",
-            image: "/2026/ML_Swastika_Khatua.jpeg",
+            image: "/2026/ML_Swastika_Khatua.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/sw.astika6678",
@@ -1130,7 +1130,7 @@ export const rosters = {
           {
             name: "Gyan Prakash",
             role: "Member",
-            image: "/2026/ML_Gyan_Prakash.jpeg",
+            image: "/2026/ML_Gyan_Prakash.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/gyan_prakash_05",
@@ -1141,7 +1141,7 @@ export const rosters = {
           {
             name: "Nirbhay Bawankule",
             role: "Member",
-            image: "/2026/ML_Nirbhay_Bawankule.jpeg",
+            image: "/2026/ML_Nirbhay_Bawankule.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/nirbhay_bawankule",
@@ -1152,7 +1152,7 @@ export const rosters = {
           {
             name: "Sougata Kundu",
             role: "Member",
-            image: "/2026/ML_Sougata_Kundu.jpeg",
+            image: "/2026/ML_Sougata_Kundu.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/dx_sougata",
@@ -1163,7 +1163,7 @@ export const rosters = {
           {
             name: "Ritwik Rish Raj",
             role: "Member",
-            image: "/2026/ML_Ritwik_Rish_Raj.jpeg",
+            image: "/2026/ML_Ritwik_Rish_Raj.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/ritwik-rish-raj-4880a8322/",
@@ -1173,7 +1173,7 @@ export const rosters = {
           {
             name: "Arpita Aparna Sahay",
             role: "Member",
-            image: "/2026/ML_Arpita_Aparna_Sahay.jpeg",
+            image: "/2026/ML_Arpita_Aparna_Sahay.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/arpita_aparna04",
@@ -1184,7 +1184,7 @@ export const rosters = {
           {
             name: "Ayush Kumar Kandhway",
             role: "Member",
-            image: "/2026/ML_Ayush_Kumar_Kandhway.jpeg",
+            image: "/2026/ML_Ayush_Kumar_Kandhway.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ayush.kandhway_",
@@ -1195,7 +1195,7 @@ export const rosters = {
           {
             name: "Epari Satya Sundar Patra",
             role: "Member",
-            image: "/2026/ML_Epari_Satya_Sundar_Patra.jpeg",
+            image: "/2026/ML_Epari_Satya_Sundar_Patra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/satya319._",
@@ -1206,7 +1206,7 @@ export const rosters = {
           {
             name: "Vansh Goel",
             role: "Member",
-            image: "/2026/ML_Vansh_Goel.jpeg",
+            image: "/2026/ML_Vansh_Goel.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/vansh__goel_/",
@@ -1217,7 +1217,7 @@ export const rosters = {
           {
             name: "Krish Agrawal",
             role: "Member",
-            image: "/2026/ML_Krish_Agrawal.jpeg",
+            image: "/2026/ML_Krish_Agrawal.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/krish_agrawal04",
@@ -1228,7 +1228,7 @@ export const rosters = {
           {
             name: "Aritra Das",
             role: "Member",
-            image: "/2026/ML_Aritra_Das.jpeg",
+            image: "/2026/ML_Aritra_Das.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_aritra.__",
@@ -1239,7 +1239,7 @@ export const rosters = {
           {
             name: "Iswar Patra",
             role: "Member",
-            image: "/2026/ML_Iswar_Patra.jpeg",
+            image: "/2026/ML_Iswar_Patra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/iswar_knows",
@@ -1250,7 +1250,7 @@ export const rosters = {
           {
             name: "Aastha Srivastava",
             role: "Member",
-            image: "/2026/ML_Aastha_Srivastava.jpeg",
+            image: "/2026/ML_Aastha_Srivastava.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/aasthaaaaaa16",
@@ -1261,7 +1261,7 @@ export const rosters = {
           {
             name: "Arya Mondal",
             role: "Member",
-            image: "/2026/ML_Arya_Mondal.jpeg",
+            image: "/2026/ML_Arya_Mondal.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/spy_broker",
@@ -1272,7 +1272,7 @@ export const rosters = {
           {
             name: "Md Azhaan Imam",
             role: "Member",
-            image: "/2026/ML_Md_Azhaan_Imam.jpeg",
+            image: "/2026/ML_Md_Azhaan_Imam.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/azhaan7456",
@@ -1283,7 +1283,7 @@ export const rosters = {
           {
             name: "Pranjal Kumar",
             role: "Member",
-            image: "/2026/ML_Pranjal_Kumar.jpeg",
+            image: "/2026/ML_Pranjal_Kumar.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/pranjal._.kumar_",
@@ -1294,7 +1294,7 @@ export const rosters = {
           {
             name: "Ayan Biswas",
             role: "Member",
-            image: "/2026/ML_Ayan_Biswas.jpeg",
+            image: "/2026/ML_Ayan_Biswas.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ayan_biswas_123",
@@ -1305,7 +1305,7 @@ export const rosters = {
           {
             name: "Soubhan Mahato",
             role: "Member",
-            image: "/2026/ML_Soubhan_Mahato.jpeg",
+            image: "/2026/ML_Soubhan_Mahato.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_ssup.rick_",
@@ -1323,7 +1323,7 @@ export const rosters = {
           {
             name: "Ishan Gupta",
             role: "Lead",
-            image: "/2026/CYBER_Ishan_Gupta.jpeg",
+            image: "/2026/CYBER_Ishan_Gupta.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ishangupta294/",
@@ -1334,7 +1334,7 @@ export const rosters = {
           {
             name: "Mihir Raj",
             role: "Member",
-            image: "/2026/APP_Mihir_Raj.jpeg",
+            image: "/2026/APP_Mihir_Raj.webp",
             bio: "",
             social: {
               instagram: "https://instagram.com/_mihir.h",
@@ -1345,7 +1345,7 @@ export const rosters = {
           {
             name: "Adarsh Yadav",
             role: "Member",
-            image: "/2026/APP_Adarsh_Yadav.jpeg",
+            image: "/2026/APP_Adarsh_Yadav.webp",
             bio: "",
             social: {
               instagram: "https://instagram.com/adarshyadav.45",
@@ -1356,7 +1356,7 @@ export const rosters = {
           {
             name: "Chayan Pati",
             role: "Member",
-            image: "/2026/APP_Chayan_Pati.jpeg",
+            image: "/2026/APP_Chayan_Pati.webp",
             bio: "",
             social: {
               instagram: "https://instagram.com/cha.ya.n",
@@ -1367,7 +1367,7 @@ export const rosters = {
           {
             name: "Raghav Sinha",
             role: "Member",
-            image: "/2026/APP_Raghav_Sinha.jpeg",
+            image: "/2026/APP_Raghav_Sinha.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/rghv._.s07",
@@ -1378,7 +1378,7 @@ export const rosters = {
           {
             name: "Nikhil Singh Dhapola",
             role: "Member",
-            image: "/2026/APP_Nikhil_Singh_Dhapola.jpeg",
+            image: "/2026/APP_Nikhil_Singh_Dhapola.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/coco_banana011/",
@@ -1389,7 +1389,7 @@ export const rosters = {
           {
             name: "Shibashish Panda",
             role: "Member",
-            image: "/2026/APP_Shibashish_Panda.jpeg",
+            image: "/2026/APP_Shibashish_Panda.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/shibashish____",
@@ -1399,7 +1399,7 @@ export const rosters = {
           {
             name: "Amulya Aryan",
             role: "Member",
-            image: "/2026/APP_Amulya_Aryan.jpeg",
+            image: "/2026/APP_Amulya_Aryan.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/aryan_.singh_.26",
@@ -1417,7 +1417,7 @@ export const rosters = {
           {
             name: "Ishan Gupta",
             role: "Lead",
-            image: "/2026/CYBER_Ishan_Gupta.jpeg",
+            image: "/2026/CYBER_Ishan_Gupta.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ishangupta294/",
@@ -1428,7 +1428,7 @@ export const rosters = {
           {
             name: "Swarnim Kumar",
             role: "Member",
-            image: "/2026/CYBER_Swarnim_Kumar.jpeg",
+            image: "/2026/CYBER_Swarnim_Kumar.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/swarnimkumar2134",
@@ -1439,7 +1439,7 @@ export const rosters = {
           {
             name: "Srikanth J",
             role: "Member",
-            image: "/2026/CYBER_Srikanth_J.jpeg",
+            image: "/2026/CYBER_Srikanth_J.webp",
             bio: "",
             social: {
               linkedin: "https://linkedin.com/in/srikanthj13#",
@@ -1449,7 +1449,7 @@ export const rosters = {
           {
             name: "Divyanshu Chand",
             role: "Member",
-            image: "/2026/CYBER_Divyanshu_Chand.jpeg",
+            image: "/2026/CYBER_Divyanshu_Chand.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/divixx_007",
@@ -1460,7 +1460,7 @@ export const rosters = {
           {
             name: "Shashank Sharma",
             role: "Member",
-            image: "/2026/CYBER_Shashank_Sharma.jpeg",
+            image: "/2026/CYBER_Shashank_Sharma.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/shashank_1527",
@@ -1470,7 +1470,7 @@ export const rosters = {
           {
             name: "Arya Basak",
             role: "Member",
-            image: "/2026/CYBER_Arya_Basak.jpeg",
+            image: "/2026/CYBER_Arya_Basak.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/killemwiththevenom",
@@ -1481,7 +1481,7 @@ export const rosters = {
           {
             name: "Arin Srivastava",
             role: "Member",
-            image: "/2026/CYBER_Arin_Srivastava.jpeg",
+            image: "/2026/CYBER_Arin_Srivastava.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_arrinnn._",
@@ -1492,7 +1492,7 @@ export const rosters = {
           {
             name: "Saumya",
             role: "Member",
-            image: "/2026/CYBER_Saumya.jpeg",
+            image: "/2026/CYBER_Saumya.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/lost_in_space0326",
@@ -1503,7 +1503,7 @@ export const rosters = {
           {
             name: "Garvita Singh",
             role: "Member",
-            image: "/2026/CYBER_Garvita_Singh.jpeg",
+            image: "/2026/CYBER_Garvita_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/print.hell0.w0rld",
@@ -1514,7 +1514,7 @@ export const rosters = {
           {
             name: "Manish Dey",
             role: "Member",
-            image: "/2026/CYBER_Manish_Dey.jpeg",
+            image: "/2026/CYBER_Manish_Dey.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/manishdey_87",
@@ -1525,7 +1525,7 @@ export const rosters = {
           {
             name: "Vidhi Kushawaha",
             role: "Member",
-            image: "/2026/CYBER_Vidhi_Kushawaha.jpeg",
+            image: "/2026/CYBER_Vidhi_Kushawaha.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/vidhik_2007",
@@ -1536,7 +1536,7 @@ export const rosters = {
           {
             name: "Amritesh Biswal",
             role: "Member",
-            image: "/2026/CYBER_Amritesh_Biswal.jpeg",
+            image: "/2026/CYBER_Amritesh_Biswal.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/amriteshbiswal.1979",
@@ -1547,7 +1547,7 @@ export const rosters = {
           {
             name: "Jeet Naskar",
             role: "Member",
-            image: "/2026/CYBER_Jeet_Naskar.jpeg",
+            image: "/2026/CYBER_Jeet_Naskar.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/amritsyncwjeet",
@@ -1558,7 +1558,7 @@ export const rosters = {
           {
             name: "Tarush Adesh Pathak",
             role: "Member",
-            image: "/2026/CYBER_Tarush_Adesh_Pathak.jpeg",
+            image: "/2026/CYBER_Tarush_Adesh_Pathak.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/pathak.tarush",
@@ -1569,7 +1569,7 @@ export const rosters = {
           {
             name: "Dhruv Kumar Singh",
             role: "Member",
-            image: "/2026/CYBER_Dhruv_Kumar_Singh.jpeg",
+            image: "/2026/CYBER_Dhruv_Kumar_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/proxima.centaur1",
@@ -1580,7 +1580,7 @@ export const rosters = {
           {
             name: "Pracheta Bhattacharya",
             role: "Member",
-            image: "/2026/CYBER_Pracheta_Bhattacharya.jpeg",
+            image: "/2026/CYBER_Pracheta_Bhattacharya.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/b_u_r_i_e_d",
@@ -1590,7 +1590,7 @@ export const rosters = {
           {
             name: "Priyanshu",
             role: "Member",
-            image: "/2026/CYBER_Priyanshu.jpeg",
+            image: "/2026/CYBER_Priyanshu.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/priyanshu__burdak",
@@ -1608,7 +1608,7 @@ export const rosters = {
           {
             name: "Anusuya Srivastava",
             role: "Lead",
-            image: "/2026/DESIGN_Anusuya_Srivastava.jpeg",
+            image: "/2026/DESIGN_Anusuya_Srivastava.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/anusuyyyaa/",
@@ -1619,7 +1619,7 @@ export const rosters = {
           {
             name: "Sahithi Jalaparti",
             role: "Member",
-            image: "/2026/DESIGN_Sahithi_Jalaparti.jpeg",
+            image: "/2026/DESIGN_Sahithi_Jalaparti.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/itss_sahithii",
@@ -1630,7 +1630,7 @@ export const rosters = {
           {
             name: "Prateek Priyanshu",
             role: "Member",
-            image: "/2026/DESIGN_Prateek_Priyanshu.jpeg",
+            image: "/2026/DESIGN_Prateek_Priyanshu.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/prateek-priyanshu-vc0706hjk/",
@@ -1640,7 +1640,7 @@ export const rosters = {
           {
             name: "Pronay Dutta",
             role: "Member",
-            image: "/2026/DESIGN_Pronay_Dutta.jpeg",
+            image: "/2026/DESIGN_Pronay_Dutta.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/i_._pronayy",
@@ -1651,7 +1651,7 @@ export const rosters = {
           {
             name: "Ashwika Srivastava",
             role: "Member",
-            image: "/2026/DESIGN_Ashwika_Srivastava.jpeg",
+            image: "/2026/DESIGN_Ashwika_Srivastava.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ashw1k4",
@@ -1662,7 +1662,7 @@ export const rosters = {
           {
             name: "Akshit Jain",
             role: "Member",
-            image: "/2026/DESIGN_Akshit_Jain.jpeg",
+            image: "/2026/DESIGN_Akshit_Jain.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/akshit_jain45",
@@ -1673,7 +1673,7 @@ export const rosters = {
           {
             name: "Apoorva Chandra",
             role: "Member",
-            image: "/2026/DESIGN_Apoorva_Chandra.jpeg",
+            image: "/2026/DESIGN_Apoorva_Chandra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_apoorva_chandra_",
@@ -1684,7 +1684,7 @@ export const rosters = {
           {
             name: "Prakriti Pawan",
             role: "Member",
-            image: "/2026/DESIGN_Prakriti_Pawan.jpeg",
+            image: "/2026/DESIGN_Prakriti_Pawan.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/prakritipawan_",
@@ -1695,7 +1695,7 @@ export const rosters = {
           {
             name: "Pavani Sinha",
             role: "Member",
-            image: "/2026/DESIGN_Pavani_Sinha.jpeg",
+            image: "/2026/DESIGN_Pavani_Sinha.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/pavanisinha_",
@@ -1713,7 +1713,7 @@ export const rosters = {
           {
             name: "Saanket Mondal",
             role: "Lead",
-            image: "/2026/CP_Saanket_Mondal.jpeg",
+            image: "/2026/CP_Saanket_Mondal.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/mondalsaanket",
@@ -1722,7 +1722,7 @@ export const rosters = {
           {
             name: "Shubham Kumar",
             role: "Co-lead",
-            image: "/2026/CP_Shubham_Kumar.jpeg",
+            image: "/2026/CP_Shubham_Kumar.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_.shubh.u_/",
@@ -1733,7 +1733,7 @@ export const rosters = {
           {
             name: "Shubham Kumar",
             role: "Member",
-            image: "/2026/CP_Shubham_Kumar2.jpeg",
+            image: "/2026/CP_Shubham_Kumar2.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_click_club_",
@@ -1744,7 +1744,7 @@ export const rosters = {
           {
             name: "Nikhil Lath",
             role: "Member",
-            image: "/2026/CP_Nikhil_Lath.jpeg",
+            image: "/2026/CP_Nikhil_Lath.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/nikhil-lath-work",
@@ -1754,7 +1754,7 @@ export const rosters = {
           {
             name: "Mohammad Zeeshan Ahmad",
             role: "Member",
-            image: "/2026/CP_Mohammad_Zeeshan_Ahmad.jpeg",
+            image: "/2026/CP_Mohammad_Zeeshan_Ahmad.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/mohammadzeeshanahmad-/",
@@ -1764,7 +1764,7 @@ export const rosters = {
           {
             name: "Aditya Roy",
             role: "Member",
-            image: "/2026/CP_Aditya_Roy.jpeg",
+            image: "/2026/CP_Aditya_Roy.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/adityaroy_18",
@@ -1775,7 +1775,7 @@ export const rosters = {
           {
             name: "Arka Routh",
             role: "Member",
-            image: "/2026/CP_Arka_Routh.jpeg",
+            image: "/2026/CP_Arka_Routh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/arka_routh",
@@ -1786,7 +1786,7 @@ export const rosters = {
           {
             name: "Sneha Biswas",
             role: "Member",
-            image: "/2026/CP_Sneha_Biswas.jpeg",
+            image: "/2026/CP_Sneha_Biswas.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/knockitoff_b",
@@ -1797,7 +1797,7 @@ export const rosters = {
           {
             name: "Dhruba Kundu",
             role: "Member",
-            image: "/2026/CP_Dhruba_Kundu.jpeg",
+            image: "/2026/CP_Dhruba_Kundu.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/dhrubakunduu___",
@@ -1808,7 +1808,7 @@ export const rosters = {
           {
             name: "Aditya Kumar Gupta",
             role: "Member",
-            image: "/2026/CP_Aditya_Kumar_Gupta.jpeg",
+            image: "/2026/CP_Aditya_Kumar_Gupta.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/adityakgupta0555",
@@ -1819,7 +1819,7 @@ export const rosters = {
           {
             name: "Divyansh Upadhyay",
             role: "Member",
-            image: "/2026/CP_Divyansh_Upadhyay.jpeg",
+            image: "/2026/CP_Divyansh_Upadhyay.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/diivyansh_ig",
@@ -1830,7 +1830,7 @@ export const rosters = {
           {
             name: "Sushree Priyadarshini Upadhyaya",
             role: "Member",
-            image: "/2026/CP_Sushree_Priyadarshini_Upadhyaya.jpeg",
+            image: "/2026/CP_Sushree_Priyadarshini_Upadhyaya.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/khu_shii_0/",
@@ -1840,7 +1840,7 @@ export const rosters = {
           {
             name: "Ayush Kumar Singh",
             role: "Member",
-            image: "/2026/CP_Ayush_Kumar_Singh.jpeg",
+            image: "/2026/CP_Ayush_Kumar_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ayushsingh__403",
@@ -1851,7 +1851,7 @@ export const rosters = {
           {
             name: "Aditya Raj",
             role: "Member",
-            image: "/2026/CP_Aditya_Raj.jpeg",
+            image: "/2026/CP_Aditya_Raj.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/captain_adi_tya_1/",
@@ -1862,7 +1862,7 @@ export const rosters = {
           {
             name: "Rahul Shaw",
             role: "Member",
-            image: "/2026/CP_Rahul_Shaw.jpeg",
+            image: "/2026/CP_Rahul_Shaw.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/rahul.shaw.2303",
@@ -1873,7 +1873,7 @@ export const rosters = {
           {
             name: "Sunny Kumar",
             role: "Member",
-            image: "/2026/CP_Sunny_Kumar.jpeg",
+            image: "/2026/CP_Sunny_Kumar.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/sunny._.kumar.01",
@@ -1884,7 +1884,7 @@ export const rosters = {
           {
             name: "Suryansh",
             role: "Member",
-            image: "/2026/CP_Suryansh.jpeg",
+            image: "/2026/CP_Suryansh.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/suryansh5494",
@@ -1894,7 +1894,7 @@ export const rosters = {
           {
             name: "Mayank Ranjan",
             role: "Member",
-            image: "/2026/CP_Mayank_Ranjan.jpeg",
+            image: "/2026/CP_Mayank_Ranjan.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/my4nkkkk",
@@ -1905,7 +1905,7 @@ export const rosters = {
           {
             name: "Akshita Parimal",
             role: "Member",
-            image: "/2026/CP_Akshita_Parimal.jpeg",
+            image: "/2026/CP_Akshita_Parimal.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/akshita.parimal/",
@@ -1923,7 +1923,7 @@ export const rosters = {
           {
             name: "Mayank Malik",
             role: "Lead",
-            image: "/2026/MKT_Mayank_Malik.jpeg",
+            image: "/2026/MKT_Mayank_Malik.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/mayank.19__",
@@ -1934,7 +1934,7 @@ export const rosters = {
           {
             name: "Jasson Mohanty",
             role: "Member",
-            image: "/2026/PR_Jasson_Mohanty.jpeg",
+            image: "/2026/PR_Jasson_Mohanty.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/j_son.haze",
@@ -1944,7 +1944,7 @@ export const rosters = {
           {
             name: "Jyotsana Sharma",
             role: "Member",
-            image: "/2026/PR_Jyotsana_Sharma.jpeg",
+            image: "/2026/PR_Jyotsana_Sharma.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/jyotsana-sharma-272b8931a",
@@ -1954,7 +1954,7 @@ export const rosters = {
           {
             name: "Shreyan Pradhan",
             role: "Member",
-            image: "/2026/PR_Shreyan_Pradhan.jpeg",
+            image: "/2026/PR_Shreyan_Pradhan.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/shreyan_5124",
@@ -1965,7 +1965,7 @@ export const rosters = {
           {
             name: "Manya Malik",
             role: "Member",
-            image: "/2026/PR_Manya_Malik.jpeg",
+            image: "/2026/PR_Manya_Malik.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/manya_malik",
@@ -1975,7 +1975,7 @@ export const rosters = {
           {
             name: "Shaswat Prasad",
             role: "Member",
-            image: "/2026/PR_Shaswat_Prasad.jpeg",
+            image: "/2026/PR_Shaswat_Prasad.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/shaswat.1303",
@@ -1986,7 +1986,7 @@ export const rosters = {
           {
             name: "Kritansh Patro",
             role: "Member",
-            image: "/2026/PR_Kritansh_Patro.jpeg",
+            image: "/2026/PR_Kritansh_Patro.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/kritansh_patro/",
@@ -1997,7 +1997,7 @@ export const rosters = {
           {
             name: "Shreyanjan Neogi",
             role: "Member",
-            image: "/2026/PR_Shreyanjan_Neogi.jpeg",
+            image: "/2026/PR_Shreyanjan_Neogi.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/shreyanjan1",
@@ -2014,7 +2014,7 @@ export const rosters = {
           {
             name: "Mayank Malik",
             role: "Lead",
-            image: "/2026/MKT_Mayank_Malik.jpeg",
+            image: "/2026/MKT_Mayank_Malik.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/mayank.19__",
@@ -2025,7 +2025,7 @@ export const rosters = {
           {
             name: "Sanket Gupta",
             role: "Co-lead",
-            image: "/2026/MKT_Sanket_Gupta.jpeg",
+            image: "/2026/MKT_Sanket_Gupta.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/sanket__214/",
@@ -2036,7 +2036,7 @@ export const rosters = {
           {
             name: "Navya Pathak",
             role: "Member",
-            image: "/2026/MKT_Navya_Pathak.jpeg",
+            image: "/2026/MKT_Navya_Pathak.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_navyapathak_",
@@ -2047,7 +2047,7 @@ export const rosters = {
           {
             name: "Aditya Ranjan Sahoo",
             role: "Member",
-            image: "/2026/MKT_Aditya_Ranjan_Sahoo.jpeg",
+            image: "/2026/MKT_Aditya_Ranjan_Sahoo.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/adi_tya_.17",
@@ -2058,7 +2058,7 @@ export const rosters = {
           {
             name: "Harsh Nandan Singh",
             role: "Member",
-            image: "/2026/MKT_Harsh_Nandan_Singh.jpeg",
+            image: "/2026/MKT_Harsh_Nandan_Singh.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/harsh-nandan-singh",
@@ -2067,7 +2067,7 @@ export const rosters = {
           {
             name: "Krish Kumar",
             role: "Member",
-            image: "/2026/MKT_Krish_Kumar.jpeg",
+            image: "/2026/MKT_Krish_Kumar.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/krish_kumar.05",
@@ -2078,7 +2078,7 @@ export const rosters = {
           {
             name: "Sambit Kumar Mohapatra",
             role: "Member",
-            image: "/2026/MKT_Sambit_Kumar_Mohapatra.jpeg",
+            image: "/2026/MKT_Sambit_Kumar_Mohapatra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/sammbit08",
@@ -2089,7 +2089,7 @@ export const rosters = {
           {
             name: "Arpita Rani Pradhan",
             role: "Member",
-            image: "/2026/MKT_Arpita_Rani_Pradhan.jpeg",
+            image: "/2026/MKT_Arpita_Rani_Pradhan.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/awwwrpi",
@@ -2099,7 +2099,7 @@ export const rosters = {
           {
             name: "Sachin Kumar Pathak",
             role: "Member",
-            image: "/2026/MKT_Sachin_Kumar_Pathak.jpeg",
+            image: "/2026/MKT_Sachin_Kumar_Pathak.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/sachinpathak.12",
@@ -2110,7 +2110,7 @@ export const rosters = {
           {
             name: "Nilofar Nadeem",
             role: "Member",
-            image: "/2026/MKT_Nilofar_Nadeem.jpeg",
+            image: "/2026/MKT_Nilofar_Nadeem.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/nilofar_nadeemm",
@@ -2120,7 +2120,7 @@ export const rosters = {
           {
             name: "Debasmita Maiti",
             role: "Member",
-            image: "/2026/MKT_Debasmita_Maiti.jpeg",
+            image: "/2026/MKT_Debasmita_Maiti.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/__.rupshaaa",
@@ -2131,7 +2131,7 @@ export const rosters = {
           {
             name: "Tanishk",
             role: "Member",
-            image: "/2026/MKT_Tanishk.jpeg",
+            image: "/2026/MKT_Tanishk.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/tanishkaggarwal4792",
@@ -2142,7 +2142,7 @@ export const rosters = {
           {
             name: "Siya Sagnika Sahoo",
             role: "Member",
-            image: "/2026/MKT_Siya_Sagnika_Sahoo.jpeg",
+            image: "/2026/MKT_Siya_Sagnika_Sahoo.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/shy_thoughts_shines",
@@ -2153,7 +2153,7 @@ export const rosters = {
           {
             name: "Ayush Kumar",
             role: "Member",
-            image: "/2026/MKT_Ayush_Kumar.jpeg",
+            image: "/2026/MKT_Ayush_Kumar.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ayushkumar__19",
@@ -2164,7 +2164,7 @@ export const rosters = {
           {
             name: "Arunav Kumar Singh",
             role: "Member",
-            image: "/2026/MKT_Arunav_Kumar_Singh.jpeg",
+            image: "/2026/MKT_Arunav_Kumar_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/arunav_02_07",
@@ -2174,7 +2174,7 @@ export const rosters = {
           {
             name: "Simran Samantra",
             role: "Member",
-            image: "/2026/MKT_Simran_Samantra.jpeg",
+            image: "/2026/MKT_Simran_Samantra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/simransamantra",
@@ -2185,7 +2185,7 @@ export const rosters = {
           {
             name: "Komal Singh",
             role: "Member",
-            image: "/2026/MKT_Komal_Singh.jpeg",
+            image: "/2026/MKT_Komal_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/wdym._.taken",
@@ -2196,7 +2196,7 @@ export const rosters = {
           {
             name: "Devansh Kumar Jaiswal",
             role: "Member",
-            image: "/2026/MKT_Devansh_Kumar_Jaiswal.jpeg",
+            image: "/2026/MKT_Devansh_Kumar_Jaiswal.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/devansh_25.jaiswal",
@@ -2207,7 +2207,7 @@ export const rosters = {
           {
             name: "Sayam Mukherjee",
             role: "Member",
-            image: "/2026/MKT_Sayam_Mukherjee.jpeg",
+            image: "/2026/MKT_Sayam_Mukherjee.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_.wrick._",
@@ -2217,7 +2217,7 @@ export const rosters = {
           {
             name: "Sounak Chowdhury",
             role: "Member",
-            image: "/2026/MKT_Sounak_Chowdhury.jpeg",
+            image: "/2026/MKT_Sounak_Chowdhury.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/sounak376",
@@ -2228,7 +2228,7 @@ export const rosters = {
           {
             name: "Aadya Jaiswal",
             role: "Member",
-            image: "/2026/MKT_Aadya_Jaiswal.jpeg",
+            image: "/2026/MKT_Aadya_Jaiswal.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/aadya_0626",
@@ -2238,7 +2238,7 @@ export const rosters = {
           {
             name: "Aarush Roy",
             role: "Member",
-            image: "/2026/MKT_Aarush_Roy.jpeg",
+            image: "/2026/MKT_Aarush_Roy.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/_iam_aarushroy_",
@@ -2255,7 +2255,7 @@ export const rosters = {
           {
             name: "Riya Rastogi",
             role: "Lead",
-            image: "/2026/ADMIN_Riya_Rastogi.jpeg",
+            image: "/2026/ADMIN_Riya_Rastogi.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/rasto_riya",
@@ -2266,7 +2266,7 @@ export const rosters = {
           {
             name: "P. Sai Teja",
             role: "Member",
-            image: "/2026/ADMIN_P_Sai_Teja.jpeg",
+            image: "/2026/ADMIN_P_Sai_Teja.webp",
             bio: "",
             social: {
               linkedin: "https://linkedin.com/in/p-sai-teja-b93a7030b",
@@ -2276,7 +2276,7 @@ export const rosters = {
           {
             name: "Ronit Chandra",
             role: "Member",
-            image: "/2026/ADMIN_Ronit_Chandra.jpeg",
+            image: "/2026/ADMIN_Ronit_Chandra.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/ronith-chandra-2016a2283/",
@@ -2286,7 +2286,7 @@ export const rosters = {
           {
             name: "Ishaan Sharma",
             role: "Member",
-            image: "/2026/ADMIN_Ishaan_Sharma.jpeg",
+            image: "/2026/ADMIN_Ishaan_Sharma.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ishaansharma27",
@@ -2297,7 +2297,7 @@ export const rosters = {
           {
             name: "Soumya Mohapatra",
             role: "Member",
-            image: "/2026/ADMIN_Soumya_Mohapatra.jpeg",
+            image: "/2026/ADMIN_Soumya_Mohapatra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/soumya_mohapatra1704",
@@ -2308,7 +2308,7 @@ export const rosters = {
           {
             name: "Rahil Khan",
             role: "Member",
-            image: "/2026/ADMIN_Rahil_Khan.jpeg",
+            image: "/2026/ADMIN_Rahil_Khan.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/rahil_khan_75",
@@ -2318,7 +2318,7 @@ export const rosters = {
           {
             name: "Rishit Pathak",
             role: "Member",
-            image: "/2026/ADMIN_Rishit_Pathak.jpeg",
+            image: "/2026/ADMIN_Rishit_Pathak.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/rishit_1328",
@@ -2328,7 +2328,7 @@ export const rosters = {
           {
             name: "Priya Ranjan",
             role: "Member",
-            image: "/2026/ADMIN_Priya_Ranjan.jpeg",
+            image: "/2026/ADMIN_Priya_Ranjan.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/pri.y1306",
@@ -2339,7 +2339,7 @@ export const rosters = {
           {
             name: "Madhulika Dubey",
             role: "Member",
-            image: "/2026/ADMIN_Madhulika_Dubey.jpeg",
+            image: "/2026/ADMIN_Madhulika_Dubey.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/madhu.lika_03",
@@ -2350,7 +2350,7 @@ export const rosters = {
           {
             name: "Tanmay",
             role: "Member",
-            image: "/2026/ADMIN_Tanmay.jpeg",
+            image: "/2026/ADMIN_Tanmay.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/urbanexplorer1207",
@@ -2361,7 +2361,7 @@ export const rosters = {
           {
             name: "Sankalp Kumar Singh",
             role: "Member",
-            image: "/2026/ADMIN_Sankalp_Kumar_Singh.jpeg",
+            image: "/2026/ADMIN_Sankalp_Kumar_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ronith.chandra",
@@ -2372,7 +2372,7 @@ export const rosters = {
           {
             name: "Siddharth Kumar Singh",
             role: "Member",
-            image: "/2026/ADMIN_Siddharth_Kumar_Singh.jpeg",
+            image: "/2026/ADMIN_Siddharth_Kumar_Singh.webp",
             bio: "",
             social: {
               linkedin: "https://www.linkedin.com/in/siddharth-kumar-singh-ab563a379",
@@ -2388,7 +2388,7 @@ export const rosters = {
           {
             name: "Priyansh Mishra",
             role: "Lead",
-            image: "/2026/SOCIALS_Priyansh_Mishra.jpeg",
+            image: "/2026/SOCIALS_Priyansh_Mishra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/priyanshmishra_",
@@ -2399,7 +2399,7 @@ export const rosters = {
           {
             name: "Ishan Singh",
             role: "Member",
-            image: "/2026/SOCIALS_Ishan_Singh.jpeg",
+            image: "/2026/SOCIALS_Ishan_Singh.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/ishan.sngh",
@@ -2410,7 +2410,7 @@ export const rosters = {
           {
             name: "Astik Mohapatra",
             role: "Member",
-            image: "/2026/SOCIALS_Astik_Mohapatra.jpeg",
+            image: "/2026/SOCIALS_Astik_Mohapatra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/astiks__",
@@ -2421,7 +2421,7 @@ export const rosters = {
           {
             name: "Mayank Kumar",
             role: "Member",
-            image: "/2026/SOCIALS_Mayank_Kumar.jpeg",
+            image: "/2026/SOCIALS_Mayank_Kumar.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/mayankk13_",
@@ -2432,7 +2432,7 @@ export const rosters = {
           {
             name: "Trisha",
             role: "Member",
-            image: "/2026/SOCIALS_Trisha.jpeg",
+            image: "/2026/SOCIALS_Trisha.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/trisha_09",
@@ -2443,7 +2443,7 @@ export const rosters = {
           {
             name: "Anubhav Mishra",
             role: "Member",
-            image: "/2026/SOCIALS_Anubhav_Mishra.jpeg",
+            image: "/2026/SOCIALS_Anubhav_Mishra.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/anubhavmishra1412",
@@ -2454,7 +2454,7 @@ export const rosters = {
           {
             name: "Anand",
             role: "Member",
-            image: "/2026/SOCIALS_Anand.jpeg",
+            image: "/2026/SOCIALS_Anand.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/anandk0_0",
@@ -2465,7 +2465,7 @@ export const rosters = {
           {
             name: "Vidya Verma",
             role: "Member",
-            image: "/2026/SOCIALS_Vidya_Verma.jpeg",
+            image: "/2026/SOCIALS_Vidya_Verma.webp",
             bio: "",
             social: {
               instagram: "https://www.instagram.com/vidya2silly",

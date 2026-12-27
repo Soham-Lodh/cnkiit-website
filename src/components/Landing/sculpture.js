@@ -14,6 +14,9 @@ const crests = {
   FaBullhorn: "M52 43 100 60 148 43 131 63 100 70 69 63Z M72 69 100 77 128 69 100 91Z",
   FaUserShield: "M64 49 84 60 100 28 116 60 136 49 123 80 77 80Z",
   FaHashtag: "M72 35Q130 67 121 83L91 79Z M132 33 114 69 101 52Z M59 59 96 72 85 86Z",
+  FaCloud: "M62 80Q42 80 42 62Q42 44 62 44Q68 26 90 28Q108 20 120 38Q146 36 148 60Q164 64 160 80Z M100 48 112 64 100 82 88 64Z",
+  FaPenNib: "M100 24 126 58 108 90 100 76 92 90 74 58Z M100 46V72 M74 100H126V108H74Z M86 120H114V128H86Z",
+  shuriken: "M100 24 112 70 158 56 126 90 152 138 106 114 100 168 88 116 46 136 78 96 40 54 92 72Z M100 78 116 96 100 116 84 96Z",
 };
 const hood =
   "M100 10Q52 11 29 63L16 104 40 151 62 166 29 103Q53 38 100 19Q147 38 171 103L138 166 160 151 184 104 171 63Q148 11 100 10 M36 96Q49 68 63 64L55 79 92 96 39 106Z M164 96Q151 68 137 64L145 79 108 96 161 106Z M45 113 94 127 74 127 56 121 85 147 48 131Z M155 113 106 127 126 127 144 121 115 147 152 131Z M100 119 146 139 130 166 100 192 70 166 54 139Z M100 130 69 143 94 177Z M106 137 128 147 107 174Z";
@@ -23,7 +26,7 @@ function sampleMask(icon, target) {
   const ctx = canvas.getContext("2d");
   ctx.scale(1.2, 1.2);
   ctx.fill(new Path2D(hood), "evenodd");
-  ctx.fill(new Path2D(crests[icon] || crests.FaRobot), "evenodd");
+  ctx.fill(new Path2D(crests[icon] || crests.shuriken), "evenodd");
   const data = ctx.getImageData(0, 0, 240, 240).data;
   const lit = [];
   for (let i = 3; i < data.length; i += 4) if (data[i] > 115) lit.push((i - 3) / 4);

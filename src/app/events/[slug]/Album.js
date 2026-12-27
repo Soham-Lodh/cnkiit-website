@@ -1,6 +1,6 @@
 "use client";
 import Media from "@/components/chapter/Media";
-import { Playback, useCycle } from "@/components/useCycle";
+import { useCycle } from "@/components/useCycle";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 export default function Album({ name, images }) {
@@ -65,8 +65,8 @@ export default function Album({ name, images }) {
             <button className="circle" aria-label="Previous image" onClick={() => step(-1)}>
               <ArrowLeft />
             </button>
-            <Playback cycle={cycle} label="album" />
-            <span aria-live={cycle.paused ? "polite" : "off"}>
+
+            <span aria-live={cycle.reduced ? "polite" : "off"}>
               {current + 1} / {images.length}
             </span>
             <button className="circle" aria-label="Next image" onClick={() => step(1)}>

@@ -1,12 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
 import { autoplayMs } from "@/content/site";
 
 // One timeout per visible sequence. Never accumulate missed steps while hidden.
 export function useCycle(ref, advance, enabled = true) {
   const callback = useRef(advance);
-  const [paused, pause] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -32,7 +30,7 @@ export function useCycle(ref, advance, enabled = true) {
         !document.querySelector(".pendingRoute");
       setVisible(show);
       setReduced(motion.matches);
-      if (show && !motion.matches && !paused && !held)
+      if (show && !motion.matches && !held)
         timer = setTimeout(() => {
           callback.current();
           refresh();
@@ -77,21 +75,6 @@ export function useCycle(ref, advance, enabled = true) {
       dialogs.disconnect();
       visibility.disconnect();
     };
-  }, [ref, enabled, paused]);
-  return { visible, paused, reduced, pause };
-}
-
-export function Playback({ cycle, label }) {
-  if (cycle.reduced) return null;
-  const Icon = cycle.paused ? Play : Pause;
-  return (
-    <button
-      type="button"
-      className="playback"
-      aria-label={(cycle.paused ? "Resume " : "Pause ") + label}
-      onClick={() => cycle.pause(!cycle.paused)}
-    >
-      <Icon size={16} fill="currentColor" />
-    </button>
-  );
+  }, [ref, enabled]);
+  return { visible, reduced };
 }

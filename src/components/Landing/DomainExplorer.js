@@ -5,7 +5,7 @@ import Link from "@/components/ChapterLink";
 import { Label } from "../chapter/Brand";
 import { sculpture } from "./sculpture";
 import { pages, copy, domains as teams } from "@/content/site";
-import { useCycle, Playback } from "../useCycle";
+import { useCycle } from "../useCycle";
 
 const numeral = (n) => String(n).padStart(2, "0");
 
@@ -18,17 +18,40 @@ export default function DomainExplorer() {
     start = useRef(null);
   const cycle = useCycle(root, () => change(1), teams.length > 1);
   const [twist, setTwist] = useState(0),
-    [size, setSize] = useState(1);
+    [size, setSize] = useState(1),
+    [armed, setArmed] = useState(false);
+  // Building the particle emblem reads pixels back from a canvas. Wait until
+  // the explorer is near the viewport so the first load stays light.
   useEffect(() => {
-    if (!screen.current) return;
+    const node = root.current;
+    if (!node || armed) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        setArmed(true);
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [armed]);
+  useEffect(() => {
+    if (!armed || !screen.current) return;
     const view = sculpture(screen.current);
     scene.current = view;
-    return () => view.dispose();
-  }, []);
+    return () => {
+      view.dispose();
+      scene.current = null;
+    };
+  }, [armed]);
   useEffect(() => {
-    if (team) scene.current.set(team.icon);
-  }, [team]);
-  useEffect(() => scene.current?.enable(cycle.visible || teams.length === 1), [cycle.visible]);
+    if (armed && team) scene.current?.set(team.icon);
+  }, [team, armed]);
+  useEffect(
+    () => scene.current?.enable(cycle.visible || teams.length === 1),
+    [cycle.visible, armed],
+  );
   useEffect(() => scene.current?.adjust(twist, size), [twist, size]);
   if (!team) return null;
   function change(step) {
@@ -114,7 +137,7 @@ export default function DomainExplorer() {
           <Label>
             {copy.domainLabel} &nbsp; {numeral(index + 1)} / {numeral(teams.length)}
           </Label>
-          <div aria-live={cycle.paused || cycle.reduced ? "polite" : "off"} aria-atomic="true">
+          <div aria-live={cycle.reduced ? "polite" : "off"} aria-atomic="true">
             <div className="selectedTeam" key={team.title}>
               <h2>{team.title}</h2>
               <p className="intro">{team.description}</p>
@@ -127,7 +150,7 @@ export default function DomainExplorer() {
             </div>
           </div>
           <div className="controls">
-            <Playback cycle={cycle} label="domain rotation" />
+
             <div className="indexes">
               {teams.map(({ title }, i) => (
                 <button

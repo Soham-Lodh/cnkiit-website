@@ -4,7 +4,7 @@ export function mountReveal(track, onOpen) {
   const hero = track.firstElementChild,
     figure = hero.querySelector(".landscape");
   const art = hero.querySelector(".hiddenNinja"),
-    hover = hero.querySelector(".hoverScene"),
+    hover = art,
     canvas = hero.querySelector("canvas"),
     ctx = canvas.getContext("2d");
   const dot = hero.querySelector(".brushCursor");
@@ -57,7 +57,7 @@ export function mountReveal(track, onOpen) {
     }
     addStamp(x, y, now);
     last = { x, y };
-    const held = y > 0 && y < H && x > 0.21 * W && x < 0.79 * W;
+    const held = false;
     hero.classList.toggle("hoveredScene", held);
   }
   function trail(c, now) {
@@ -116,15 +116,12 @@ export function mountReveal(track, onOpen) {
       ctx.drawImage(art, ...dest);
       ctx.restore();
     }
-    if (stamps.length && hover.naturalWidth) {
+    if (stamps.length && dest) {
       ctx.beginPath();
       trail(ctx, now);
       ctx.save();
       ctx.clip();
-      const scale = Math.max(W / hover.naturalWidth, H / hover.naturalHeight);
-      const w = hover.naturalWidth * scale,
-        h = hover.naturalHeight * scale;
-      ctx.drawImage(hover, (W - w) / 2, (H - h) / 2, w, h);
+      ctx.drawImage(hover, ...dest);
       ctx.restore();
       if (stamps.length) schedule();
     }
@@ -156,7 +153,12 @@ export function mountReveal(track, onOpen) {
     ratio = Math.min(devicePixelRatio, 2, Math.sqrt(4000000 / (W * H)));
     canvas.width = Math.round(W * ratio);
     canvas.height = Math.round(H * ratio);
-    if (art.naturalWidth) dest = [0, 0, W, H];
+    if (art.naturalWidth) {
+      const fit = Math.max(W / art.naturalWidth, H / art.naturalHeight),
+        aw = art.naturalWidth * fit,
+        ah = art.naturalHeight * fit;
+      dest = [(W - aw) / 2, H - ah, aw, ah];
+    }
     leave();
     stamps = [];
 

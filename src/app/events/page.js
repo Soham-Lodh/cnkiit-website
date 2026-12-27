@@ -7,7 +7,7 @@ export default function Events() {
   return (
     <div className="wrap page archive">
       <PageHeading page={pages.events} />
-      <EventCards />
+      <EventCards headingLevel="h2" />
     </div>
   );
 }

@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 
 test("brush paints a fading trail and scroll fully reveals the ninja", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".waitingHero")).toBeHidden();
+  await expect(page.locator(".hero")).toBeVisible();
   await expect(page.locator("h1")).toHaveText(/coding ninjas\s*kiit chapter/i);
   await expect(page.locator(".hero canvas")).toHaveCount(1);
   const sample = () =>
@@ -16,8 +16,8 @@ test("brush paints a fading trail and scroll fully reveals the ninja", async ({ 
   await page.mouse.move(box.x + box.width / 2, y, { steps: 5 });
   await expect.poll(sample).toBe(255);
   await expect.poll(sample).toBe(0);
-  await expect(page.locator(".hoverScene")).toHaveAttribute("src", "/vermilion.webp");
-  await expect(page.locator(".hoverScene")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".hiddenNinja")).toHaveAttribute("src", /vermilion\.webp/);
+  await expect(page.locator(".hoverScene")).toHaveCount(0);
   await page.mouse.wheel(0, 500);
   await expect(page.getByRole("button", { name: "Show title" })).toBeVisible();
   await expect.poll(sample).toBe(255);
@@ -135,9 +135,10 @@ test.describe("touch motion preferences", () => {
         }
         return false;
       });
-    await expect(page.locator(".hoverScene")).toHaveCSS("opacity", "1", { timeout: 7800 });
+    await page.waitForTimeout(5600);
+    await expect(page.locator(".hoverScene")).toHaveCount(0);
+    await expect.poll(painted).toBe(false);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(page.locator(".hoverScene")).toHaveCSS("opacity", "0");
     await expect.poll(painted, { timeout: 750 }).toBe(false);
     await page.getByRole("button", { name: "Reveal ninja" }).tap();
     await expect.poll(painted).toBe(true);
@@ -209,15 +210,14 @@ test("only a visible gallery advances and manual input restarts the five seconds
   await gallery.getByRole("button", { name: "Next photo" }).click();
   await page.clock.fastForward(3500);
   await expect(position).toHaveText("03 / 04");
-  await gallery.getByRole("button", { name: "Pause chapter photos" }).click();
-  await page.clock.fastForward(6000);
-  await expect(position).toHaveText("03 / 04");
-  await gallery.getByRole("button", { name: "Resume chapter photos" }).click();
+  await expect(gallery.getByRole("button", { name: /Pause|Resume/ })).toHaveCount(0);
+  await page.clock.fastForward(5100);
+  await expect(position).toHaveText("04 / 04");
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await expect(gallery).not.toBeInViewport();
   await page.waitForTimeout(200);
   await page.clock.fastForward(6000);
-  await expect(position).toHaveText("03 / 04");
+  await expect(position).toHaveText("04 / 04");
 });
 test("mentor and leadership have separate profiles before the domain books", async ({ page }) => {
   await page.goto("/members");

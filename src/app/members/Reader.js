@@ -1,6 +1,6 @@
 "use client";
 import Media from "@/components/chapter/Media";
-import { useCycle, Playback } from "@/components/useCycle";
+import { useCycle } from "@/components/useCycle";
 import { Socials } from "./People";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, X, PenLine } from "lucide-react";
@@ -129,7 +129,7 @@ export default function Reader({ book, member, team, year, origin, onClose }) {
     >
       <div className="bookBar">
         <h2>{team.title}</h2>
-        {count > step && <Playback cycle={cycle} label="page turns" />}
+
         <button className="circle" aria-label="Close book" onClick={onClose}>
           <X />
         </button>

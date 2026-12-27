@@ -35,9 +35,8 @@ export default function HeroSection() {
   const track = useRef(null);
   const [ready, setReady] = useState(false),
     [open, setOpen] = useState(false);
-  const [idle, setIdle] = useState(false);
   const stage = useRef(null);
-  const cycle = useCycle(stage, () => setIdle((prev) => !open && !prev), ready);
+  const cycle = useCycle(stage, () => {}, ready);
   useEffect(() => mountReveal(track.current, setOpen), []);
   function toggle() {
     const el = track.current;
@@ -50,11 +49,7 @@ export default function HeroSection() {
     <section className="revealTrack" ref={track} aria-labelledby="site-title">
       <div
         ref={stage}
-        className={
-          "hero" +
-          (idle && cycle.visible && !cycle.reduced ? " idleScene" : "") +
-          (ready ? "" : " waitingHero")
-        }
+        className="hero"
         data-active={cycle.visible}
       >
         <h1 id="site-title">
@@ -67,13 +62,21 @@ export default function HeroSection() {
             src={brand.backdrop}
             alt=""
             priority
-            unoptimized
+            fetchPriority="high"
             fill
+            sizes="(max-width: 760px) 100vw, 70vw"
             onLoad={() => setReady(true)}
             onError={() => setReady(true)}
           />
-          <Image className="hiddenNinja" src={brand.ninja} alt="" priority unoptimized fill />
-          <Image className="hoverScene" src={brand.hover} alt="" priority unoptimized fill />
+          <Image
+            className="hiddenNinja"
+            src={brand.hover}
+            alt=""
+            loading="eager"
+            fetchPriority="low"
+            fill
+            sizes="(max-width: 760px) 100vw, 70vw"
+          />
           <canvas aria-hidden="true" />
         </div>
         <div className="embers" aria-hidden="true">

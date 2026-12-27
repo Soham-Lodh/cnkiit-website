@@ -16,7 +16,7 @@ function Cover({ images }) {
     </span>
   );
 }
-export default function EventCards({ items = events }) {
+export default function EventCards({ items = events, headingLevel: Heading = "h3" }) {
   return (
     <div className="posters">
       {items.map(({ name, images }, i) => (
@@ -35,7 +35,7 @@ export default function EventCards({ items = events }) {
               <ArrowUpRight aria-hidden="true" />
             </span>
           </span>
-          <h3>{name}</h3>
+          <Heading>{name}</Heading>
         </Link>
       ))}
     </div>

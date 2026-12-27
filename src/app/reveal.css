@@ -108,7 +108,6 @@
     linear-gradient(#000 70%, transparent 100%),
     linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
   mask-composite: intersect;
-  animation: develop 1s var(--ease) both;
 }
 @keyframes develop {
   from {
@@ -119,7 +118,7 @@
   }
 }
 .landscape img {
-  object-fit: fill;
+  object-fit: cover;
 }
 .hiddenNinja {
   opacity: 0;
@@ -358,23 +357,6 @@
     height: 140svh;
   }
 }
-.landscape .hoverScene {
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.65s;
-  mask-image: linear-gradient(transparent, #000 9%);
-}
-.hero:not(.scrollingScene):is(.idleScene, .hoveredScene) .hoverScene {
-  opacity: 1;
-  transition-delay: 0.22s;
-}
 .hero[data-active="false"] .embers i {
   animation-play-state: paused;
-}
-.waitingHero .landscape {
-  background: linear-gradient(100deg, #111 20%, #242424 50%, #111 80%) 110% 0/240% 100%;
-  animation: shimmer 1.55s linear infinite;
-}
-.waitingHero .landscape img {
-  opacity: 0 !important;
 }

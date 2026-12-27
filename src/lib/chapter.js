@@ -11,7 +11,21 @@ export function pageMeta(title, path, description, image = brand.ninja) {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title: title + " | " + fullName, description, url: path, images: [image] },
+    openGraph: {
+      title: title + " | " + fullName,
+      description,
+      url: path,
+      siteName: fullName,
+      locale: "en_IN",
+      type: "website",
+      images: [{ url: image, alt: title + " — " + fullName }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: title + " | " + fullName,
+      description,
+      images: [image],
+    },
   };
 }
 

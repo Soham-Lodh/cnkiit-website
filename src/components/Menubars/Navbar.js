@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "@/components/ChapterLink";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { motion, MotionConfig } from "motion/react";
 import { Brand } from "../chapter/Brand";
 import { navigation, pages } from "@/content/site";
 
@@ -50,19 +49,17 @@ export default function Navbar() {
         >
           {open ? <X /> : <Menu />}
         </button>
-        <MotionConfig reducedMotion="user">
           <nav id="primary" aria-label="Main" className={open ? "open" : ""}>
             {navigation.map(([href, label]) => {
               const active = path === href || path.startsWith(href + "/");
               return (
                 <Link key={href} href={href} aria-current={active ? "page" : undefined}>
                   {label}
-                  {active && <motion.i layoutId="current-page" transition={{ duration: 0.26 }} />}
+                  {active && <i />}
                 </Link>
               );
             })}
           </nav>
-        </MotionConfig>
         <Link href={pages.join.path} className="joinBtn btn">
           {pages.join.title} <ArrowUpRight />
         </Link>

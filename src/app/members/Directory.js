@@ -5,7 +5,7 @@ import { ArrowUpRight, BookOpen, Search } from "lucide-react";
 import { pages, copy, mentor, rosters, currentYear } from "@/content/site";
 import DomainIcon from "@/components/chapter/DomainIcon";
 import { Mentor, Leadership } from "./People";
-import { useCycle, Playback } from "@/components/useCycle";
+import { useCycle } from "@/components/useCycle";
 import Reader from "./Reader";
 import { Jacket, volume, binding } from "./Jacket";
 
@@ -99,7 +99,7 @@ export function PeopleDirectory({ domain, pending = false }) {
         <section className="domainShelf">
           <div className="shelfTitle">
             <h2>{copy.domains}</h2>
-            {shelf.length > 1 && <Playback cycle={cycle} label="book highlights" />}
+
           </div>
           <div
             ref={shelfRef}
