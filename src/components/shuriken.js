@@ -1,280 +1,172 @@
-// Orthographic projection with a changing camera distance. Rotate the blade
-// in its own plane first, then roll the entire weapon to expose its spine.
-const clamp = (v) => Math.max(0, Math.min(1, v));
+const clamp = (v) => Math.min(1, Math.max(0, v));
 function ease(t, a, b) {
-  const u = clamp((t - a) / (b - a));
-  return u * u * (3 - 2 * u);
+  const k = clamp((t - a) / (b - a));
+  return k * k * (3 - 2 * k);
 }
-const tau = Math.PI * 2;
+// Four swept cutting edges. The longer leading tip points right at rest.
+const tips = [
+  [0, -1],
+  [1.42, 0],
+  [0, 1],
+  [-0.97, 0],
+];
+const edges = tips.map(([x, y], i) => {
+  const [u, v] = tips[(i + 1) % 4];
+  return Array.from({ length: 33 }, (_, j) => {
+    const a = j / 32,
+      b = 1 - a;
+    return [
+      x * b * b + u * a * a + 0.23 * a * b * (x + u),
+      y * b * b + v * a * a + 0.23 * a * b * (y + v),
+    ];
+  });
+});
+
 function weapon(ctx, t, w, h, title) {
-  const forward = ease(t, 1.42, 2.62),
-    roll = ease(t, 2.35, 3.38),
-    exit = ease(t, 4.67, 5.26);
-  const angle = -tau * 2.6 * (1 - clamp((t - 1.42) / 1.65)) ** 2 + exit * 2.4;
-  const pitch = ((0.3 * (1 - forward) + roll) * Math.PI) / 2 - exit * 1.5;
-  const co = Math.cos(pitch),
-    si = Math.sin(pitch),
-    cos = Math.cos(angle),
-    sin = Math.sin(angle);
+  const approach = ease(t, 1.42, 2.46),
+    turn = ease(t, 2.82, 3.85),
+    leave = ease(t, 4.8, 5.27);
+  const spin = -Math.PI * 5 * (1 - clamp((t - 1.42) / 1.16)) ** 2;
+  const pitch = (1 - approach) * 0.24 + turn * (Math.PI / 2) - leave * 1.15;
+  const cos = Math.cos(spin),
+    sin = Math.sin(spin),
+    c = Math.cos(pitch),
+    s = Math.sin(pitch);
   const size =
-    (0.05 + 0.95 * forward) *
-    ((1 - roll) * Math.min(w * 0.43, h * 0.402) + roll * Math.min(w * 0.755, h * 1.22, 800)) *
-    (1 + 0.6 * exit);
+    (0.055 + 0.945 * approach) *
+    ((1 - turn) * Math.min(w * 0.377, h * 0.428) + turn * Math.min(w * 0.535, h * 0.9, 800));
+  const hand = Math.min(w * 1.02, h * 0.88) * (1 - ease(t, 1.42, 1.91));
   ctx.save();
   ctx.translate(
-    w * (0.5 + exit * 1.55) - Math.min(w * 1.02, h * 0.88) * 0.128 * (1 - ease(t, 1.42, 1.91)),
-    h * (0.5 - 0.105 * Math.sin(forward * Math.PI) - exit * 0.43) -
-      Math.min(w * 1.02, h * 0.88) * 0.118 * (1 - ease(t, 1.42, 1.91)),
+    w * (0.5 + 1.53 * leave) - hand * 0.128 - size * 0.21 * approach,
+    h * (0.5 - 0.09 * Math.sin(Math.PI * approach) - 0.29 * leave) - hand * 0.118,
   );
-  ctx.rotate(-0.21 * exit);
+  ctx.rotate(-leave * 0.57);
   ctx.scale(size, size);
-  function point(x, y, z = 0) {
-    return [x * cos - y * sin, (x * sin + y * cos) * co - z * si];
-  }
-  function poly(pts, fill, line, width = 0.002) {
+  const project = ([x, y], z = 0) => [x * cos - y * sin, (x * sin + y * cos) * c - z * s];
+  function path(points, fill, stroke, line = 0.002) {
     ctx.beginPath();
-    pts.forEach((v, i) => (i ? ctx.lineTo(...point(...v)) : ctx.moveTo(...point(...v))));
+    for (const [x, y] of points) ctx.lineTo(x, y);
     ctx.closePath();
-    if (fill) {
-      ctx.fillStyle = fill;
-      ctx.fill();
-    }
-    if (line) {
-      ctx.lineWidth = width;
-      ctx.strokeStyle = line;
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = line;
       ctx.stroke();
     }
   }
   function metal(x, y, u, v, ...colors) {
     const g = ctx.createLinearGradient(x, y, u, v);
-    colors.forEach((s, i) => g.addColorStop(i / (colors.length - 1), s));
+    colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
     return g;
   }
-  const steel = metal(
-    -0.65,
-    -0.59,
-    0.56,
-    0.7,
-    "#444955",
-    "#faffff",
-    "#67737f",
-    "#171a21",
-    "#f1f7ff",
-    "#925034",
-    "#ffb573",
+  const shine = metal(
+    -0.6,
+    -0.6,
+    0.66,
+    0.65,
+    "#48505e",
+    "#fbfeff",
+    "#74808f",
+    "#23232c",
+    "#e8f4ff",
+    "#936040",
+    "#ffe6c4",
   );
-  const body = metal(
-    -0.34,
-    -0.56,
-    0.38,
-    0.87,
-    "#101319",
-    "#637381",
-    "#191f27",
-    "#070a0e",
-    "#534742",
-    "#17151a",
+  const iron = metal(
+    -0.18,
+    -0.75,
+    0.52,
+    0.86,
+    "#15171e",
+    "#536375",
+    "#202531",
+    "#090b12",
+    "#36363b",
+    "#101217",
   );
-  const fire = metal(-0.6, -0.6, 0.35, 0.65, "#fff3c2", "#cd4713", "#5f1f0a", "#ff5719", "#ffd19a");
-  function quarter(q, pts, z) {
-    return pts
-      .map(([x, y]) => [x, y, z])
-      .map(
-        ([x, y]) =>
-          [
-            [x, y, z],
-            [-y, x, z],
-            [-x, -y, z],
-            [y, -x, z],
-          ][q],
-      );
+
+  // Extrude the same outline. Taper both faces down to a sharp edge at the tips.
+  const thickness = ([x, y]) =>
+    0.115 *
+    (1 - Math.min(1, Math.max(Math.abs(y) * (1 - turn), x > 0 ? x / 1.42 : -x / 0.97)) ** 4);
+  const front = (p) => project(p, thickness(p)),
+    back = (p) => project(p, -thickness(p));
+  const side = metal(
+    0,
+    -0.116,
+    0,
+    0.116,
+    "#f6ffff",
+    "#555f6f",
+    "#14161f",
+    "#24252c",
+    "#08090d",
+    "#41251e",
+    "#ff893e",
+  );
+  const outline = edges.flat();
+  path(outline.map(back), iron, shine);
+  for (const i of [0, 3, 2, 1]) {
+    const edge = edges[i];
+    path([...edge.map(front), ...edge.map(back).reverse()], side, shine);
   }
-  // Separate sharpened bevels and recessed blade faces.
-  const outline = [
-    [0, -1],
-    [0.105, -0.57],
-    [0.205, -0.33],
-    [0.33, -0.205],
-    [0.57, -0.105],
-    [1, 0],
-  ];
-  for (let i = 0; i < 4; i++) {
-    const edge = quarter(i, outline, -0.038),
-      top = quarter(i, outline, 0.038);
-    for (const side of [edge, top])
-      for (const v of side) v[2] *= 1 - 0.98 * Math.max(Math.abs(v[0]), Math.abs(v[1]));
-    poly(
-      [...edge, ...top.slice().reverse()],
-      metal(0, -0.03, 0, 0.03, "#f5faff", "#6e7884", "#262630", "#ff7d32"),
-      "#a38372",
-    );
-  }
-  for (let i = 0; i < 4; i++) {
-    const face = (pts) =>
-      quarter(i, pts, 0.038).map(([x, y, z]) => [
-        x,
-        y,
-        z * (1 - 0.98 * Math.max(Math.abs(x), Math.abs(y))),
-      ]);
-    poly(face([[0, 0], ...outline]), body);
-    poly(
-      face([
-        [0, -1],
-        [0.105, -0.57],
-        [0.205, -0.33],
-        [0.33, -0.205],
-        [0.57, -0.105],
-        [1, 0],
-        [0.45, -0.052],
-        [0.285, -0.153],
-        [0.155, -0.29],
-        [0.055, -0.51],
-      ]),
-      steel,
-      "#ffffff85",
-    );
-    poly(
-      face([
-        [0, -0.99],
-        [0.05, -0.48],
-        [0.14, -0.285],
-        [0, -0.23],
-      ]),
-      "#0006",
-    );
-    poly(
-      face([
-        [0, -0.92],
-        [0, -0.24],
-        [0.018, -0.37],
-      ]),
-      steel,
-    );
-    poly(
-      face([
-        [0.036, -0.37],
-        [0.049, -0.32],
-        [0.109, -0.251],
-        [0.056, -0.27],
-      ]),
-      fire,
-    );
-    poly(
-      face([
-        [0.145, -0.145],
-        [0.194, -0.164],
-        [0.242, -0.24],
-        [0.167, -0.195],
-      ]),
-      fire,
-    );
-  }
-  function ring(r, z, color, n = 64) {
-    poly(
-      Array.from({ length: n }, (_, i) => [
-        r * Math.cos((tau * i) / n),
-        r * Math.sin((tau * i) / n),
-        z,
-      ]),
-      color,
-    );
-  }
-  ring(0.255, 0.04, steel, 8);
-  ring(0.24, 0.045, body, 8);
-  ring(0.199, 0.05, fire);
-  ring(0.19, 0.052, "#121317");
-  for (let i = 0; i < 48; i++) {
-    const a = (i * tau) / 48;
-    poly(
-      [0.15, i % 4 ? 0.162 : 0.18].map((r) => [r * Math.cos(a), r * Math.sin(a), 0.054]),
-      null,
-      steel,
-      0.005,
-    );
-  }
-  ring(0.129, 0.06, steel);
-  ring(0.105, 0.062, "#000");
-  // The raised metal spine, lettering and pins share one local plane.
-  if (roll > 0) {
+  // Bevels catch the light as each blade turns past the camera.
+  if (c > 0.05) {
     ctx.save();
-    ctx.globalAlpha = ease(roll, 0, 0.42);
-    ctx.transform(cos, sin * co, 0, si, 0, 0.23 * co);
-    const plate = [
-      [-0.59, 0],
-      [-0.48, -0.086],
-      [0.48, -0.086],
-      [0.59, 0],
-      [0.48, 0.086],
-      [-0.48, 0.086],
-    ];
-    ctx.beginPath();
-    plate.forEach(([x, y]) => ctx.lineTo(x, y));
-    ctx.closePath();
-    ctx.fillStyle = metal(
-      0,
-      -0.086,
-      0,
-      0.086,
-      "#f5faff",
-      "#56606d",
-      "#151920",
-      "#08090c",
-      "#14161b",
-      "#a6461c",
-      "#ffb877",
-    );
-    ctx.fill();
-    ctx.clip();
-    ctx.scale(0.965, 0.81);
-    ctx.beginPath();
-    plate.forEach(([x, y]) => ctx.lineTo(x, y));
-    ctx.closePath();
-    ctx.fillStyle = metal(
-      -0.43,
-      -0.13,
-      0.46,
-      0.14,
-      "#050507",
-      "#3a4047",
-      "#15171c",
-      "#08090d",
-      "#30221c",
-      "#0e0d0e",
-    );
-    ctx.fill();
-    for (let i = 0; i < 39; i++) {
-      ctx.fillStyle = i % 3 ? "#ffffff08" : "#0002";
-      ctx.fillRect(-0.59, -0.08 + i * 0.004, 1.2, 0.001);
+    ctx.globalAlpha = ease(c, 0.05, 0.22);
+    path(outline.map(front), iron);
+    for (const [i, edge] of edges.entries()) {
+      const inner = edge.map(([x, y], j) => {
+        const cut = 0.18 * Math.sin((Math.PI * j) / 32);
+        return front([x * (1 - cut), y * (1 - cut)]);
+      });
+      path([...edge.map(front), ...inner.reverse()], shine, i < 2 ? "#eff8ff" : "#ff8b49");
+      const tip = tips[i],
+        ridge = edge[10];
+      path([front(tip), front(ridge), front([0, 0])], "#06091236");
     }
-    ctx.strokeStyle = fire;
-    ctx.lineWidth = 0.002;
-    ctx.stroke();
-    for (const side of [-1, 1]) {
-      ctx.beginPath();
-      ctx.arc(side * 0.47, 0, 0.022, 0, tau);
-      ctx.fillStyle = steel;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(side * 0.47, 0, 0.013, 0, tau);
-      ctx.fillStyle = "#13151b";
-      ctx.fill();
-    }
-    ctx.scale(0.001, 0.001);
-    ctx.font = '800 78px "Manrope Variable", sans-serif';
+    ctx.restore();
+  }
+  // Engraved face monogram stays on the broad face as it turns away.
+  ctx.save();
+  ctx.transform(cos, sin * c, -sin, cos * c, 0, -0.144 * s);
+  ctx.globalAlpha = 1 - ease(turn, 0.44, 0.89);
+  ctx.scale(0.001, 0.001);
+  ctx.font = "400 298px Anton, Impact, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const initials = title
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
+  ctx.fillStyle = "#05060a";
+  ctx.fillText(initials, 16, 18);
+  ctx.fillStyle = metal(0, -124, 0, 135, "#ffe7bb", "#ff984d", "#ff591e", "#cb4319");
+  ctx.fillText(initials, 16, 9);
+  ctx.restore();
+  if (turn > 0.33) {
+    ctx.save();
+    ctx.globalAlpha = ease(turn, 0.67, 0.96) * (1 - ease(leave, 0.02, 0.45));
+    ctx.translate(0.2, c * 0.28);
+    ctx.scale(0.001, 0.001 * s);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
+    ctx.font = "400 128px Anton, Impact, sans-serif";
+    const label = title.toUpperCase();
     ctx.fillStyle = "#000";
-    ctx.fillText(title, 0, 6, 837);
-    ctx.fillStyle = metal(0, -31, 0, 34, "#ffca93", "#fffcf2", "#fff7e6", "#ffad6f");
-    ctx.fillText(title, 0, 1, 837);
-    const x = -880 + 1700 * ease(t, 3.15, 4.53);
-    ctx.fillStyle = metal(x - 135, 0, x + 135, 0, "#ffffff00", "#ffeca22e", "#ffffff00");
-    ctx.fillRect(-620, -100, 1240, 200);
+    ctx.fillText(label, 0, 13, 1370);
+    ctx.fillStyle = metal(0, -63, 0, 62, "#fff5db", "#ffffff", "#ffbc84");
+    ctx.fillText(label, 0, 5, 1370);
+    const x = -990 + 2100 * ease(t, 3.56, 4.79);
+    ctx.fillStyle = metal(x - 105, 0, x + 105, 0, "#ffffff00", "#ffce8c33", "#ffffff00");
+    ctx.fillRect(-790, -70, 1580, 150);
     ctx.restore();
   }
   ctx.restore();
 }
-
 // Two strides followed by a wind-up, release and follow-through.
 // Each cel is a distinct full-body pose, with the eyes registered at x=.54.
 export function playIntro(canvas, atlas, title, finish) {

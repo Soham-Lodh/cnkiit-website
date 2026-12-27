@@ -3,19 +3,18 @@ import { useEffect, useState, useRef } from "react";
 import { brand, fullName } from "@/content/site";
 import { playIntro } from "./shuriken";
 
-const key = "cn-star-v1";
 // Decide before the browser paints. The cover expires independently of hydration.
 const prime = `(() => {
-  if (location.pathname !== "/" || location.hash || scrollY ||
+  if (location.pathname !== "/" || location.hash ||
       matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  try { if (sessionStorage.getItem("${key}")) return; } catch {}
+
   const gate = document.currentScript;
   gate.dataset.start = performance.now();
   gate.runner = new Image();
   gate.runner.src = ${JSON.stringify(brand.stride)};
   const early = new AbortController();
   const skip = () => { delete gate.dataset.start; early.abort() };
-  for (const type of ["pointerdown", "keydown", "wheel", "scroll"])
+  for (const type of ["pointerdown", "keydown", "wheel", "touchstart"])
     window.addEventListener(type,skip,{passive:true,signal:early.signal});
   setTimeout(skip,1900);
 })();`;
@@ -28,34 +27,33 @@ export default function SiteIntro() {
   }, [show]);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    if (motion.matches || location.pathname !== "/" || location.hash || scrollY) return;
+    if (motion.matches || location.pathname !== "/" || location.hash) return;
     const start = document.getElementById("introGate")?.dataset.start;
     if (!start || performance.now() - Number(start) > 1800) return;
-    try {
-      if (sessionStorage.getItem(key)) return;
-    } catch {}
+
     const ctrl = new AbortController();
+    const gate = document.getElementById("introGate");
     const finish = () => {
+      delete gate.dataset.start;
       setShow(null);
       ctrl.abort();
     };
-    const image = document.getElementById("introGate").runner;
+    const image = gate.runner;
     if (!image) return;
     image
       .decode()
       .then(() => {
-        if (ctrl.signal.aborted || scrollY || performance.now() - Number(start) > 1800) return;
-        try {
-          sessionStorage.setItem(key, "1");
-        } catch {}
+        if (ctrl.signal.aborted || performance.now() - Number(start) > 1800) return;
+
         setShow({ image, finish });
       })
-      .catch(finish);
+      .catch(() => {
+        if (!ctrl.signal.aborted) finish();
+      });
     const timer = setTimeout(finish, 7400);
     for (const type of [
       "pointerdown",
       "keydown",
-      "scroll",
       "wheel",
       "touchstart",
       "pagehide",
