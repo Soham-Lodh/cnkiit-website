@@ -39,7 +39,7 @@ test("brush paints a fading trail and scroll fully reveals the ninja", async ({ 
   await expect.poll(async () => (await read()).lower[3]).toBe(255);
   expect((await read()).upper[3]).toBe(0);
   await page.evaluate(() => scrollTo({ top: 500, behavior: "instant" }));
-  await expect(page.getByRole("button", { name: "Show title" })).toBeVisible();
+  await expect(page.locator(".hero :is(time, button, a)")).toHaveCount(0);
   await expect.poll(sample).toBe(255);
   const full = await read();
   expect(full.center).toEqual(brush.center);
@@ -148,7 +148,7 @@ test("narrow screens have no horizontal overflow", async ({ page }) => {
 test.describe("touch motion preferences", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
-  test("switching to reduced motion stops the idle brush and keeps tap reveal", async ({
+  test("switching to reduced motion stops the idle brush and keeps scroll reveal", async ({
     page,
   }) => {
     await page.goto("/");
@@ -164,9 +164,9 @@ test.describe("touch motion preferences", () => {
     await expect.poll(painted, { timeout: 5500 }).toBe(true);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect.poll(painted, { timeout: 750 }).toBe(false);
-    await page.getByRole("button", { name: "Reveal ninja" }).tap();
+    await page.evaluate(() => scrollTo({ top: 300, behavior: "instant" }));
     await expect.poll(painted).toBe(true);
-    await page.getByRole("button", { name: "Show title" }).tap();
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await expect.poll(painted).toBe(false);
   });
 });
@@ -197,13 +197,9 @@ test("the domain explorer rotates on drag and opens the selected team's book", a
   await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.4, { steps: 6 });
   await page.mouse.up();
   await expect.poll(sample).not.toEqual(before);
-  await area.getByText("Tune particles").click();
-  const twist = area.getByRole("slider", { name: "Twist" });
-  await twist.press("ArrowRight");
-  await expect(twist).toHaveValue("0.1");
+  await expect(area.getByText(/Tune particles|Hover or drag/)).toHaveCount(0);
+  await expect(area.getByRole("slider")).toHaveCount(0);
   await expect(area.getByRole("heading")).toHaveText("Web Development");
-  await area.getByRole("button", { name: "Reset particles" }).click();
-  await expect(twist).toHaveValue("0");
   await area.getByRole("button", { name: "AI / Machine Learning" }).click();
   await expect(area.getByRole("heading")).toHaveText("AI / Machine Learning");
   await page.keyboard.press("ArrowLeft");
@@ -339,4 +335,63 @@ test("mouse click throws sparks and the trail clears when idle", async ({ page }
   await page.mouse.click(640, 470);
   await expect.poll(painted).toBe(true);
   await expect.poll(painted).toBe(false);
+});
+
+test("each domain's particle silhouette follows its selector artwork", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const area = page.locator("#domains");
+  const controls = area.locator(".indexes button");
+  await area.scrollIntoViewIfNeeded();
+  const count = await controls.count();
+  expect(count).toBeGreaterThan(1);
+  for (let i = 0; i < count; i++) {
+    const button = controls.nth(i);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    // Compare against the selected SVG with room for perspective and spark size.
+    const coverage = () =>
+      area.evaluate((el) => {
+        const canvas = el.querySelector("canvas");
+        const path = el.querySelector('[aria-pressed="true"] path[transform]');
+        const stencil = document.createElement("canvas");
+        const size = (stencil.width = stencil.height = 200);
+        const ink = stencil.getContext("2d");
+        ink.translate(size / 2, size / 2);
+        ink.scale((size * 0.86) / 76, (size * 0.86) / 76);
+        ink.translate(-32, -32);
+        const shape = new Path2D(path.getAttribute("d"));
+        ink.fill(shape, path.getAttribute("fill-rule"));
+        ink.lineWidth = 3;
+        ink.stroke(shape);
+        const mask = ink.getImageData(0, 0, size, size).data;
+        ink.resetTransform();
+        ink.clearRect(0, 0, size, size);
+        ink.drawImage(canvas, 0, 0, size, size);
+        const sparks = ink.getImageData(0, 0, size, size).data;
+        let total = 0,
+          inside = 0;
+        for (let j = 0; j < mask.length; j += 4) {
+          total += sparks[j];
+          if (mask[j + 3]) inside += sparks[j];
+        }
+        return total ? inside / total : 0;
+      });
+    await expect.poll(coverage).toBeGreaterThan(0.7);
+  }
+});
+
+test("a fast mouse sweep keeps the trail near the pointer", async ({ page }) => {
+  await page.goto("/about");
+  const canvas = page.locator(".cursorTrail");
+  await expect.poll(() => canvas.evaluate((c) => c.width)).toBeGreaterThan(640);
+  await page.mouse.move(100, 350);
+  await page.mouse.move(960, 350);
+  const lit = () =>
+    canvas.evaluate((el) => {
+      const ctx = el.getContext("2d");
+      const visible = (x, w) => ctx.getImageData(x, 330, w, 40).data.some((n) => n > 0);
+      return [visible(80, 610), visible(880, 90)];
+    });
+  await expect.poll(lit).toEqual([false, true]);
 });

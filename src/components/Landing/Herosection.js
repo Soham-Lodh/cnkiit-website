@@ -1,49 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Scan, Globe2 } from "lucide-react";
-import { brand, copy, pages } from "@/content/site";
-import ShinyButton from "@/components/ui/ShinyButton";
-import { TacticalButton } from "@/components/ui/Buttons";
-
+import { brand } from "@/content/site";
 import Wordmark from "../chapter/Wordmark";
 import { mountReveal } from "./reveal";
 
-function CampusTime({ visible }) {
-  const time = useRef(null);
-  useEffect(() => {
-    if (!visible) return;
-    const clock = new Intl.DateTimeFormat("en-GB", {
-      timeZone: brand.timeZone,
-      timeStyle: "medium",
-    });
-    const tick = () => {
-      if (time.current) time.current.textContent = clock.format(new Date());
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, [visible]);
-  return (
-    <span className="campus">
-      <Globe2 size={15} />
-      {brand.location.split(",")[0]} <time ref={time} /> {brand.timeLabel}
-    </span>
-  );
-}
-
 export default function HeroSection() {
   const track = useRef(null);
-  const [visible, setVisible] = useState(false),
-    [open, setOpen] = useState(false);
-  useEffect(() => mountReveal(track.current, setOpen, setVisible), []);
-  function toggle() {
-    const el = track.current;
-    const top = window.scrollY + el.getBoundingClientRect().top;
-    window.scrollTo({
-      top: top + (open ? 0 : el.offsetHeight - el.firstElementChild.offsetHeight),
-    });
-  }
+  const [visible, setVisible] = useState(false);
+  useEffect(() => mountReveal(track.current, setVisible), []);
   return (
     <section className="revealTrack" ref={track} aria-labelledby="site-title">
       <div className="hero" data-active={visible}>
@@ -88,33 +53,6 @@ export default function HeroSection() {
           ))}
         </div>
         <i className="brushCursor" aria-hidden="true" />
-        <div className="heroTools wrap">
-          <div className="readout">
-            <CampusTime visible={visible} />
-            <TacticalButton onClick={toggle} className="brushHint">
-              <Scan size={16} />
-              {open ? (
-                "Show title"
-              ) : (
-                <>
-                  <span className="mouseHint">Move to reveal</span>
-                  <span className="touchHint">Drag to reveal</span>
-                  <span className="stillHint">Reveal ninja</span>
-                </>
-              )}
-            </TacticalButton>
-          </div>
-
-          <ShinyButton
-            href={pages.events.path}
-            label={copy.explore}
-            icon={<ArrowUpRight />}
-            cornerRadius={14}
-            fillColor="#090807"
-            accentColor="#ff5f00"
-            accentSoftColor="#ffa266"
-          />
-        </div>
       </div>
     </section>
   );

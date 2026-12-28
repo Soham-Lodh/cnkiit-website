@@ -16,8 +16,6 @@ export const brand = {
   ninja: "/hero/vermilion.webp",
   stride: "/hero/stride.webp",
   steel: "/hero/steel.webp",
-  timeZone: "Asia/Kolkata",
-  timeLabel: "IST",
   banner: "/hero/shinobi.webp",
   description:
     "Meet the students behind Coding Ninjas KIIT Chapter in Bhubaneswar. Explore events, project teams and recruitment.",
@@ -113,7 +111,6 @@ export const copy = {
   allEvents: "All events",
   eventsHeading: ["Our", "events."],
   highlights: "Chapter highlights",
-  explore: "Explore events",
   pickTeam: "Pick a team to meet its leads and members.",
   recruitmentHeading: ["Find your", "team."],
   recruitmentLabel: "Join the chapter",

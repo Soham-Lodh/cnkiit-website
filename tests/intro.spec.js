@@ -65,3 +65,23 @@ test("without WebGL the steel face still shows the chapter name and exits", asyn
     .toBe(true);
   await expect(intro).toHaveCount(0, { timeout: 5000 });
 });
+
+test("the runner advances through release without restarting the stride", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.poses = [];
+    const draw = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = function (image, ...args) {
+      // Record the dominant pose in each blended frame, independent of display Hz.
+      if (image.src?.endsWith("/hero/stride.webp") && this.globalAlpha >= 0.5) {
+        const cell = image.width / 8;
+        window.poses.push(Math.floor(args[1] / cell) * 8 + Math.floor(args[0] / cell));
+      }
+      return draw.call(this, image, ...args);
+    };
+  });
+  await page.goto("/");
+  await expect.poll(() => page.evaluate(() => window.poses.at(-1) ?? -1)).toBeGreaterThan(54);
+  const poses = await page.evaluate(() => window.poses);
+  expect(poses[0]).toBe(0);
+  expect(poses).toEqual([...poses].sort((a, b) => a - b));
+});
