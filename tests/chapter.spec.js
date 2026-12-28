@@ -386,3 +386,16 @@ test("a fast mouse sweep keeps the trail near the pointer", async ({ page }) => 
     });
   await expect.poll(lit).toEqual([false, true]);
 });
+
+test("chapter and next-step links lead to useful destinations", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.locator("#chapter").getByRole("link", { name: /Explore past events/ }).click();
+  await expect(page).toHaveURL(/\/events$/);
+  await page.locator(".footCta").getByRole("link", { name: /Meet the team/ }).click();
+  await expect(page).toHaveURL(/\/members$/);
+  await page.goto("/join");
+  await expect(page.locator(".pathBlock .textLink")).toHaveAttribute("href", "/events");
+  await expect(page.locator(".joinBtn")).toHaveAttribute("href", "/contact");
+  await expect(page.locator(".footCta a").first()).toHaveAttribute("href", "/contact");
+});

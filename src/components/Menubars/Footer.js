@@ -1,3 +1,5 @@
+"use client";
+import { usePathname } from "next/navigation";
 import Wordmark from "../chapter/Wordmark";
 import Link from "@/components/ChapterLink";
 import { ArrowRight, ArrowUpRight, Instagram, Linkedin } from "lucide-react";
@@ -7,6 +9,9 @@ import ShinyButton from "@/components/ui/ShinyButton";
 import { MagneticTile, TacticalButton } from "@/components/ui/Buttons";
 
 export default function Footer() {
+  const path = usePathname();
+  const primary = path === pages.join.path ? pages.contact : pages.join;
+  const onEvents = path === pages.events.path;
   return (
     <footer>
       <div className="wrap">
@@ -19,16 +24,16 @@ export default function Footer() {
           </div>
           <div className="actions">
             <ShinyButton
-              href={pages.join.path}
-              label={pages.join.title}
+              href={primary.path}
+              label={primary.title}
               icon={<ArrowUpRight />}
               cornerRadius={14}
               fillColor="#08080a"
               accentColor="#ff5f00"
               accentSoftColor="#ffa266"
             />
-            <TacticalButton href={pages.events.path}>
-              {copy.allEvents} <ArrowRight />
+            <TacticalButton href={onEvents ? pages.members.path : pages.events.path}>
+              {onEvents ? copy.meetTeam : copy.allEvents} <ArrowRight />
             </TacticalButton>
           </div>
         </div>

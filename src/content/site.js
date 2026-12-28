@@ -99,6 +99,7 @@ export const copy = {
   introPending: "Introduction coming soon.",
   submitBio: "Email my bio to the chapter",
   memberBioHeading: "In my own words",
+  pastEvents: "Explore past events",
   allEvents: "All events",
   eventsHeading: ["Our", "events."],
   highlights: "Chapter highlights",

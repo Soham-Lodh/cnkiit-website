@@ -1,5 +1,6 @@
 import DomainExplorer from "@/components/Landing/DomainExplorer";
 import Link from "@/components/ChapterLink";
+import { TacticalButton } from "@/components/ui/Buttons";
 import { ArrowRight } from "lucide-react";
 import HeroSection from "@/components/Landing/Herosection";
 
@@ -63,6 +64,11 @@ export default function Home() {
               <Heading text={pages.home.heading} />
             </h2>
             <p className="intro">{copy.home}</p>
+            <div style={{ marginTop: 28 }}>
+              <TacticalButton href={pages.events.path}>
+                {copy.pastEvents} <ArrowRight />
+              </TacticalButton>
+            </div>
           </ScrollReveal>
           <ScrollReveal delay={0.1} y={32} scale={0.97}>
             <Gallery />
