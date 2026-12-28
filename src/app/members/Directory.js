@@ -67,7 +67,6 @@ export function PeopleDirectory({ pending = false }) {
           placeholder="Search by name"
           ariaLabel="Search by name"
           inputType="search"
-          defaultExpanded
           expandedWidth={280}
         />
         <select

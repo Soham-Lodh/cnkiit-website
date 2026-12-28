@@ -15,6 +15,7 @@ export const brand = {
   backdrop: "/hero/carbon.webp",
   ninja: "/hero/vermilion.webp",
   stride: "/hero/stride.webp",
+  steel: "/hero/steel.webp",
   timeZone: "Asia/Kolkata",
   timeLabel: "IST",
   banner: "/hero/shinobi.webp",

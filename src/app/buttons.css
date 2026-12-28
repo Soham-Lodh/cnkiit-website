@@ -362,122 +362,142 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
+
 .sidebarDrawer {
+  --pad: clamp(19px, 6vw, 32px);
   position: fixed;
-  top: 12px;
-  right: 12px;
-  bottom: 12px;
+  inset: 0 0 0 auto;
   z-index: 95;
-  width: min(390px, calc(100vw - 24px));
+  isolation: isolate;
+  width: min(430px, 96vw);
   display: flex;
   flex-direction: column;
-  padding: 22px;
-  border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background:
-    radial-gradient(120% 55% at 100% 0%, rgba(255, 91, 31, 0.18), transparent 60%),
-    linear-gradient(180deg, rgba(16, 16, 20, 0.92), rgba(8, 8, 10, 0.96));
-  backdrop-filter: blur(32px) saturate(180%);
-  -webkit-backdrop-filter: blur(32px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    -24px 0 80px -20px rgba(0, 0, 0, 0.95);
+  background: linear-gradient(145deg, #160e09, #090809 51%, #050506);
+  border-left: 1px solid #ff8c4a50;
+  padding: max(20px, env(safe-area-inset-top)) var(--pad) max(22px, env(safe-area-inset-bottom));
+  box-shadow: -32px 0 100px #000d;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.sidebarScene {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(245px, 42dvh, 380px);
+  background-position: center;
+  background-size: cover;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(black 46%, transparent 100%);
+}
+.sidebarScene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(175deg, #030304ea 3%, transparent 42%, #0806092e 60%, #090809 98%);
 }
 .sidebarTop {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.sidebarBadge {
-  font: 600 10.5px/1 var(--mono);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--orange-bright);
-  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  flex-shrink: 0;
 }
-.sidebarBadge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 10px var(--orange);
+.sidebarTop .brand {
+  text-shadow: 0 1px 12px #000;
+}
+.sidebarTop button.tile-magnetic {
+  background: #090809d9;
+  border-color: #ff925d73;
 }
 .sidebarNav {
-  display: grid;
-  gap: 6px;
-  margin-block: 24px;
+  margin: clamp(118px, 22dvh, 195px) 0 clamp(18px, 4vh, 36px);
 }
 .sidebarLink {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px 16px;
-  border-radius: 14px;
-  border: 1px solid transparent;
-  color: #cfced6;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  transition: color 0.25s, border-color 0.25s, background 0.25s;
+  min-height: clamp(51px, 7.9dvh, 76px);
+  padding: 6px 8px 6px 2px;
+  border-top: 1px solid #ffffff26;
+  color: #f4f0eb;
+  font: 400 clamp(26px, 4.1dvh, 40px)/1.12 var(--display);
+  letter-spacing: 0.008em;
+  text-transform: uppercase;
+  transition:
+    color 0.24s,
+    padding 0.34s var(--ease);
 }
-.sidebarLink:hover,
-.sidebarLink[aria-current="page"] {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 91, 31, 0.35);
+.sidebarNav > div:last-child {
+  border-bottom: 1px solid #ffffff26;
 }
-.sidebarLinkNum {
-  font: 600 11px/1 var(--mono);
-  letter-spacing: 0.16em;
+.sidebarLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #ff501128, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+  pointer-events: none;
+}
+.sidebarLink:is(:hover, :focus-visible, [aria-current]) {
   color: var(--orange-bright);
-  margin-right: 12px;
+  padding-left: 16px;
+}
+.sidebarLink:is(:hover, :focus-visible, [aria-current])::before {
+  transform: scaleX(1);
 }
 .sidebarLinkMain {
   display: flex;
   align-items: center;
+  gap: 19px;
+}
+.sidebarLinkNum {
+  font: 500 11px var(--mono);
+  color: #f8ba8f;
+  letter-spacing: 0.1em;
+}
+.sidebarLink svg {
+  opacity: 0.55;
+  transition:
+    transform 0.36s var(--ease),
+    opacity 0.22s;
+}
+.sidebarLink:is(:hover, :focus-visible, [aria-current]) svg {
+  opacity: 1;
+  transform: rotate(45deg);
 }
 .sidebarActiveBar {
   position: absolute;
   left: 0;
-  top: 22%;
-  bottom: 22%;
   width: 3px;
-  border-radius: 99px;
-  background: linear-gradient(180deg, var(--orange-bright), var(--orange));
-  box-shadow: 0 0 12px var(--orange);
+  height: 48%;
+  background: #ff5c15;
+  box-shadow: 0 0 12px #fc5f20;
 }
 .sidebarMeta {
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: grid;
+  margin-top: auto;
   gap: 16px;
 }
 .sidebarQuick {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 13px;
+  font: 12px var(--mono);
   color: var(--dim);
 }
-.sidebarGlyph {
-  position: absolute;
-  right: -12px;
-  bottom: 64px;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
-  font-size: 190px;
-  line-height: 1;
-  color: rgba(255, 91, 31, 0.055);
-  pointer-events: none;
-  user-select: none;
+@media (max-height: 650px) {
+  .sidebarScene {
+    height: 205px;
+  }
+  .sidebarNav {
+    margin-top: 85px;
+  }
+  .sidebarMeta {
+    gap: 8px;
+  }
 }
 
 /* Ensure reduced-motion users keep instant interactions */
@@ -497,4 +517,22 @@
   width: 100%;
   background: linear-gradient(90deg, rgba(255, 91, 31, 0.7), rgba(255, 255, 255, 0.14) 45%, transparent);
   transform-origin: left;
+}
+.shelfTools .searchDock {
+  width: min(280px, calc(100% - 124px));
+  justify-content: flex-end;
+  z-index: 1;
+}
+.shelfTools .searchDockField {
+  border-radius: 12px 4px;
+}
+@media (max-width: 820px) {
+  .shelfTools .searchDock {
+    margin-right: auto;
+    justify-content: flex-start;
+    width: calc(100% - 124px);
+  }
+  .shelfTools .searchDockInput {
+    font-size: 16px !important;
+  }
 }

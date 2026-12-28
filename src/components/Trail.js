@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-const TRAIL_LENGTH = 38;
+const TRAIL_LENGTH = 42;
 const sparkColors = ["#fff6e8", "#ffd4a3", "#ff7a3d", "#ff5b1f"];
 
 const point = (x, y) => ({ x, y, vx: 0, vy: 0 });
@@ -77,7 +77,7 @@ export default function Trail() {
         p.y += p.vy;
         moving ||= Math.abs(p.vx) + Math.abs(p.vy) > 0.01;
       }
-      if (trail.length) drawTrail(ctx, trail);
+      if (moving && trail.length) drawTrail(ctx, trail);
 
       for (let i = rings.length - 1; i >= 0; i--) {
         const r = rings[i];
@@ -132,7 +132,9 @@ export default function Trail() {
     const burst = (event) => {
       if (!enabled.matches || !event.isPrimary || event.pointerType !== "mouse") return;
       follow(event);
+      if (rings.length >= 4) rings.shift();
       rings.push({ x: event.clientX, y: event.clientY, maxR: 46, life: 1 });
+      if (sparks.length > 72) sparks.splice(0, sparks.length - 72);
       for (let i = 0; i < 24; i++) {
         sparks.push({
           x: event.clientX,

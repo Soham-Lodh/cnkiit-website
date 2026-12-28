@@ -23,7 +23,7 @@ export default function SiteIntro() {
   const [show, setShow] = useState(null);
   const surface = useRef(null);
   useEffect(() => {
-    if (show) return playIntro(surface.current, show.image, fullName, show.finish);
+    if (show) return playIntro(surface.current, show.image, fullName, brand.steel, show.finish);
   }, [show]);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");

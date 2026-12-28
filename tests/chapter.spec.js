@@ -86,6 +86,7 @@ test("domain links open two-page profiles, with direct search and archived books
   await page.keyboard.press("Escape");
   await expect(reader).toBeHidden();
   await page.getByLabel("Year", { exact: true }).selectOption("2025");
+  await page.getByRole("button", { name: "Search by name" }).click();
   await page.getByRole("searchbox").fill("ayush srivastava");
   await expect(page.locator(".leaders h3")).toHaveText("Ayush Srivastava");
   await expect(reader).toBeHidden();
@@ -302,3 +303,40 @@ for (const width of [390, 1280]) {
     },
   );
 }
+
+test("phone search opens, filters and restores the directory on Escape and close", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/members");
+  const toggle = page.getByRole("button", { name: "Search by name" });
+  const field = page.getByRole("searchbox");
+  await toggle.click();
+  await expect(field).toBeFocused();
+  await field.fill("Soham Lodh");
+  await expect(page.locator(".matches")).toContainText("Soham Lodh");
+  await field.press("Escape");
+  await expect(toggle).toBeFocused();
+  await expect(page.locator(".mentor")).toBeVisible();
+  await toggle.click();
+  await field.fill("Unknown test member");
+  await expect(page.locator(".matches")).toContainText("No matching profiles");
+  await page.locator(".searchDock").getByRole("button", { name: "Clear search" }).click();
+  await expect(toggle).toBeVisible();
+  await expect(page.locator(".matches")).toHaveCount(0);
+});
+test("mouse click throws sparks and the trail clears when idle", async ({ page }) => {
+  await page.goto("/about");
+  const trail = page.locator(".cursorTrail");
+  await expect.poll(() => trail.evaluate((c) => c.width)).toBeGreaterThan(640);
+  const painted = () =>
+    trail.evaluate((c) =>
+      c
+        .getContext("2d")
+        .getImageData(520, 360, 240, 220)
+        .data.some((n) => n > 0),
+    );
+  await page.mouse.click(640, 470);
+  await expect.poll(painted).toBe(true);
+  await expect.poll(painted).toBe(false);
+});

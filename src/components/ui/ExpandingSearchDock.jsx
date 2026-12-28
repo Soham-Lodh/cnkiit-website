@@ -19,6 +19,7 @@ export function ExpandingSearchDock({
   const [internalQuery, setInternalQuery] = useState("");
   const containerRef = useRef(null);
   const inputRef = useRef(null);
+  const restore = useRef(false);
 
   const isControlled = value !== undefined;
   const query = isControlled ? value : internalQuery;
@@ -30,11 +31,13 @@ export function ExpandingSearchDock({
 
   const handleExpand = () => {
     setIsExpanded(true);
-    requestAnimationFrame(() => inputRef.current?.focus());
   };
 
   const handleCollapse = () => {
-    if (!defaultExpanded) setIsExpanded(false);
+    if (!defaultExpanded) {
+      restore.current = true;
+      setIsExpanded(false);
+    }
     setQuery("");
   };
 
@@ -48,20 +51,18 @@ export function ExpandingSearchDock({
   useEffect(() => {
     if (!isExpanded || defaultExpanded) return;
     const onPointerDown = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setIsExpanded(false);
-      }
-    };
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") {
+      if (
+        !inputRef.current?.value &&
+        containerRef.current &&
+        !containerRef.current.contains(e.target)
+      ) {
         setIsExpanded(false);
       }
     };
     document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("keydown", onKeyDown);
+
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("keydown", onKeyDown);
     };
   }, [isExpanded, defaultExpanded]);
 
@@ -71,6 +72,12 @@ export function ExpandingSearchDock({
         {!isExpanded ? (
           <motion.button
             key="icon"
+            ref={(node) => {
+              if (node && restore.current) {
+                restore.current = false;
+                node.focus({ preventScroll: true });
+              }
+            }}
             type="button"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -96,6 +103,12 @@ export function ExpandingSearchDock({
               damping: 30,
             }}
             onSubmit={handleSubmit}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.preventDefault();
+                handleCollapse();
+              }
+            }}
             className="searchDockForm"
             role="search"
           >
@@ -108,6 +121,7 @@ export function ExpandingSearchDock({
                 <Search size={15} strokeWidth={2.2} />
               </div>
               <input
+                autoFocus={!defaultExpanded}
                 ref={inputRef}
                 type={inputType}
                 value={query}
