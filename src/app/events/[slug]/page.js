@@ -32,6 +32,27 @@ export default async function Event({ params }) {
       <StructuredData
         data={{
           "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: brand.url + "/" },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: pages.events.title,
+              item: brand.url + pages.events.path,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: event.name,
+              item: brand.url + pages.events.path + "/" + eventSlug(event.name),
+            },
+          ],
+        }}
+      />
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
           "@type": "ImageGallery",
           name: event.name,
           url: brand.url + pages.events.path + "/" + eventSlug(event.name),

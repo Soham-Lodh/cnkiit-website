@@ -126,10 +126,10 @@
   opacity: 0.89;
 }
 body {
-  --scene: url("/hero/vermilion.webp");
+  --scene: url("/hero/vermilion-bg.webp");
 }
 body:has(.membersPage) {
-  --scene: url("/hero/carbon.webp");
+  --scene: url("/hero/carbon-bg.webp");
 }
 .membersPage:before {
   background-position:
@@ -208,7 +208,7 @@ body:has(.membersPage) {
   z-index: -1;
   background:
     linear-gradient(90deg, #28180fd1, #0c0a0a 28%, #0c0a0afc 50%, #0c0a0a60 83%),
-    url("/hero/shinobi.webp") 125% 50%/65% auto no-repeat;
+    url("/hero/shinobi-bg.webp") 125% 50%/65% auto no-repeat;
   opacity: 0.96;
 }
 .mentor::after {
@@ -367,7 +367,7 @@ body:has(.membersPage) {
   .mentor::before {
     background:
       linear-gradient(0deg, #0c0a0a 42%, #180a0790),
-      url("/hero/shinobi.webp") 70% top/auto 62% no-repeat;
+      url("/hero/shinobi-bg.webp") 70% top/auto 62% no-repeat;
   }
   .mentorPhoto {
     margin: 12px auto;

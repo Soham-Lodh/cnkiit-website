@@ -17,6 +17,7 @@ export function mountReveal(track, onVisible) {
     frame,
     timer,
     visible,
+    lastPaint = 0,
     progress = 0;
   const LIFE = 1100;
   let stamps = [],
@@ -108,6 +109,14 @@ export function mountReveal(track, onVisible) {
     frame = 0;
     clearTimeout(timer);
     if (!visible || !ctx) return;
+    // The idle brush only needs a calm pace. Skipping frames keeps low-end
+    // phones smooth while a pointer or scroll is still drawn at full rate.
+    const idleBrush = coarse && !reduced.matches && progress === 0 && !last;
+    if (idleBrush && now - lastPaint < 40) {
+      schedule();
+      return;
+    }
+    lastPaint = now;
     hero.style.setProperty("--progress", progress);
     figure.style.transform = reduced.matches
       ? "translateX(-50%)"
@@ -181,7 +190,7 @@ export function mountReveal(track, onVisible) {
     coarse = touch.matches;
     W = figure.clientWidth;
     H = figure.clientHeight;
-    ratio = Math.min(devicePixelRatio, 2, Math.sqrt(4000000 / (W * H)));
+    ratio = Math.min(devicePixelRatio, 2, Math.sqrt(1200000 / (W * H)));
     canvas.width = Math.round(W * ratio);
     canvas.height = Math.round(H * ratio);
     if (art.naturalWidth) {

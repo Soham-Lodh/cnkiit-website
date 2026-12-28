@@ -327,7 +327,7 @@
 }
 .bookBar h2 {
   font:
-    750 clamp(16px, 2.1vw, 24px)/1.12 "Manrope Variable",
+    750 clamp(16px, 2.1vw, 24px)/1.12 var(--font-manrope),
     sans-serif;
   text-transform: none;
 }

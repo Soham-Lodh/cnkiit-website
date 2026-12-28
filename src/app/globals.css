@@ -6,6 +6,38 @@
 @import "./dojo.css";
 @import "./buttons.css";
 
+@font-face {
+  font-family: "Manrope Variable";
+  src: url("/fonts/manrope-latin-variable.woff2") format("woff2-variations"),
+    url("/fonts/manrope-latin-variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial");
+  ascent-override: 106.45%;
+  descent-override: 29.96%;
+  line-gap-override: 0%;
+  size-adjust: 100.14%;
+}
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/anton-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anton Fallback";
+  src: local("Arial");
+  ascent-override: 127.93%;
+  descent-override: 35.79%;
+  line-gap-override: 0%;
+  size-adjust: 91.94%;
+}
+
 :root {
   color-scheme: dark;
   --bg: #050505;
@@ -20,7 +52,9 @@
   --ember: #ffb587;
   --line: #ffffff1a;
   --line-strong: #ffffff2e;
-  --display: "Anton", Impact, sans-serif;
+  --font-manrope: "Manrope Variable", "Manrope Fallback", Arial, sans-serif;
+  --font-anton: "Anton", "Anton Fallback", Impact, sans-serif;
+  --display: var(--font-anton), Impact, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --bar-top: 14px;
   --bar-h: 64px;
@@ -44,7 +78,7 @@ body {
   background: radial-gradient(1100px 620px at 88% -8%, #ff5b1f10, transparent 62%), var(--bg);
   color: var(--ink);
   font:
-    500 16px/1.55 "Manrope Variable",
+    500 16px/1.55 var(--font-manrope),
     Arial,
     sans-serif;
   margin: 0;
@@ -66,7 +100,7 @@ h3 {
 h1,
 h2 {
   font:
-    800 clamp(46px, 6.2vw, 104px)/1.01 "Manrope Variable",
+    800 clamp(46px, 6.2vw, 104px)/1.01 var(--font-manrope),
     Arial,
     sans-serif;
   letter-spacing: -0.068em;

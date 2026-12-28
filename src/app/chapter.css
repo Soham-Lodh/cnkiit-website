@@ -229,7 +229,7 @@
 }
 .poster h3 {
   font:
-    730 clamp(28px, 3.4vw, 72px)/1.12 "Manrope Variable",
+    730 clamp(28px, 3.4vw, 72px)/1.12 var(--font-manrope),
     sans-serif;
   letter-spacing: -0.065em;
 }

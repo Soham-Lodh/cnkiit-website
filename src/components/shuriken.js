@@ -1,4 +1,3 @@
-import { createSteel } from "./forgedSteel";
 import { cacheSteel } from "./steelFallback";
 const clamp = (v) => Math.min(1, Math.max(0, v));
 
@@ -47,18 +46,8 @@ function weapon(ctx, t, w, h, renderer) {
   ctx.translate(cx, cy);
   ctx.rotate(-leave * 0.48);
 
-  // Drop to the cached face if real-time shading repeatedly misses the
-  // frame budget. Elapsed time still drives exactly the same trajectory.
-  if (renderer.steel && renderer.last && t - renderer.last > 0.045) {
-    if (++renderer.slowFrames >= 2) {
-      renderer.steel.dispose();
-      renderer.steel = null;
-    }
-  }
-  renderer.last = t;
-  const metal = renderer.steel?.render(spin, pitch, yaw, t);
-  if (metal) ctx.drawImage(metal, -size / 2, -size / 2, size, size);
-  else renderer.cached?.(ctx, size, spin, pitch, yaw, t);
+  // The pre-rendered steel face keeps the intro light on every device.
+  renderer.cached?.(ctx, size, spin, pitch, yaw, t);
   ctx.restore();
 }
 
@@ -106,44 +95,22 @@ export function playIntro(canvas, atlas, title, fallbackUrl, finish) {
     finish();
     return;
   }
-  const renderer = { slowFrames: 0 };
+  const renderer = {};
   const pose = runner(atlas);
-  const resolution = Math.min(
-    896,
-    Math.ceil(Math.min(innerHeight, innerWidth) * 0.82 * devicePixelRatio),
-  );
-  // Allocate the drawing buffer once and warm the material before the clock starts.
-  try {
-    renderer.steel = createSteel(title, resolution);
-    const face = renderer.steel?.render(0, 0.055, 0, 2.63);
-    if (face) {
-      // Probe the actual GPU-to-canvas copy before the throw. Software
-      // WebGL can otherwise stall the first two frames out of the hand.
-      const beforeCopy = performance.now();
-      renderer.cached = cacheSteel(face);
-      if (performance.now() - beforeCopy > 45) {
-        renderer.steel.dispose();
-        renderer.steel = null;
-      }
-    }
-  } catch {
-    renderer.steel?.dispose();
-    renderer.steel = null;
-  }
-  let fallback;
-  if (!renderer.cached) {
-    fallback = new Image();
-    fallback.onload = () => {
-      renderer.cached = cacheSteel(fallback, title);
-    };
-    fallback.onerror = finish;
-    fallback.src = fallbackUrl;
-  }
-  let frame, start, w, h;
+  // Use the cached render of the steel face. It looks the same on every
+  // device and avoids compiling shaders on the main thread.
+  let fallback = new Image();
+  fallback.onload = () => {
+    renderer.cached = cacheSteel(fallback, title);
+  };
+  fallback.onerror = finish;
+  fallback.src = fallbackUrl;
+  let frame, start, last, lastDraw, slow = 0, w, h;
   function resize() {
     w = innerWidth;
     h = innerHeight;
-    const ratio = Math.min(2, devicePixelRatio, 2000 / Math.max(w, h));
+    // A light canvas keeps the intro smooth on software renderers and phones.
+    const ratio = Math.min(1, devicePixelRatio || 1, 1000 / Math.max(w, h));
     canvas.width = w * ratio;
     canvas.height = h * ratio;
     ctx.scale(ratio, ratio);
@@ -152,6 +119,21 @@ export function playIntro(canvas, atlas, title, fallbackUrl, finish) {
     start ??= performance.now();
     const t = Math.max(0, now - start) / 1000;
     if ((t >= 1.42 && !renderer.cached) || t >= 4.72) {
+      finish();
+      return;
+    }
+    // 30 fps is smooth for this cinematic and saves half the paint work.
+    if (lastDraw !== undefined && now - lastDraw < 30) {
+      frame = requestAnimationFrame(draw);
+      return;
+    }
+    lastDraw = now;
+    // A slow device should see the site, not a stuttering intro. After a few
+    // heavy frames past the arrival, skip the rest of the show.
+    if (last !== undefined && t > 0.9 && now - last > 55) slow++;
+    else if (last !== undefined && now - last <= 55) slow = 0;
+    last = now;
+    if (slow >= 4) {
       finish();
       return;
     }
@@ -220,6 +202,5 @@ export function playIntro(canvas, atlas, title, fallbackUrl, finish) {
     window.removeEventListener("resize", resize);
     cancelAnimationFrame(frame);
     if (fallback) fallback.onload = fallback.onerror = null;
-    renderer.steel?.dispose();
   };
 }

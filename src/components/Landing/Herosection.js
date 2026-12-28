@@ -22,7 +22,6 @@ export default function HeroSection() {
             src={brand.backdrop}
             alt=""
             priority
-            unoptimized
             fetchPriority="high"
             fill
             sizes="(max-width: 760px) 100vw, 70vw"

@@ -1,6 +1,4 @@
 import "./members/books.css";
-import "@fontsource/anton/latin.css";
-import "@fontsource-variable/manrope";
 import "./globals.css";
 import StructuredData from "@/components/chapter/StructuredData";
 import Navbar from "@/components/Menubars/Navbar";
@@ -106,6 +104,22 @@ const organization = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en-IN">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/manrope-latin-variable.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/anton-latin-400.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body id="top">
         <MotionProvider>
           <SiteIntro />

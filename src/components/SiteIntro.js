@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import { brand, fullName } from "@/content/site";
-import { playIntro } from "./shuriken";
 
 // Decide before the browser paints. The cover expires independently of hydration.
 const prime = `(() => {
@@ -23,7 +22,19 @@ export default function SiteIntro() {
   const [show, setShow] = useState(null);
   const surface = useRef(null);
   useEffect(() => {
-    if (show) return playIntro(surface.current, show.image, fullName, brand.steel, show.finish);
+    if (!show) return;
+    let stop;
+    let cancelled = false;
+    // Load the heavy animation code only when the intro actually plays.
+    import("./shuriken")
+      .then(({ playIntro }) => {
+        if (!cancelled) stop = playIntro(surface.current, show.image, fullName, brand.steel, show.finish);
+      })
+      .catch(() => show.finish());
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
   }, [show]);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");

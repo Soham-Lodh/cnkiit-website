@@ -12,7 +12,7 @@ import EventCards from "@/components/chapter/Events";
 import Gallery from "@/components/chapter/Gallery";
 import { JoinBanner, Heading } from "@/components/chapter/Sections";
 import { KineticRule, ScrollReveal } from "@/components/ui/MotionPrimitives";
-import { copy, events, pages, featuredEventCount, rosters, currentYear } from "@/content/site";
+import { copy, events, pages, featuredEventCount, rosters, currentYear, brand } from "@/content/site";
 
 export default function Home() {
   const roster = rosters[currentYear];
@@ -50,6 +50,8 @@ export default function Home() {
   ];
   return (
     <>
+      <link rel="preload" as="image" href={brand.stride} type="image/webp" />
+      <link rel="preload" as="image" href={brand.steel} type="image/webp" />
       <HeroSection />
       <Ticker />
       <ScrollReveal y={18}>

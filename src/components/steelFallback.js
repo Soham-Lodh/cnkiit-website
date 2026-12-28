@@ -7,15 +7,18 @@ export function cacheSteel(source, title) {
   const ctx = face.getContext("2d");
   ctx.drawImage(source, 0, 0);
   if (title) {
+    const css = getComputedStyle(document.documentElement);
+    const manrope = css.getPropertyValue("--font-manrope").trim() || '"Manrope Variable"';
+    const anton = css.getPropertyValue("--font-anton").trim() || "Anton";
     const parts = title.toUpperCase().split(" ");
     ctx.save();
     ctx.scale(size / 768, size / 768);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#fff0d8";
-    ctx.font = "400 36px Anton, Impact, sans-serif";
+    ctx.font = "400 36px " + anton + ", Impact, sans-serif";
     ctx.fillText(parts.slice(0, 2).join(" "), 384, 369, 192);
-    ctx.font = '800 21px "Manrope Variable", sans-serif';
+    ctx.font = "800 21px " + manrope + ", sans-serif";
     ctx.letterSpacing = "2.6px";
     ctx.fillStyle = "#ffc075";
     ctx.fillText(parts.slice(2).join(" "), 385, 408, 170);
