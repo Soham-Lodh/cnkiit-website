@@ -24,7 +24,7 @@ test("reduced motion skips the intro and inner pages remain clear", async ({ pag
   await page.goto("/");
   await expect(page.locator(".introCover,.entrance").first()).toBeHidden();
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  for (const route of ["/about", "/members", "/events", "/contact", "/join"]) {
+  for (const route of ["/members", "/events", "/contact", "/join"]) {
     await page.goto(route);
     await expect(page.locator(".guide,.entrance")).toHaveCount(0);
   }

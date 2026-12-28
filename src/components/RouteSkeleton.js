@@ -94,39 +94,24 @@ function Frame({ path }) {
   return (
     <div className="wrap page compact">
       <div className="split">
-        {page === pages.about ? (
-          <>
-            <PageHeading page={page} description={copy.about} />
-            <div className="gallery">
-              <div className="viewport">
-                <div className="strip">
-                  <div />
-                </div>
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <div>
-              <PageHeading page={page} description={recruitment.description} />
-              <div className="actions">
-                <ShinyButton
-                  label={recruitment.label}
-                  icon={<ArrowUpRight />}
-                  cornerRadius={14}
-                  fillColor="#090807"
-                  accentColor="#ff5f00"
-                  accentSoftColor="#ffa266"
-                />
-                <TacticalButton>
-                  {copy.joinTeams}
-                  <ArrowRight />
-                </TacticalButton>
-              </div>
-            </div>
-            <div className="joinPhoto" />
-          </>
-        )}
+        <div>
+          <PageHeading page={page} description={recruitment.description} />
+          <div className="actions">
+            <ShinyButton
+              label={recruitment.label}
+              icon={<ArrowUpRight />}
+              cornerRadius={14}
+              fillColor="#090807"
+              accentColor="#ff5f00"
+              accentSoftColor="#ffa266"
+            />
+            <TacticalButton>
+              {copy.joinTeams}
+              <ArrowRight />
+            </TacticalButton>
+          </div>
+        </div>
+        <div className="joinPhoto" />
       </div>
     </div>
   );

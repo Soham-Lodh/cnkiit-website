@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Label } from "../chapter/Brand";
 import { Heading } from "../chapter/Heading";
 import { ScrollReveal, StaggerGrid, StaggerItem } from "@/components/ui/MotionPrimitives";
-import { pages, instagram, instagramHandle } from "@/content/site";
+import { pages, copy, instagram, instagramHandle } from "@/content/site";
 
 const steps = [
   {
@@ -37,8 +37,8 @@ export default function Path({ bare = false }) {
             <Heading text={["Three steps.", "One crew."]} />
           </h2>
         </div>
-        <Link className="textLink" href={pages.join.path}>
-          {pages.join.title} <ArrowUpRight />
+        <Link className="textLink" href={pages.events.path}>
+          {copy.pastEvents} <ArrowUpRight />
         </Link>
       </ScrollReveal>
       <StaggerGrid className="steps" stagger={0.09}>

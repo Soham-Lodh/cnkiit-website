@@ -3,7 +3,6 @@ const { test, expect } = require("@playwright/test");
 // Block Next route requests from the very first prefetch. Compare layout
 // with entrance transforms disabled so only the final layout is measured.
 const samples = {
-  "/about": [".pageHeading", ".viewport"],
   "/contact": [".pageHeading", ".compose", "textarea", ".actions"],
   "/join": [".pageHeading", ".joinPhoto", ".actions"],
   "/members": [".pageHeading", ".mentor", ".leaderGrid", ".volume", ".shelf", ".shelfTools"],
@@ -31,7 +30,7 @@ for (const width of [390, 1280]) {
               }),
             selectors,
           );
-        await page.goto(path === "/events/metron" ? "/events" : path === "/" ? "/about" : "/");
+        await page.goto(path === "/events/metron" ? "/events" : path === "/" ? "/contact" : "/");
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(350);
         let before;

@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 
 test("server content remains visible when scripts fail to load", async ({ page }) => {
   await page.route("**/*.js*", (r) => r.abort());
-  for (const path of ["/", "/about", "/events", "/members", "/join"]) {
+  for (const path of ["/", "/contact", "/events", "/members", "/join"]) {
     await page.goto(path);
     await expect(page.locator(".preloader")).toHaveCount(0);
     const hidden = await page
@@ -16,7 +16,6 @@ test("server content remains visible when scripts fail to load", async ({ page }
       await expect(page.locator(".volume")).toHaveCount(10);
     }
     if (path === "/events") await expect(page.locator(".poster")).toHaveCount(3);
-    if (path === "/about") await expect(page.locator("#domains,.domain")).toHaveCount(0);
   }
 });
 test("each sitemap entry resolves to a canonical page with metadata and valid JSON-LD", async ({
@@ -24,7 +23,12 @@ test("each sitemap entry resolves to a canonical page with metadata and valid JS
 }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   const locations = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => new URL(m[1]));
-  expect(locations.length).toBeGreaterThanOrEqual(9);
+  expect(
+    locations
+      .map((url) => url.pathname)
+      .filter((path) => !path.startsWith("/events/"))
+      .sort(),
+  ).toEqual(["/", "/contact", "/events", "/join", "/members"]);
   const titles = new Set();
   for (const url of locations) {
     const response = await request.get(url.pathname);

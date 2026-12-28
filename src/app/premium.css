@@ -326,154 +326,6 @@ html.intro-seen .preloader {
   color: var(--muted);
 }
 
-/* ---------- Bento: the chapter code ---------- */
-.bento {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: minmax(228px, auto);
-  gap: clamp(14px, 1.4vw, 22px);
-}
-.bentoCard {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  overflow: hidden;
-  padding: clamp(22px, 2.2vw, 34px);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: linear-gradient(165deg, #151518, #0b0b0e 72%);
-  color: inherit;
-  transition:
-    transform 0.5s var(--ease),
-    border-color 0.4s,
-    box-shadow 0.5s;
-}
-.bentoCard:hover,
-.bentoCard:focus-visible {
-  transform: translateY(-5px);
-  border-color: #ff5b1f59;
-  box-shadow:
-    0 34px 70px -34px #000,
-    inset 0 1px 0 #ffffff14;
-}
-.bentoCard > div {
-  margin-top: auto;
-}
-.bentoCard h3 {
-  font-size: clamp(21px, 1.9vw, 30px);
-  font-weight: 750;
-  line-height: 1.14;
-  letter-spacing: -0.04em;
-}
-.bentoCard p {
-  max-width: 34ch;
-  margin-top: 8px;
-  color: var(--dim);
-  font-size: 15px;
-  line-height: 1.58;
-}
-.bentoCard .micro {
-  color: var(--muted);
-  letter-spacing: 0.16em;
-}
-.bentoLead {
-  grid-column: span 2;
-  grid-row: span 2;
-  justify-content: space-between;
-  gap: 28px;
-  background:
-    radial-gradient(110% 90% at 85% 0%, #ff5b1f2b, transparent 58%),
-    linear-gradient(160deg, #191210, #0b0b0d 68%);
-}
-.bentoLead h3 {
-  font-size: clamp(36px, 4vw, 68px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.06em;
-}
-.bentoLead p {
-  max-width: 38ch;
-  margin-top: 14px;
-  font-size: clamp(15px, 1.15vw, 17px);
-}
-.bentoLead .textLink {
-  margin-top: 22px;
-}
-.bentoGlyph {
-  position: absolute;
-  right: -6%;
-  bottom: -14%;
-  z-index: -1;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Songti SC", serif;
-  font-size: clamp(200px, 24vw, 340px);
-  font-weight: 700;
-  line-height: 1;
-  color: #ffffff;
-  opacity: 0.045;
-  pointer-events: none;
-  user-select: none;
-}
-.sealGlyph {
-  position: absolute;
-  top: clamp(20px, 2.2vw, 32px);
-  right: clamp(20px, 2.2vw, 32px);
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border: 1px solid #ff5b1f66;
-  border-radius: 50%;
-  background: #ff5b1f14;
-  box-shadow: 0 0 30px -6px #ff5b1f66;
-  color: var(--orange);
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Songti SC", serif;
-  font-size: 23px;
-  line-height: 1;
-}
-.bentoIcon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid #ff5b1f2e;
-  border-radius: 14px;
-  background: #ff5b1f14;
-  color: var(--orange);
-}
-.bentoIcon svg {
-  width: 21px;
-  height: 21px;
-}
-.bentoGo {
-  position: absolute;
-  top: clamp(20px, 2.2vw, 30px);
-  right: clamp(20px, 2.2vw, 30px);
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  color: var(--ink);
-  transition:
-    background 0.3s,
-    color 0.3s,
-    border-color 0.3s,
-    transform 0.4s var(--ease);
-}
-.bentoGo svg {
-  width: 17px;
-  height: 17px;
-}
-.bentoCard:hover .bentoGo {
-  transform: rotate(45deg);
-  border-color: var(--orange);
-  background: var(--orange);
-  color: #0b0705;
-}
-
 /* ---------- Steps: your path in ---------- */
 .steps {
   display: grid;
@@ -592,38 +444,6 @@ html.intro-seen .preloader {
 }
 .poster h3 {
   letter-spacing: -0.055em;
-}
-
-/* ---------- About domains ---------- */
-.domain {
-  gap: 18px;
-  margin-inline: -16px;
-  padding: 20px 16px;
-  border-radius: 18px;
-  overflow: hidden;
-  transition:
-    background 0.3s,
-    border-color 0.3s;
-}
-.domain:first-child {
-  padding-top: 20px;
-}
-.domain:hover {
-  border-color: transparent;
-  background: #ffffff08;
-}
-.domain > div {
-  min-width: 0;
-}
-.domain > svg:first-child {
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  padding: 12px;
-  border: 1px solid #ff5b1f2e;
-  border-radius: 13px;
-  background: #ff5b1f12;
-  color: var(--orange);
 }
 
 /* ---------- FAQ ---------- */
@@ -835,20 +655,6 @@ select:focus-visible {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1020px) {
-  .bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: minmax(210px, auto);
-  }
-  .bentoLead {
-    grid-column: span 2;
-    grid-row: auto;
-    min-height: 320px;
-  }
-  .bentoGlyph {
-    font-size: clamp(180px, 34vw, 300px);
-  }
-}
 @media (max-width: 860px) {
   .statsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -888,22 +694,6 @@ select:focus-visible {
   }
 }
 @media (max-width: 620px) {
-  .bento {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
-  }
-  .bentoCard {
-    min-height: 200px;
-  }
-  .bentoLead {
-    grid-column: auto;
-    min-height: 0;
-  }
-  .bentoGlyph {
-    right: -10%;
-    bottom: -18%;
-    font-size: 190px;
-  }
   .sectionHead .intro {
     max-width: none;
   }
@@ -914,9 +704,6 @@ select:focus-visible {
   }
   .stat small {
     display: none;
-  }
-  .bentoCard {
-    padding: 22px;
   }
 }
 

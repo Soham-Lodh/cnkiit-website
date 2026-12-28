@@ -11,6 +11,7 @@ import ShinyButton from "@/components/ui/ShinyButton";
 
 export default function Navbar() {
   const path = usePathname();
+  const primary = path === pages.join.path ? pages.contact : pages.join;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggle = useRef(null);
@@ -96,8 +97,8 @@ export default function Navbar() {
           </nav>
 
           <div className="navActions">
-            <BladeButton href={pages.join.path} className="joinBtn">
-              {pages.join.title} <ArrowUpRight />
+            <BladeButton href={primary.path} className="joinBtn">
+              {primary.title} <ArrowUpRight />
             </BladeButton>
 
             <button
@@ -236,8 +237,8 @@ export default function Navbar() {
 
               <div className="sidebarMeta">
                 <ShinyButton
-                  href={pages.join.path}
-                  label={pages.join.title}
+                  href={primary.path}
+                  label={primary.title}
                   icon={<ArrowUpRight />}
                   cornerRadius={14}
                   fillColor="#0b0807"
