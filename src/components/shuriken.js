@@ -62,8 +62,44 @@ function weapon(ctx, t, w, h, renderer) {
   ctx.restore();
 }
 
-// The 8×8 sheet stores 32 running frames followed by a 32-frame throw.
-// Align the extended hand with the existing release time, even on slow displays.
+// The 8×8 sheet is one continuous shot. Pose 54 releases the star, 60 is
+// the end of the follow-through and the remaining cells repeat that pose.
+function runner(atlas) {
+  const cell = atlas.width / 8;
+  const buffer = document.createElement("canvas");
+  buffer.width = buffer.height = cell - 2;
+  const mix = buffer.getContext("2d", { alpha: false });
+  const speed = 54 / 1.42;
+  return (t) => {
+    // Approach the final pose with a continuous velocity at release.
+    const position = t <= 1.42 ? t * speed : 60 - 6 * Math.exp((-(t - 1.42) * speed) / 6);
+    const nearest = Math.round(position);
+    const u = position - nearest;
+    // Quadratic B-spline weights sum to one. Blend at sprite resolution so
+    // both 60 Hz and high-refresh displays see continuous sub-frame motion.
+    mix.clearRect(0, 0, buffer.width, buffer.height);
+    mix.globalCompositeOperation = "lighter";
+    for (let offset = -1; offset <= 1; offset++) {
+      const index = Math.max(0, Math.min(60, nearest + offset));
+      const weight = offset === 0 ? 0.75 - u * u : 0.5 * (0.5 + offset * u) ** 2;
+      // The atlas has a brighter key exposure every fourth cell.
+      mix.globalAlpha = weight * (index % 4 === 0 ? 0.9 : 1.04);
+      mix.drawImage(
+        atlas,
+        (index % 8) * cell + 1,
+        Math.floor(index / 8) * cell + 1,
+        cell - 2,
+        cell - 2,
+        0,
+        0,
+        cell - 2,
+        cell - 2,
+      );
+    }
+    return buffer;
+  };
+}
+
 export function playIntro(canvas, atlas, title, fallbackUrl, finish) {
   const ctx = canvas.getContext("2d", { alpha: false });
   if (!ctx) {
@@ -71,7 +107,7 @@ export function playIntro(canvas, atlas, title, fallbackUrl, finish) {
     return;
   }
   const renderer = { slowFrames: 0 };
-  const cell = atlas.width / 8;
+  const pose = runner(atlas);
   const resolution = Math.min(
     896,
     Math.ceil(Math.min(innerHeight, innerWidth) * 0.82 * devicePixelRatio),
@@ -80,7 +116,16 @@ export function playIntro(canvas, atlas, title, fallbackUrl, finish) {
   try {
     renderer.steel = createSteel(title, resolution);
     const face = renderer.steel?.render(0, 0.055, 0, 2.63);
-    if (face) renderer.cached = cacheSteel(face);
+    if (face) {
+      // Probe the actual GPU-to-canvas copy before the throw. Software
+      // WebGL can otherwise stall the first two frames out of the hand.
+      const beforeCopy = performance.now();
+      renderer.cached = cacheSteel(face);
+      if (performance.now() - beforeCopy > 45) {
+        renderer.steel.dispose();
+        renderer.steel = null;
+      }
+    }
   } catch {
     renderer.steel?.dispose();
     renderer.steel = null;
@@ -104,8 +149,8 @@ export function playIntro(canvas, atlas, title, fallbackUrl, finish) {
     ctx.scale(ratio, ratio);
   }
   function draw(now) {
-    start ??= now;
-    const t = (now - start) / 1000;
+    start ??= performance.now();
+    const t = Math.max(0, now - start) / 1000;
     if ((t >= 1.42 && !renderer.cached) || t >= 4.72) {
       finish();
       return;
@@ -125,10 +170,9 @@ export function playIntro(canvas, atlas, title, fallbackUrl, finish) {
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
     if (t < 2.04) {
-      const frameTime = t < 1.05 ? (t * 64) / 1.05 : 64 + ((t - 1.05) * 22) / 0.37;
-      const cel = Math.min(95, Math.floor(frameTime));
-      const index = cel < 64 ? cel % 32 : cel - 32;
-      const size = Math.min(w * 1.02, h * 0.88) * (0.09 + 0.9 * Math.min(1, t / 1.66) ** 1.7);
+      // Brake smoothly as the ninja plants the leading foot.
+      const advance = t < 1.42 ? t : 1.42 + 0.17 * (1 - Math.exp(-(t - 1.42) / 0.17));
+      const size = Math.min(w * 1.02, h * 0.88) * (0.09 + 0.9 * (advance / 1.66) ** 1.7);
       const x = w / 2 - 0.505 * size,
         y = h / 2 - 0.5 * size;
       // A pool of backlight and a soft contact shadow move with the feet.
@@ -145,17 +189,7 @@ export function playIntro(canvas, atlas, title, fallbackUrl, finish) {
       ctx.restore();
       ctx.globalCompositeOperation = "screen";
       ctx.globalAlpha = ease(t, 0.01, 0.46) * (1 - ease(t, 1.5, 2.04));
-      ctx.drawImage(
-        atlas,
-        cell * (index % 8) + 1,
-        cell * Math.floor(index / 8) + 1,
-        cell - 2,
-        cell - 2,
-        x,
-        y,
-        size,
-        size,
-      );
+      ctx.drawImage(pose(t), x, y, size, size);
       ctx.globalCompositeOperation = "source-over";
     }
     ctx.globalAlpha = 1;

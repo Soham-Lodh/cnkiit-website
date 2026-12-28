@@ -1,4 +1,6 @@
-// Shared 64-unit engravings for the book spines, domain seals and particle headbands.
+// Shared 64-unit engravings for the book spines, domain seals and particle silhouettes.
+export const crestFrame = "M5 25 19 9 30 5M46 5 57 9 71 25M71 51 57 67 46 71M30 71 19 67 5 51";
+export const crestRule = (name) => (name === "FaHashtag" ? "nonzero" : "evenodd");
 export const crests = {
   FaCode:
     "M4 32 22 14 22 25 15 32 22 39 22 50Z M60 32 42 14 42 25 49 32 42 39 42 50Z M36 5 41 7 29 59 23 56Z",

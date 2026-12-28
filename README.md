@@ -30,5 +30,7 @@ The interface follows Apple Human Interface Guidelines: a clear hierarchy, one s
 - **Entry screen** appears only when the homepage artwork takes longer than 420 ms. The first input, a completed request or the 1.6 second deadline dismisses it.
 - **Scroll reveal** uses data-reveal or data-stagger to animate content on entry. The server renders final counts and visible content even if JavaScript fails.
 - **Card light**: add `spot` to a card to get the pointer spotlight; `SiteFx.js` updates `--mx` and `--my` with one shared listener on desktop pointers.
-- **Scroll progress** is drawn by `ScrollProgress.js` at the top of the viewport. The domain explorer has previous and next buttons beside the index bars; the hero brush reveal and the auto-moving cards and books work as before.
+- **Scroll progress** appears at the top of the viewport. The native page and drawer scrollbars use the chapter colors where supported.
+- **Domain particles** use the same artwork as the selector icons. Choose a domain with its icon, the arrow keys or a swipe across the description. Hover over the particles to scatter them or drag to rotate the emblem. Add artwork in `src/components/chapter/crests.js` and set the domain’s `icon` in `site.js`.
+- **Intro motion** reads `brand.stride` as one continuous 8×8 sheet. Pose 54 releases the star at 1.42 seconds. If the sheet changes, check the release and follow-through in `src/components/shuriken.js`.
 - **Do not add reveal attributes to album photos or book cards.** Their bounding boxes are measured during loading and tests.

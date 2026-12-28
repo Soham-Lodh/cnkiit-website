@@ -285,19 +285,6 @@
   position: relative;
   max-width: 100%;
 }
-@media (max-width: 700px) {
-  .heroTools [class^="gleam-edge-"],
-  .heroTools [class*=" gleam-edge-"] {
-    padding: 0.72rem 1.05rem;
-    min-height: 44px;
-    font-size: 0.78rem;
-  }
-  .heroTools .btn-tactical {
-    min-height: 44px;
-    padding: 0 12px;
-    font-size: 11px;
-  }
-}
 .searchDockField {
   position: relative;
   display: flex;

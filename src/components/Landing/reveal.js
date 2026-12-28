@@ -1,6 +1,6 @@
 // Keep the title accessible in the DOM. Paint an opaque second scene only
 // inside the union of the temporary brush and the scroll wipe. Both use one cover-fit image.
-export function mountReveal(track, onOpen, onVisible) {
+export function mountReveal(track, onVisible) {
   const hero = track.firstElementChild,
     figure = hero.querySelector(".landscape");
   const art = hero.querySelector(".hiddenNinja"),
@@ -95,8 +95,7 @@ export function mountReveal(track, onOpen, onVisible) {
     hero.classList.remove("painting");
   }
   function point(e) {
-    if (!e.isPrimary || e.target.closest("a,button") || reduced.matches || progress === 1)
-      return leave();
+    if (!e.isPrimary || reduced.matches || progress === 1) return leave();
     pointerTo(e.clientX, e.clientY, performance.now());
     if (e.pointerType === "mouse") {
       const bounds = hero.getBoundingClientRect();
@@ -176,7 +175,6 @@ export function mountReveal(track, onOpen, onVisible) {
       stamps = [];
       leave();
     }
-    onOpen(progress === 1);
     schedule();
   }
   function resize() {

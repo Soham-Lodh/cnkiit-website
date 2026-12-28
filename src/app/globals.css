@@ -225,7 +225,6 @@ img {
     0 0 0 4px var(--orange-bright);
 }
 .label,
-.scrollLink,
 .micro {
   display: flex;
   align-items: center;
@@ -561,5 +560,32 @@ footer a:hover {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Keep native dragging, keyboard scrolling and OS overlay behavior. */
+@media (forced-colors: none) {
+  :root, .sidebarDrawer {
+    scrollbar-color: #ef6529 #100c0b;
+    scrollbar-width: thin;
+  }
+  @supports selector(::-webkit-scrollbar) {
+    :root, .sidebarDrawer {
+      scrollbar-color: auto;
+      scrollbar-width: auto;
+    }
+    :is(:root, .sidebarDrawer)::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+      background: #100c0b;
+    }
+    :is(:root, .sidebarDrawer)::-webkit-scrollbar-thumb {
+      border: 2px solid #100c0b;
+      border-radius: 5px;
+      background: linear-gradient(#ffae6b, #fc611e 30%, #d34a12) padding-box;
+    }
+    :is(:root, .sidebarDrawer)::-webkit-scrollbar-thumb:hover {
+      background: #ff9957 padding-box;
+    }
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Rotate3D, SlidersHorizontal, RotateCcw } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/ChapterLink";
 import { Label } from "../chapter/Brand";
 import DomainIcon from "../chapter/DomainIcon";
@@ -18,9 +18,7 @@ export default function DomainExplorer() {
   const root = useRef(null),
     start = useRef(null);
   const cycle = useCycle(root, () => change(1), teams.length > 1);
-  const [twist, setTwist] = useState(0),
-    [size, setSize] = useState(1),
-    [armed, setArmed] = useState(false);
+  const [armed, setArmed] = useState(false);
   // Building the particle emblem reads pixels back from a canvas. Wait until
   // the explorer is near the viewport so the first load stays light.
   useEffect(() => {
@@ -53,7 +51,6 @@ export default function DomainExplorer() {
     () => scene.current?.enable(cycle.visible || teams.length === 1),
     [cycle.visible, armed],
   );
-  useEffect(() => scene.current?.adjust(twist, size), [twist, size, armed]);
   if (!team) return null;
   function change(step) {
     select((i) => (i + step + teams.length) % teams.length);
@@ -65,7 +62,6 @@ export default function DomainExplorer() {
       ref={root}
       aria-label="Explore domains"
       onKeyDown={(e) => {
-        if (e.target.tagName === "INPUT") return;
         if (e.key === "ArrowLeft") change(-1);
         if (e.key === "ArrowRight") change(1);
       }}
@@ -75,52 +71,6 @@ export default function DomainExplorer() {
           <div className="specimen">
             <div className="reticle" aria-hidden="true" />
             <canvas ref={screen} aria-hidden="true" />
-          </div>
-          <div className="instruments">
-            <span>
-              <Rotate3D size={16} /> Hover or drag
-            </span>
-            <details>
-              <summary>
-                <SlidersHorizontal size={15} /> Tune particles
-              </summary>
-              <div className="adjustments">
-                <label>
-                  Twist <span>{twist.toFixed(1)}</span>
-                  <input
-                    type="range"
-                    min="-5"
-                    max="5"
-                    step="0.1"
-                    value={twist}
-                    aria-label="Twist"
-                    onChange={(e) => setTwist(e.target.valueAsNumber)}
-                  />
-                </label>
-                <label>
-                  Size <span>{size.toFixed(1)}</span>
-                  <input
-                    type="range"
-                    min="0.4"
-                    max="2.5"
-                    step="0.1"
-                    value={size}
-                    aria-label="Size"
-                    onChange={(e) => setSize(e.target.valueAsNumber)}
-                  />
-                </label>
-                <button
-                  type="button"
-                  aria-label="Reset particles"
-                  onClick={() => {
-                    setTwist(0);
-                    setSize(1);
-                  }}
-                >
-                  <RotateCcw size={18} />
-                </button>
-              </div>
-            </details>
           </div>
         </div>
         <div

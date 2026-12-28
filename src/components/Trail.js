@@ -1,14 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-const TRAIL_LENGTH = 42;
+const TRAIL_LENGTH = 26;
+const MAX_STEP = 200 / (TRAIL_LENGTH - 1);
 const sparkColors = ["#fff6e8", "#ffd4a3", "#ff7a3d", "#ff5b1f"];
 
 const point = (x, y) => ({ x, y, vx: 0, vy: 0 });
 
-// Matches the portfolio's critically damped CursorEffects trail physics
-// (0.45 stiffness, 0.5 damping) so the ribbon never coils or jumps,
-// with an extended length and CN KIIT's starlight-to-vermilion palette.
 function drawTrail(ctx, points) {
   const head = points[0];
   const tail = points[points.length - 1];
@@ -31,16 +29,13 @@ function drawTrail(ctx, points) {
   } else {
     const ink = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
     ink.addColorStop(0, "#fff4e4");
-    const warmth = Math.min(1, span / 110);
-    ink.addColorStop(
-      1,
-      `rgb(${Math.round(255)} ${Math.round(220 - 129 * warmth)} ${Math.round(180 - 149 * warmth)})`,
-    );
+    ink.addColorStop(0.42, "#ff843e");
+    ink.addColorStop(1, "#ff5b1f00");
     ctx.strokeStyle = ink;
   }
-  ctx.lineWidth = 4;
+  ctx.lineWidth = 3;
   ctx.lineCap = ctx.lineJoin = "round";
-  ctx.shadowBlur = 14 * (ctx.getTransform().a || 1);
+  ctx.shadowBlur = 10 * (ctx.getTransform().a || 1);
   ctx.shadowColor = "#ff7a3d";
   ctx.stroke();
   ctx.shadowBlur = 0;
@@ -75,6 +70,17 @@ export default function Trail() {
         p.vy = (p.vy + (prev.y - p.y) * 0.45) * 0.5;
         p.x += p.vx;
         p.y += p.vy;
+        // Limit the whole arc to 200 CSS pixels even on fast pointer jumps.
+        const dx = p.x - prev.x,
+          dy = p.y - prev.y;
+        const length = Math.hypot(dx, dy);
+        if (length > MAX_STEP) {
+          const ratio = MAX_STEP / length;
+          p.x = prev.x + dx * ratio;
+          p.y = prev.y + dy * ratio;
+          p.vx *= ratio;
+          p.vy *= ratio;
+        }
         moving ||= Math.abs(p.vx) + Math.abs(p.vy) > 0.01;
       }
       if (moving && trail.length) drawTrail(ctx, trail);
