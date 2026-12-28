@@ -14,6 +14,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggle = useRef(null);
+  const drawer = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -28,14 +29,39 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!open) return;
+    const panel = drawer.current;
+    const wide = matchMedia("(min-width:1121px)");
+    const closeWide = () => {
+      if (wide.matches) setOpen(false);
+    };
+    wide.addEventListener("change", closeWide);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    panel.querySelector("button")?.focus({ preventScroll: true });
     const onKeyDown = (e) => {
+      if (e.key === "Tab") {
+        const list = panel.querySelectorAll("button,a[href]");
+        const first = list[0],
+          last = list[list.length - 1];
+        if (
+          (e.shiftKey && document.activeElement === first) ||
+          (!e.shiftKey && document.activeElement === last)
+        ) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+      }
       if (e.key === "Escape") {
         setOpen(false);
         requestAnimationFrame(() => toggle.current?.focus());
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      wide.removeEventListener("change", closeWide);
+      document.body.style.overflow = previous;
+    };
   }, [open]);
 
   return (
@@ -131,6 +157,7 @@ export default function Navbar() {
             />
             <motion.aside
               key="sidebar-drawer"
+              ref={drawer}
               id="sidebar-nav"
               className="sidebarDrawer"
               role="dialog"
@@ -141,12 +168,17 @@ export default function Navbar() {
               exit={{ x: "106%", opacity: 0.8 }}
               transition={{ type: "spring", stiffness: 320, damping: 32, mass: 0.9 }}
             >
-              <span className="sidebarGlyph" aria-hidden="true">
-                忍
-              </span>
+              <motion.div
+                aria-hidden="true"
+                className="sidebarScene"
+                style={{ backgroundImage: "url(" + brand.ninja + ")" }}
+                initial={{ scale: 1.16, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              />
 
               <div className="sidebarTop">
-                <span className="sidebarBadge">{brand.chapter}</span>
+                <Brand onClick={() => setOpen(false)} />
                 <button
                   type="button"
                   className="tile-magnetic"

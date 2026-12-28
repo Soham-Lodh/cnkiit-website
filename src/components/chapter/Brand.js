@@ -10,9 +10,9 @@ export function Mark() {
   );
 }
 
-export function Brand() {
+export function Brand({ onClick }) {
   return (
-    <Link className="brand" href={pages.home.path}>
+    <Link className="brand" onClick={onClick} href={pages.home.path}>
       <Mark />
       <span>
         {brand.name} <small>{brand.chapter}</small>
