@@ -117,24 +117,15 @@ test("contact draft is copied locally and remains editable", async ({ page, cont
   await expect(page.getByLabel("Message")).toHaveValue("Event details?");
 });
 
-test("legacy recruitment bookmarks point to the current join page", async ({ page }) => {
-  for (const path of ["/recruitment2025", "/recruitment2025Aug"]) {
-    await page.goto(path);
-    await expect(page).toHaveURL(/\/join$/);
+test("retired pages return 404", async ({ request }) => {
+  for (const path of ["/about", "/recruitment2025", "/recruitment2025Aug"]) {
+    expect((await request.get(path)).status()).toBe(404);
   }
 });
 
 test("narrow screens have no horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 680 });
-  for (const path of [
-    "/",
-    "/events",
-    "/events/cybersearch",
-    "/about",
-    "/members",
-    "/join",
-    "/contact",
-  ]) {
+  for (const path of ["/", "/events", "/events/cybersearch", "/members", "/join", "/contact"]) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator("h1")).toBeVisible();
@@ -322,7 +313,7 @@ test("phone search opens, filters and restores the directory on Escape and close
   await expect(page.locator(".matches")).toHaveCount(0);
 });
 test("mouse click throws sparks and the trail clears when idle", async ({ page }) => {
-  await page.goto("/about");
+  await page.goto("/contact");
   const trail = page.locator(".cursorTrail");
   await expect.poll(() => trail.evaluate((c) => c.width)).toBeGreaterThan(640);
   const painted = () =>
@@ -382,7 +373,7 @@ test("each domain's particle silhouette follows its selector artwork", async ({ 
 });
 
 test("a fast mouse sweep keeps the trail near the pointer", async ({ page }) => {
-  await page.goto("/about");
+  await page.goto("/contact");
   const canvas = page.locator(".cursorTrail");
   await expect.poll(() => canvas.evaluate((c) => c.width)).toBeGreaterThan(640);
   await page.mouse.move(100, 350);

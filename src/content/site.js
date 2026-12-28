@@ -43,14 +43,6 @@ export const pages = {
     label: "Inside the chapter",
     heading: ["Code with", "people."],
   },
-  about: {
-    path: "/about",
-    title: "About",
-    label: "About the chapter",
-    heading: ["Learn by", "doing."],
-    description:
-      "How Coding Ninjas KIIT Chapter learns together, builds projects, and runs student events.",
-  },
   events: {
     path: "/events",
     title: "Events",
@@ -107,7 +99,6 @@ export const copy = {
   introPending: "Introduction coming soon.",
   submitBio: "Email my bio to the chapter",
   memberBioHeading: "In my own words",
-  chapterLink: "More about us",
   allEvents: "All events",
   eventsHeading: ["Our", "events."],
   highlights: "Chapter highlights",
@@ -118,8 +109,6 @@ export const copy = {
   joinTeams: "Explore teams",
   mentorLink: "Faculty profile",
   home: "At KIIT, we build apps, train models and race the clock in coding contests. Bring a bug you’re stuck on or a prototype you want to try. Find someone to build it with.",
-  about:
-    "Coding Ninjas KIIT Chapter is a student-led technology community at KIIT University in Bhubaneswar. We bring students from different disciplines together to build software and learn from each other.",
   contact:
     "Have a question about recruitment, an idea for a workshop, or a collaboration in mind? Reach the chapter team here.",
 };

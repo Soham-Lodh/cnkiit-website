@@ -1,6 +1,6 @@
 import DomainExplorer from "@/components/Landing/DomainExplorer";
 import Link from "@/components/ChapterLink";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import HeroSection from "@/components/Landing/Herosection";
 
 import Ticker from "@/components/Landing/Ticker";
@@ -10,7 +10,6 @@ import { Label } from "@/components/chapter/Brand";
 import EventCards from "@/components/chapter/Events";
 import Gallery from "@/components/chapter/Gallery";
 import { JoinBanner, Heading } from "@/components/chapter/Sections";
-import { TacticalButton } from "@/components/ui/Buttons";
 import { KineticRule, ScrollReveal } from "@/components/ui/MotionPrimitives";
 import { copy, events, pages, featuredEventCount, rosters, currentYear } from "@/content/site";
 
@@ -64,11 +63,6 @@ export default function Home() {
               <Heading text={pages.home.heading} />
             </h2>
             <p className="intro">{copy.home}</p>
-            <div style={{ marginTop: 28 }}>
-              <TacticalButton href={pages.about.path}>
-                {copy.chapterLink} <ArrowUpRight />
-              </TacticalButton>
-            </div>
           </ScrollReveal>
           <ScrollReveal delay={0.1} y={32} scale={0.97}>
             <Gallery />

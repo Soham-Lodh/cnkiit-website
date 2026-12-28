@@ -79,12 +79,10 @@
   transition: transform 0.3s var(--ease);
 }
 .textLink:hover,
-.domain:hover h3,
 .rules details a {
   color: var(--orange);
 }
-.textLink:hover svg,
-.domain:hover > svg:last-child {
+.textLink:hover svg {
   transform: translate(3px, -3px);
 }
 .gallery {
@@ -274,7 +272,7 @@
 .poster:is(:hover, :focus-visible) svg {
   transform: translate(3px, -3px);
 }
-/* About and recruitment */
+/* Recruitment */
 .compact > .split:first-child {
   margin-bottom: clamp(75px, 9vw, 140px);
 }
@@ -285,17 +283,12 @@
   position: sticky;
   top: calc(var(--nav) + 48px);
 }
-.domain,
 .rules summary {
   display: flex;
   align-items: center;
   gap: 20px;
   padding-block: 26px;
 }
-.domain {
-  border-bottom: 1px solid var(--line);
-}
-.domain:first-child,
 .rules details:first-child summary {
   padding-top: 0;
 }
@@ -318,20 +311,12 @@
   height: 24px;
   transition: transform 0.35s var(--ease);
 }
-.domain > svg:last-child {
-  margin-left: auto;
-  color: var(--ink);
-}
 .rules details[open] svg {
   transform: rotate(45deg);
 }
-.rules details p,
-.domain p {
+.rules details p {
   color: var(--dim);
   line-height: 1.65;
-}
-.domain p {
-  margin-top: 5px;
 }
 .rules details p {
   padding-bottom: 24px;
@@ -438,22 +423,11 @@ select {
   .panorama {
     border-radius: 4px;
   }
-  .domain {
-    gap: 14px;
-  }
-  .domain p {
-    font-size: 14px;
-  }
   .banner img {
     object-position: 70%;
   }
   .banner:after {
     background: linear-gradient(90deg, #090808ef, #140c0599 70%, #0003);
-  }
-}
-@media (max-width: 600px) {
-  .domain > svg {
-    width: 20px;
   }
 }
 

@@ -65,11 +65,6 @@ export default function Footer() {
           <Wordmark />
           <span>{brand.chapter}</span>
         </div>
-        <div className="footLine">
-          <span>
-            © {new Date().getFullYear()} {brand.name} {brand.chapter}
-          </span>
-        </div>
       </div>
     </footer>
   );
